@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+
+/* Paksa Tailwind v4 untuk scan semua folder komponen */
+@source "../app";
+@source "../components";
+@source "../lib";
+
+/* ── Custom font & Brand Theme Palette via @theme ── */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Brand Palette: Service Business Management System */
+  --color-brand-dark: #536972;
+  --color-brand-dark-hover: #45575F;
+  --color-brand-bluegray: #A6B2B5;
+  --color-brand-bluegray-hover: #929EA1;
+  --color-brand-cream: #E8E3D9;
+  --color-brand-cream-light: #F4F0E8;
+  --color-brand-beige: #DBCAB2;
+  --color-brand-beige-light: #EFE6D8;
+  --color-brand-terracotta: #B87458;
+  --color-brand-terracotta-hover: #A06248;
+  --color-brand-charcoal: #464646;
+  --color-brand-charcoal-muted: #696969;
+}
+
+/* ── CSS Reset Tambahan ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ── Status Badge Utilities ── */
+.badge-success {
+  background-color: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+  font-size: 11px;
+}
+
+.badge-warning {
+  background-color: #FFFBEB;
+  color: #D97706;
+  border: 1px solid #FDE68A;
+  font-size: 11px;
+}
+
+.badge-danger {
+  background-color: #FEF2E2;
+  color: #DC2626;
+  border: 1px solid #FCA5A5;
+  font-size: 11px;
+}
+
+.badge-info {
+  background-color: #EFF6FF;
+  color: #2563EB;
+  border: 1px solid #BFDBFE;
+  font-size: 11px;
+}
+
+/* ── Live Dot ── */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.live-dot-green {
+  background-color: #059669;
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+}
+
+.live-dot-amber {
+  background-color: #D97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+}
+
+.live-dot-red {
+  background-color: #DC2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+}
+
+/* ── Micro-interaction Animations ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.25s ease-out forwards;
+}
+
+/* ── Global cursor-pointer enforcement ── */
+button, a, [role="button"], label[for], input[type="radio"], input[type="checkbox"] {
+  cursor: pointer;
+}
+
+/* ── Smooth scrollbar for webkit ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DBCAB2;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A6B2B5;
+}
