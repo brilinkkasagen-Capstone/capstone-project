@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import type { ServiceItem } from './ServiceGrid';
 
 interface TransactionFormProps {
@@ -26,9 +27,9 @@ export function TransactionForm({
           <div className="w-1 h-4 rounded-full bg-brand-terracotta" />
           <h2 className="text-[13px] font-black uppercase tracking-wider text-white/90">Input Transaksi</h2>
         </div>
-        <div className="flex flex-col items-center justify-center py-12 px-6 text-center bg-[#FAF8F5]">
+        <div className="flex flex-col items-center justify-center py-12 px-6 text-center bg-surface">
           <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-brand-beige shadow-xs text-2xl">
-            ✨
+            <Glyph e="✨" />
           </div>
           <p className="text-[14px] font-bold text-brand-dark">Pilih jenis layanan di atas</p>
           <p className="mt-1 text-[12px] text-brand-charcoal/60">Klik salah satu kartu transaksi di katalog untuk memulai input</p>
@@ -80,12 +81,12 @@ export function TransactionForm({
           <h2 className="text-[13px] font-black uppercase tracking-wider text-white/90">Input Transaksi</h2>
         </div>
         <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10">
-          <span className="text-[16px] leading-none shrink-0">{selectedService.icon}</span>
+          <span className="text-[16px] leading-none shrink-0"><Glyph e={selectedService.icon} /></span>
           <span className="text-[12px] font-bold text-white/90 truncate max-w-[160px]">{selectedService.name}</span>
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 p-5 bg-[#FAF8F5]">
+      <div className="flex flex-col gap-4 p-5 bg-surface">
 
       {/* Nomor Rekening / ID Pelanggan */}
       {needsAccountNumber && (
@@ -140,8 +141,8 @@ export function TransactionForm({
                     group relative inline-flex items-center gap-1 rounded-xl px-4 py-2 text-[12px] font-bold
                     transition-all duration-200 ease-out
                     ${isSelected
-                      ? 'bg-gradient-to-b from-brand-dark to-[#45575F] text-white shadow-[0_2px_10px_rgba(83,105,114,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] scale-[1.04]'
-                      : 'bg-white/80 backdrop-blur-sm border border-brand-beige/80 text-brand-charcoal/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-brand-dark/30 hover:bg-white hover:shadow-[0_3px_12px_rgba(83,105,114,0.12)] hover:scale-[1.03] hover:text-brand-charcoal active:scale-[0.97]'
+                      ? ' bg-brand-dark  text-white shadow-[0_2px_10px_rgba(83,105,114,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] scale-[1.04]'
+                      : 'bg-white/80 border border-brand-beige/80 text-brand-charcoal/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-brand-dark/30 hover:bg-white hover:shadow-[0_3px_12px_rgba(83,105,114,0.12)] hover:scale-[1.03] hover:text-brand-charcoal active:scale-[0.97]'
                     }
                   `}
                 >
@@ -152,7 +153,7 @@ export function TransactionForm({
                   <span>{formatChipLabel(val)}</span>
                   {/* Glow accent bar */}
                   {isSelected && (
-                    <span className="absolute -bottom-px left-2.5 right-2.5 h-[2px] rounded-full bg-gradient-to-r from-brand-terracotta/50 via-brand-terracotta to-brand-terracotta/50" />
+                    <span className="absolute -bottom-px left-2.5 right-2.5 h-[2px] rounded-full  bg-brand-terracotta/50  " />
                   )}
                 </button>
               );

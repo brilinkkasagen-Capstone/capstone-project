@@ -32,12 +32,12 @@ export function ApiInspectorDrawer({ isOpen, onClose, log }: ApiInspectorDrawerP
     <div className="fixed inset-0 z-50 flex justify-end font-sans">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-brand-charcoal/50 transition-opacity"
         onClick={onClose}
       />
 
       {/* Drawer Body */}
-      <div className="relative z-10 w-full max-w-lg bg-white border-l border-brand-beige/60 shadow-2xl flex flex-col h-full overflow-hidden animate-slide-in">
+      <div className="relative z-10 w-full max-w-lg bg-white border-l border-brand-beige/60 shadow-pop flex flex-col h-full overflow-hidden animate-slide-in">
         {/* Header */}
         <div className="px-5 py-4 border-b border-brand-beige/40 bg-brand-cream/30 flex items-center justify-between">
           <div className="flex items-center gap-2.5">

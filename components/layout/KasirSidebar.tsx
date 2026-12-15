@@ -74,7 +74,7 @@ export function KasirSidebar() {
               </svg>
             </div>
             <div>
-              <p className="text-white font-bold text-sm leading-none tracking-tight">BRILink POS</p>
+              <p className="text-white font-bold text-sm leading-none tracking-tight">Kas Agen</p>
               <p className="text-brand-bluegray text-xs mt-0.5">Digital Kasir</p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function KasirSidebar() {
 
       {/* Online Status */}
       <div className={`flex items-center gap-2 px-4 py-2 ${collapsed ? 'justify-center' : ''}`}>
-        <div className={`w-2 h-2 rounded-full flex-shrink-0 ${isOnline ? 'bg-emerald-400' : 'bg-red-400'} animate-pulse`} />
+        <div className={`w-2 h-2 rounded-full flex-shrink-0 ${isOnline ? 'bg-emerald-400' : 'bg-red-400'}`} />
         {!collapsed && (
           <span className={`text-xs font-medium ${isOnline ? 'text-emerald-300' : 'text-red-300'}`}>
             {isOnline ? 'Online' : 'Offline'}

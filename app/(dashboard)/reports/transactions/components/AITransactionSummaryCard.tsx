@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { TransactionFilterState, AITransactionAuditResponse } from '@/types/owner-transaction';
 import { Sparkles, AlertTriangle, Lightbulb, RefreshCw } from 'lucide-react';
@@ -68,7 +69,7 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
   // Loading State: Animated shimmer skeleton loader
   if (loading) {
     return (
-      <div className="bg-gradient-to-r from-[#FAF8F5] to-brand-cream/30 border border-brand-beige/60 rounded-3xl p-5 shadow-xs space-y-4 animate-pulse">
+      <div className=" bg-surface  border border-brand-beige/60 rounded-2xl p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2">
           <div className="w-5 h-5 rounded-md bg-brand-beige/50" />
           <div className="h-4 bg-brand-beige/50 rounded w-48" />
@@ -89,16 +90,16 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
   if (!auditData) return null;
 
   return (
-    <div className="bg-gradient-to-r from-[#FAF8F5] to-brand-cream/30 border border-brand-beige/60 rounded-3xl p-5 shadow-xs space-y-4 relative overflow-hidden">
+    <div className=" bg-surface  border border-brand-beige/60 rounded-2xl p-5 shadow-xs space-y-4 relative overflow-hidden">
       {/* Decorative backdrop elements */}
-      <div className="absolute right-4 top-4 text-brand-dark/5 text-5xl">✨</div>
+      <div className="absolute right-4 top-4 text-brand-dark/5 text-5xl"><Glyph e="✨" /></div>
 
       {/* Title */}
       <div className="flex items-center gap-2">
-        <Sparkles className="w-4.5 h-4.5 text-brand-terracotta animate-pulse" />
-        <h3 className="font-extrabold text-[14px] text-brand-charcoal">Analisa AI Auditor Transaksi</h3>
+        <Sparkles className="w-4.5 h-4.5 text-brand-terracotta" />
+        <h3 className="font-extrabold text-[14px] text-brand-charcoal">Catatan Otomatis Transaksi</h3>
         <span className="bg-brand-dark/10 text-brand-dark text-[8.5px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">
-          Live Audit
+          Contoh
         </span>
       </div>
 
@@ -121,7 +122,7 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
             <div className="mt-1 space-y-1">
               {auditData.anomalyDetails.map((detail, idx) => (
                 <p key={idx} className="text-[11px] text-rose-700 font-bold leading-normal">
-                  ⚠️ {detail}
+                  <Glyph e="⚠️" className="mr-1" /> {detail}
                 </p>
               ))}
             </div>
@@ -131,10 +132,10 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
 
       {/* ── COGS Efficiency Tip ── */}
       {auditData.efficiencyTip && (
-        <div className="bg-white/80 backdrop-blur-xs border border-brand-beige/60 rounded-2xl p-3.5 flex items-start gap-3">
+        <div className="bg-white/80 border border-brand-beige/60 rounded-2xl p-3.5 flex items-start gap-3">
           <Lightbulb className="w-4.5 h-4.5 text-amber-500 shrink-0 mt-0.5" />
           <div>
-            <h4 className="text-[11.5px] font-black text-brand-dark uppercase tracking-wider">Tips Efisiensi COGS</h4>
+            <h4 className="text-[11.5px] font-black text-brand-dark uppercase tracking-wider">Tips Hemat Biaya</h4>
             <p className="text-[11px] text-brand-charcoal-muted font-semibold leading-relaxed mt-0.5">
               {auditData.efficiencyTip}
             </p>

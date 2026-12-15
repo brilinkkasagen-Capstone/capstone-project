@@ -292,7 +292,7 @@ export default function AccountsPage() {
   // Auth Protection Lock
   if (authLoading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5]">
+      <div className="flex h-screen w-full items-center justify-center bg-surface">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-dark"></div>
       </div>
     );
@@ -300,7 +300,7 @@ export default function AccountsPage() {
 
   if (!profile) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] font-sans">
+      <div className="flex h-screen w-full items-center justify-center bg-surface font-sans">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-dark mx-auto mb-3"></div>
           <p className="text-[13px] font-semibold text-brand-charcoal-muted">Memuat profil pengguna...</p>
@@ -313,8 +313,8 @@ export default function AccountsPage() {
 
   if (!isAuthorized) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] p-5 font-sans">
-        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-3xl p-6 text-center space-y-4 shadow-sm">
+      <div className="flex h-screen w-full items-center justify-center bg-surface p-5 font-sans">
+        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-2xl p-6 text-center space-y-4 shadow-sm">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100">
             <Lock className="w-6 h-6" />
           </div>
@@ -336,7 +336,7 @@ export default function AccountsPage() {
   }
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#FAF8F5] relative">
+    <div className="flex h-screen w-full overflow-hidden bg-surface relative">
       {/* Sidebar */}
       <div className="hidden lg:block">
         <Sidebar />
@@ -346,10 +346,10 @@ export default function AccountsPage() {
       {isMobileSidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-brand-dark/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-brand-dark/40"
             onClick={() => setIsMobileSidebarOpen(false)}
           />
-          <div className="relative flex w-auto bg-white shadow-2xl">
+          <div className="relative flex w-auto bg-white shadow-pop">
             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
           </div>
         </div>

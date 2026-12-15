@@ -50,7 +50,7 @@ export function ChangePasswordForm() {
   }
 
   return (
-    <div className="glass rounded-2xl p-8 shadow-2xl">
+    <div className="glass rounded-2xl p-8 shadow-pop">
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <label htmlFor="new-password" className="block text-sm font-medium text-slate-300 mb-2">
@@ -88,7 +88,7 @@ export function ChangePasswordForm() {
           type="submit"
           disabled={loading}
           id="btn-change-password"
-          className="w-full py-3 px-6 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          className="w-full py-3 px-6  bg-amber-500  text-white font-semibold rounded-xl hover:bg-amber-600 hover: disabled:opacity-50 disabled:cursor-not-allowed transition-all"
         >
           {loading ? 'Memproses...' : 'Simpan Password Baru'}
         </button>

@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState } from 'react';
 import { changePasswordAction } from '@/lib/actions/auth';
 import { createClient } from '@/lib/supabase/client';
@@ -55,14 +56,14 @@ export default function ForceChangePassScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-[#00529C] flex items-center justify-center p-4 font-sans">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 space-y-6 border border-white/20 animate-in fade-in duration-300">
+    <div className="min-h-screen bg-brand-dark flex items-center justify-center p-4 font-sans">
+      <div className="bg-white rounded-2xl shadow-pop w-full max-w-md p-8 space-y-6 border border-white/20 animate-in fade-in duration-300">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 bg-[#FF6600] rounded-2xl flex items-center justify-center font-extrabold text-white text-2xl mx-auto shadow-lg">
+          <div className="w-14 h-14 bg-brand-terracotta rounded-2xl flex items-center justify-center font-extrabold text-white text-2xl mx-auto shadow-lg">
             BR
           </div>
-          <h1 className="text-xl font-extrabold text-[#001E36]">Wajib Ganti Password Perdana</h1>
+          <h1 className="text-xl font-extrabold text-ink">Wajib Ganti Password Perdana</h1>
           <p className="text-xs text-gray-500">
             Demi keamanan akun kasir Agen BRILink Anda, harap ganti password default perbankan sebelum melanjutkan.
           </p>
@@ -90,7 +91,7 @@ export default function ForceChangePassScreen() {
               placeholder="Minimal 8 karakter"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#00529C] focus:outline-none"
+              className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-dark focus:outline-none"
             />
 
             {/* Password Strength Indicator */}
@@ -116,7 +117,7 @@ export default function ForceChangePassScreen() {
               placeholder="Ketik ulang password baru"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#00529C] focus:outline-none"
+              className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-dark focus:outline-none"
             />
           </div>
 
@@ -124,7 +125,7 @@ export default function ForceChangePassScreen() {
           <button
             type="submit"
             disabled={loading || !newPassword || newPassword !== confirmPassword}
-            className="w-full py-3 bg-[#FF6600] hover:bg-[#E55C00] text-white font-extrabold text-sm rounded-xl shadow-lg transition disabled:opacity-40 flex items-center justify-center gap-2"
+            className="w-full py-3 bg-brand-terracotta hover:bg-brand-terracotta-hover text-white font-extrabold text-sm rounded-xl shadow-lg transition disabled:opacity-40 flex items-center justify-center gap-2"
           >
             {loading ? (
               <>
@@ -132,7 +133,7 @@ export default function ForceChangePassScreen() {
                 <span>Menyimpan Password...</span>
               </>
             ) : (
-              <span>Simpan & Lanjutkan ke POS Utama ➔</span>
+              <span className="inline-flex items-center gap-1.5">Simpan & Lanjutkan ke POS Utama <Glyph e="➔" /></span>
             )}
           </button>
         </form>

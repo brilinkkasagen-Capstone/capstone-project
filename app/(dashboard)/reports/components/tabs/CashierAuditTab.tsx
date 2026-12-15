@@ -44,7 +44,7 @@ export function CashierAuditTab({ audits }: CashierAuditTabProps) {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-[12px]">
           <thead>
-            <tr className="bg-[#FAF8F5] border-b border-brand-beige/60 text-brand-charcoal-muted font-bold uppercase tracking-wider text-[11px]">
+            <tr className="bg-surface border-b border-brand-beige/60 text-brand-charcoal-muted font-bold uppercase tracking-wider text-[11px]">
               <th className="px-4 py-3">Nama Staf Kasir</th>
               <th className="px-4 py-3 text-center">Total Kerja Shift</th>
               <th className="px-4 py-3 text-center">Shift Sesuai (Match)</th>

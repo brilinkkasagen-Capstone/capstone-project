@@ -23,7 +23,6 @@ export function DevPageHeader({
   return (
     <div className="bg-white rounded-2xl border border-brand-beige/60 p-5 shadow-sm space-y-3 relative overflow-hidden">
       {/* Accent Top Border Stripe */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">

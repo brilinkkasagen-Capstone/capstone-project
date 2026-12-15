@@ -1,5 +1,6 @@
 'use client'
 
+import { Glyph } from '@/components/common/Glyph'
 import { useRef } from 'react'
 import { Search, X, SlidersHorizontal } from 'lucide-react'
 import type { AccountSource, TransactionFilters, DateRangeFilter, ServiceCategory } from '@/lib/types/transaction'
@@ -39,7 +40,7 @@ export function TransactionFilterBar({ filters, accounts, onFilterChange, onRese
     filters.serviceCategory !== 'ALL'
 
   return (
-    <div className={embedded ? 'bg-[#FAF8F5]' : 'bg-[#FAF8F5] rounded-2xl border border-brand-beige shadow-sm overflow-hidden'}>
+    <div className={embedded ? 'bg-surface' : 'bg-surface rounded-2xl border border-brand-beige shadow-sm overflow-hidden'}>
       {/* ── Top Row: Search + Account Dropdown ─────────────────── */}
       <div className="flex flex-col sm:flex-row gap-3 p-3.5">
         {/* Search Input */}
@@ -49,7 +50,7 @@ export function TransactionFilterBar({ filters, accounts, onFilterChange, onRese
             ref={searchRef}
             id="txn-search"
             type="text"
-            placeholder="Cari no. struk, no. rekening, nama, atau no. HP…"
+            placeholder="Cari struk, rekening, nama, HP…"
             value={filters.searchQuery}
             onChange={(e) => onFilterChange('searchQuery', e.target.value)}
             className="w-full pl-9 pr-8 py-2.5 text-[13px] text-brand-charcoal placeholder:text-brand-charcoal/40 bg-white border border-brand-beige rounded-xl outline-none focus:ring-2 focus:ring-brand-dark/15 focus:border-brand-dark transition-all"
@@ -121,7 +122,7 @@ export function TransactionFilterBar({ filters, accounts, onFilterChange, onRese
                   : 'bg-brand-cream/50 text-brand-charcoal/70 hover:bg-brand-cream border border-brand-beige/60'
               }`}
             >
-              <span className="text-[13px]">{chip.emoji}</span>
+              <span className="text-[13px]"><Glyph e={chip.emoji} /></span>
               <span>{chip.label}</span>
             </button>
           ))}

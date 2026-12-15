@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import { X, ShieldAlert, UserCheck } from 'lucide-react';
 import type { ActiveUserSession } from '../types/developer';
@@ -15,7 +16,7 @@ export function ImpersonationModal({ isOpen, onClose, session, onConfirm }: Impe
   if (!isOpen || !session) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
       <div className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-md overflow-hidden flex flex-col animate-fade-in">
         {/* Header */}
         <div className="px-5 py-4 border-b border-brand-beige/40 bg-amber-50 flex items-center justify-between">
@@ -54,7 +55,7 @@ export function ImpersonationModal({ isOpen, onClose, session, onConfirm }: Impe
           {/* Warning notice */}
           <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 text-[11px] text-amber-800 space-y-1.5 leading-relaxed">
             <p className="font-extrabold flex items-center gap-1">
-              <span>⚠️</span> PERINGATAN KEAMANAN:
+              <span><Glyph e="⚠️" /></span> PERINGATAN KEAMANAN:
             </p>
             <ul className="list-disc pl-4 space-y-1">
               <li>Seluruh tindakan transaksi/void atas nama user ini akan dicatat dalam Audit Log sebagai tindakan diimpersonasi oleh Developer.</li>

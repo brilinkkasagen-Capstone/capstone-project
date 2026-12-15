@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { CustomSelect } from '@/components/ui/CustomSelect';
@@ -68,7 +69,7 @@ export function AccountSelector({
           </span>
           {isBelowThreshold && (
             <span className="text-brand-terracotta font-semibold bg-brand-terracotta/10 px-2 py-0.5 rounded border border-brand-terracotta/30">
-              ⚠️ Di bawah ambang batas (Rp {selectedAccount.min_threshold.toLocaleString('id-ID')})
+              <Glyph e="⚠️" className="mr-1" /> Di bawah ambang batas (Rp {selectedAccount.min_threshold.toLocaleString('id-ID')})
             </span>
           )}
         </div>

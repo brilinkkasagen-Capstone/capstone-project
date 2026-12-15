@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect, useCallback, useTransition } from 'react';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { AIChatDrawer } from '@/components/ai/AIChatDrawer';
@@ -121,7 +122,7 @@ export default function ServicesPage() {
 
   if (authLoading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5]">
+      <div className="flex h-screen w-full items-center justify-center bg-surface">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-dark"></div>
       </div>
     );
@@ -129,7 +130,7 @@ export default function ServicesPage() {
 
   if (!profile) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] font-sans">
+      <div className="flex h-screen w-full items-center justify-center bg-surface font-sans">
         <div className="text-center">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-dark border-t-transparent mx-auto mb-3" />
           <span className="text-[13px] font-semibold text-brand-charcoal-muted">Memuat profil pengguna...</span>
@@ -142,15 +143,15 @@ export default function ServicesPage() {
 
   if (!isAuthorized) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] p-5">
-        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-3xl p-6 text-center space-y-4 shadow-sm">
+      <div className="flex h-screen w-full items-center justify-center bg-surface p-5">
+        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-2xl p-6 text-center space-y-4 shadow-sm">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100">
             <Lock className="w-6 h-6" />
           </div>
           <div>
             <h2 className="text-lg font-black text-brand-charcoal leading-tight">Akses Ditolak</h2>
             <p className="text-[12px] text-brand-charcoal-muted mt-1">
-              Halaman Aturan Biaya & Katalog Layanan COGS terproteksi dan hanya dapat diakses oleh Owner.
+              Halaman Aturan Biaya & Katalog Layanan terproteksi dan hanya dapat diakses oleh Owner.
             </p>
           </div>
           <button onClick={() => window.location.href = '/pos'}
@@ -276,19 +277,19 @@ export default function ServicesPage() {
   const accountsList = accounts.map(a => ({ id: a.id, name: a.name + ' (' + a.account_number + ')' }));
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#FAF8F5] relative">
+    <div className="flex h-screen w-full overflow-hidden bg-surface relative">
       <div className="hidden lg:block"><Sidebar /></div>
       {isMobileSidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-brand-charcoal/40 backdrop-blur-xs" onClick={() => setIsMobileSidebarOpen(false)} />
-          <div className="relative flex w-auto bg-white shadow-2xl"><Sidebar onClose={() => setIsMobileSidebarOpen(false)} /></div>
+          <div className="fixed inset-0 bg-brand-charcoal/40" onClick={() => setIsMobileSidebarOpen(false)} />
+          <div className="relative flex w-auto bg-white shadow-pop"><Sidebar onClose={() => setIsMobileSidebarOpen(false)} /></div>
         </div>
       )}
 
       <div className="flex flex-1 flex-col overflow-hidden min-w-0">
         <OwnerPageHeader
           emoji="⚙️"
-          title="Katalog Layanan & Aturan Biaya"
+          title="Layanan & Biaya"
           subtitle="Profit engine khusus owner dengan skema tarif bertingkat"
           onMenuClick={() => setIsMobileSidebarOpen(true)}
         />
@@ -303,11 +304,11 @@ export default function ServicesPage() {
               {/* KPI Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {/* Total Kategori */}
-                <div className="bg-white rounded-2xl border-t-[3px] border-t-indigo-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2 bg-gradient-to-b from-indigo-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="bg-white rounded-2xl border border-brand-beige/70 p-4.5 shadow-xs space-y-2  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                   <div className="flex justify-between items-center">
                     <span className="text-[10.5px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Kategori</span>
                     <div className="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[16px]">
-                      🗂️
+                      <Glyph e="🗂️" />
                     </div>
                   </div>
                   <div>
@@ -317,11 +318,11 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Total Layanan */}
-                <div className="bg-white rounded-2xl border-t-[3px] border-t-teal-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2 bg-gradient-to-b from-teal-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="bg-white rounded-2xl border border-brand-beige/70 p-4.5 shadow-xs space-y-2  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                   <div className="flex justify-between items-center">
                     <span className="text-[10.5px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Layanan</span>
                     <div className="w-8 h-8 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[16px]">
-                      ⚙️
+                      <Glyph e="⚙️" />
                     </div>
                   </div>
                   <div>
@@ -333,11 +334,11 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Rata-rata Margin Bersih */}
-                <div className="bg-white rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2 ring-1 ring-emerald-500/20 bg-gradient-to-b from-emerald-50/20 via-white to-emerald-50/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="bg-white rounded-2xl border border-brand-beige/70 p-4.5 shadow-xs space-y-2 ring-1 ring-emerald-500/20  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                   <div className="flex justify-between items-center">
                     <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-600">Rata-rata Margin Bersih</span>
                     <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[16px]">
-                      📈
+                      <Glyph e="📈" />
                     </div>
                   </div>
                   <div>
@@ -368,13 +369,13 @@ export default function ServicesPage() {
               <AIOperationalAdvisor advices={advices} onApplyAdvice={handleApplyAdvice} />
 
               {/* ── Master Unified Container: Header Brand Dark + Filterbar + Quick Category Buttons + Tabel ── */}
-              <div className="bg-white rounded-2xl md:rounded-3xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+              <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
                 {/* Master Header — Block Brand Dark (Gaya Audit Trail & Dashboard) */}
                 <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
                   <div>
                     <span className="text-[10px] font-black text-brand-bluegray uppercase tracking-widest block">Katalog & Parameter Biaya</span>
                     <h3 className="font-extrabold text-[14px] uppercase tracking-wider mt-0.5 text-white">
-                      Daftar Layanan & Skema Fee COGS
+                      Daftar Layanan & Skema Biaya
                     </h3>
                   </div>
                   <div className="flex items-center gap-2">

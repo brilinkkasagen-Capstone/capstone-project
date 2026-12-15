@@ -37,11 +37,11 @@ export function AccountMutationDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs font-sans animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 font-sans animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
       {/* Centered Modal Panel */}
-      <div className="relative w-full max-w-lg bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 max-h-[80vh] animate-fade-in">
+      <div className="relative w-full max-w-lg bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 max-h-[80vh] animate-fade-in">
         {/* Header */}
         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
           <div className="flex items-center gap-2">

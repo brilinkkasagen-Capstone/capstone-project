@@ -1,9 +1,10 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { CreateTransactionInput } from '@/lib/validations/transaction.schema'
+import type { TransactionInput } from '@/lib/validations/pos'
 
-interface OfflineTransaction {
+export interface OfflineTransaction {
   id?: number
-  payload: CreateTransactionInput
+  idempotencyKey: string
+  payload: TransactionInput
   createdAt: Date
   retryCount: number
   status: 'pending' | 'failed'
@@ -18,13 +19,20 @@ class BRILinkPOSDB extends Dexie {
     this.version(1).stores({
       offlineTransactions: '++id, status, createdAt',
     })
+    this.version(2).stores({
+      offlineTransactions: '++id, status, createdAt, idempotencyKey',
+    })
   }
 }
 
 export const db = new BRILinkPOSDB()
 
-export async function addOfflineTransaction(payload: CreateTransactionInput) {
+export async function addOfflineTransaction(payload: TransactionInput) {
+  // Kunci idempotensi yang sama tidak boleh antre dua kali
+  const existing = await db.offlineTransactions.where('idempotencyKey').equals(payload.idempotencyKey).first()
+  if (existing?.id) return existing.id
   return db.offlineTransactions.add({
+    idempotencyKey: payload.idempotencyKey,
     payload,
     createdAt: new Date(),
     retryCount: 0,
@@ -33,7 +41,19 @@ export async function addOfflineTransaction(payload: CreateTransactionInput) {
 }
 
 export async function getPendingTransactions() {
-  return db.offlineTransactions.where('status').equals('pending').toArray()
+  return db.offlineTransactions.where('status').equals('pending').sortBy('createdAt')
+}
+
+export async function getFailedTransactions() {
+  return db.offlineTransactions.where('status').equals('failed').sortBy('createdAt')
+}
+
+export async function countQueued() {
+  const [pending, failed] = await Promise.all([
+    db.offlineTransactions.where('status').equals('pending').count(),
+    db.offlineTransactions.where('status').equals('failed').count(),
+  ])
+  return { pending, failed }
 }
 
 export async function removeOfflineTransaction(id: number) {
@@ -41,9 +61,18 @@ export async function removeOfflineTransaction(id: number) {
 }
 
 export async function markTransactionFailed(id: number, error: string) {
+  const current = await db.offlineTransactions.get(id)
   return db.offlineTransactions.update(id, {
     status: 'failed',
     error,
-    retryCount: await db.offlineTransactions.get(id).then(t => (t?.retryCount ?? 0) + 1),
+    retryCount: (current?.retryCount ?? 0) + 1,
   })
+}
+
+export async function clearOfflineQueue() {
+  return db.offlineTransactions.clear()
+}
+
+export async function retryFailedTransactions() {
+  return db.offlineTransactions.where('status').equals('failed').modify({ status: 'pending', error: undefined })
 }

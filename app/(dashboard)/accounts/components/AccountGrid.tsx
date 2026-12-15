@@ -43,7 +43,7 @@ export function AccountGrid({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans">
       {filteredAccounts.length === 0 ? (
-        <div className="col-span-full py-16 text-center text-brand-charcoal-muted font-bold bg-white border border-brand-beige/60 rounded-3xl">
+        <div className="col-span-full py-16 text-center text-brand-charcoal-muted font-bold bg-white border border-brand-beige/60 rounded-2xl">
           Tidak ditemukan rekening/EDC yang cocok dengan pencarian Anda.
         </div>
       ) : (

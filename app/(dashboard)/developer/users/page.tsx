@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { ImpersonationModal } from '../components/ImpersonationModal';
 import { DevPageHeader } from '../components/DevPageHeader';
@@ -207,13 +208,13 @@ export default function UserImpersonationPage() {
   });
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-[#FAF8F5] font-sans">
+    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-surface font-sans">
       {/* Dev Floating Hub Header with Integrated Tab Controls */}
       <DevPageHeader
         moduleName="SESSIONS & OUTLETS"
         title="Sesi User & Kelola Outlet"
         description="Pengelolaan sesi aktif pengguna, impersonasi user, dan manajemen outlet POS multi-cabang"
-        icon={<span className="text-xs">🏪</span>}
+        icon={<span className="text-xs"><Glyph e="🏪" /></span>}
       >
         <div className="flex bg-brand-cream/60 p-1 rounded-xl border border-brand-beige/60 shadow-2xs">
           <button
@@ -462,7 +463,7 @@ export default function UserImpersonationPage() {
 
       {/* Add Outlet Modal */}
       {isAddOutletModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
           <form onSubmit={handleAddOutletSubmit} className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col animate-fade-in">
             <div className="px-5 py-4 border-b border-brand-beige/40 bg-brand-cream/30 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -538,7 +539,7 @@ export default function UserImpersonationPage() {
 
       {/* Edit Outlet Modal */}
       {isEditOutletModalOpen && targetOutlet && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
           <form onSubmit={handleEditOutletSubmit} className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col animate-fade-in">
             <div className="px-5 py-4 border-b border-brand-beige/40 bg-brand-cream/30 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -600,7 +601,7 @@ export default function UserImpersonationPage() {
 
       {/* Delete Outlet Modal */}
       {isDeleteOutletModalOpen && targetOutlet && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
           <div className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-5 animate-fade-in">
             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-rose-50 border border-rose-200 mx-auto">
               <Trash2 className="w-5 h-5 text-rose-700" />

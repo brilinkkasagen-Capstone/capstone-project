@@ -51,8 +51,8 @@ export function ShiftCloseModal({ shiftId, expectedCash, onSuccess, onCancel }: 
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm">
-      <div className="bg-[#FAF8F5] rounded-2xl p-6 border border-brand-beige max-w-md w-full animate-fade-in shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60">
+      <div className="bg-surface rounded-2xl p-6 border border-brand-beige max-w-md w-full animate-fade-in shadow-pop">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-12 h-12 rounded-xl bg-brand-terracotta/10 border border-brand-terracotta/20 flex items-center justify-center">
             <svg className="w-6 h-6 text-brand-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,7 +122,7 @@ export function ShiftCloseModal({ shiftId, expectedCash, onSuccess, onCancel }: 
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-3 px-4 bg-brand-terracotta hover:bg-[#A5634A] text-white font-bold rounded-xl disabled:opacity-50 transition-all shadow-lg shadow-brand-terracotta/20"
+              className="flex-1 py-3 px-4 bg-brand-terracotta hover:bg-brand-terracotta-hover text-white font-bold rounded-xl disabled:opacity-50 transition-all shadow-lg shadow-brand-terracotta/20"
             >
               {loading ? 'Memproses...' : 'Tutup Shift'}
             </button>

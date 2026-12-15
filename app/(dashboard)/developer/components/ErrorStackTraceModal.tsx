@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import { X, Copy, ShieldAlert, Terminal } from 'lucide-react';
 import { toast } from 'sonner';
@@ -21,7 +22,7 @@ export function ErrorStackTraceModal({ isOpen, onClose, errorLog }: ErrorStackTr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
       <div className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] animate-fade-in">
         {/* Header */}
         <div className="px-5 py-4 border-b border-rose-200 bg-rose-50 flex items-center justify-between">
@@ -51,7 +52,7 @@ export function ErrorStackTraceModal({ isOpen, onClose, errorLog }: ErrorStackTr
             <div>
               <span className="text-brand-charcoal/60 font-bold block uppercase text-[9px] tracking-wider mb-0.5">Severity</span>
               <span className="font-black text-rose-700 block uppercase text-[11px] leading-tight">
-                🔴 {errorLog.severity}
+                <Glyph e="🔴" className="mr-1" /> {errorLog.severity}
               </span>
             </div>
             <div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState } from 'react';
 import { X, Database } from 'lucide-react';
 import { toast } from 'sonner';
@@ -33,7 +34,7 @@ export function MockDataGeneratorModal({ isOpen, onClose, onGenerate }: MockData
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
       <form onSubmit={handleSubmit} className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col animate-fade-in">
         {/* Header */}
         <div className="px-5 py-4 border-b border-brand-beige/40 bg-brand-cream/30 flex items-center justify-between">
@@ -87,7 +88,7 @@ export function MockDataGeneratorModal({ isOpen, onClose, onGenerate }: MockData
 
           {/* Alert Warning */}
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[10.5px] text-amber-800 leading-normal">
-            ⚠️ <strong>Perhatian:</strong> Data ini akan disuntikkan secara aman ke database lokal. Data simulasi menggunakan format acak realistis.
+            <Glyph e="⚠️" className="mr-1" /> <strong>Perhatian:</strong> Data ini akan disuntikkan secara aman ke database lokal. Data simulasi menggunakan format acak realistis.
           </div>
         </div>
 

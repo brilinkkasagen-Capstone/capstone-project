@@ -78,7 +78,7 @@ export function UserDropdown({ userProfile }: { userProfile?: any }) {
             : 'bg-brand-cream text-brand-charcoal/60 border-brand-beige'
         }`}>
           <span className={`w-2 h-2 rounded-full shrink-0 ${
-            isShiftOpen ? 'bg-emerald-500 animate-pulse' : 'bg-brand-bluegray/50'
+            isShiftOpen ? 'bg-emerald-500' : 'bg-brand-bluegray/50'
           }`} />
           <span className="hidden md:inline">
             {isShiftOpen ? (currentShift.name || 'Shift Aktif') : 'Shift Tutup'}
@@ -92,7 +92,7 @@ export function UserDropdown({ userProfile }: { userProfile?: any }) {
           {/* Backdrop Click Outside */}
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
 
-          <div className="absolute right-0 mt-2 w-72 bg-[#FAF8F5] rounded-xl shadow-xl border border-brand-beige z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="absolute right-0 mt-2 w-72 bg-surface rounded-xl shadow-xl border border-brand-beige z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
             {/* User Details */}
             <div className="p-4 bg-brand-cream/60 border-b border-brand-beige/70">
               <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ export function UserDropdown({ userProfile }: { userProfile?: any }) {
             </div>
 
             {/* Shift Realtime Info */}
-            <div className="p-3 bg-[#FAF8F5] border-b border-brand-beige/70">
+            <div className="p-3 bg-surface border-b border-brand-beige/70">
               <div className="p-2.5 rounded-lg bg-brand-cream/40 border border-brand-beige/70 text-xs space-y-1.5">
                 <div className="flex items-center justify-between text-brand-charcoal/70">
                   <span className="flex items-center gap-1.5 font-medium"><Clock className="w-3.5 h-3.5" /> Login</span>

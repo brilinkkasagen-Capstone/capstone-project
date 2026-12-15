@@ -186,10 +186,10 @@ export function FullActivityLogModal({ isOpen, onClose }: FullActivityLogModalPr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-brand-dark/60 backdrop-blur-xs animate-fade-in font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-brand-dark/60 animate-fade-in font-sans">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-6xl bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] z-10">
+      <div className="relative w-full max-w-6xl bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col max-h-[92vh] z-10">
         {/* Header Modal */}
         <div className="bg-brand-dark text-white px-5 pt-4 pb-4 shrink-0 border-b border-brand-dark-hover">
           {/* Single row: icon + title block + action buttons */}
@@ -350,7 +350,7 @@ export function FullActivityLogModal({ isOpen, onClose }: FullActivityLogModalPr
         <div className="flex-1 overflow-y-auto min-h-[350px]">
           <table className="w-full text-left border-collapse text-[12px]">
             <thead>
-              <tr className="bg-brand-cream/30 border-b border-brand-beige/50 text-brand-charcoal-muted font-extrabold uppercase tracking-wider text-[10px] sticky top-0 z-10 backdrop-blur-xs">
+              <tr className="bg-brand-cream/30 border-b border-brand-beige/50 text-brand-charcoal-muted font-extrabold uppercase tracking-wider text-[10px] sticky top-0 z-10">
                 <th className="px-5 py-3 w-32">Waktu</th>
                 <th className="px-5 py-3 w-40">Staf Kasir</th>
                 <th className="px-5 py-3 w-44">Tipe Aktivitas</th>

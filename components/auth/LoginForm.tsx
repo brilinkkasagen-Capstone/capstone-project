@@ -272,8 +272,8 @@ export default function LoginForm({ embedded = false }: LoginFormProps) {
 
       {/* Help Modal */}
       {showHelpModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/50 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-[24px] w-full max-w-[400px] shadow-2xl border border-brand-beige/50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/50 animate-fade-in">
+          <div className="bg-white rounded-[24px] w-full max-w-[400px] shadow-pop border border-brand-beige/50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between p-6 border-b border-brand-beige/40">
               <h3 className="font-extrabold text-[18px] text-brand-dark">Bantuan Login</h3>
               <button
@@ -301,7 +301,7 @@ export default function LoginForm({ embedded = false }: LoginFormProps) {
                   href="https://wa.me/6281234567890"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-[13px] rounded-xl shadow-sm transition-colors"
+                  className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-[13px] rounded-xl shadow-sm transition-colors"
                 >
                   <MessageCircle className="w-[18px] h-[18px]" />
                   Hubungi WhatsApp Support

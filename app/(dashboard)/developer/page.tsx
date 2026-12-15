@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState } from 'react';
 import { HealthMetricsGrid } from './components/HealthMetricsGrid';
 import { DevPageHeader } from './components/DevPageHeader';
@@ -18,7 +19,7 @@ export default function DeveloperOverviewPage() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-[#FAF8F5] font-sans">
+    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-surface font-sans">
       {/* ── 1. SIGNATURE DEV CONTROL HUB (HEADER) ── */}
       <DevPageHeader
         moduleName="SYSTEM OVERVIEW"
@@ -78,7 +79,7 @@ export default function DeveloperOverviewPage() {
             <div className="p-5 border-b border-brand-beige/40 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/70 flex items-center justify-center text-[20px] shadow-2xs">
-                  🗄️
+                  <Glyph e="🗄️" />
                 </div>
                 <div>
                   <h3 className="text-[13.5px] font-bold text-brand-charcoal">Turso Distributed Database</h3>
@@ -124,7 +125,7 @@ export default function DeveloperOverviewPage() {
             <div className="p-5 border-b border-brand-beige/40 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-800 border border-blue-200/70 flex items-center justify-center text-[20px] shadow-2xs">
-                  💻
+                  <Glyph e="💻" />
                 </div>
                 <div>
                   <h3 className="text-[13.5px] font-bold text-brand-charcoal">Runtime Environment</h3>

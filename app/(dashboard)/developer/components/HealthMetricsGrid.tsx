@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { Database, HardDrive, Clock, Activity, AlertTriangle } from 'lucide-react';
 import type { SystemHealth } from '../types/developer';
@@ -68,17 +69,17 @@ export function HealthMetricsGrid() {
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {/* ── CARD 1: Turso Latency (Live Hero Indicator) ── */}
       <div
-        className={`relative overflow-hidden rounded-2xl border-t-[3px] p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between ${
+        className={`relative overflow-hidden rounded-2xl p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between ${
           metrics.databaseLatencyMs > 200
-            ? 'bg-gradient-to-br from-rose-50/70 via-rose-50/20 to-white border-x border-b border-rose-200/80 border-t-rose-600'
+            ? ' bg-white   border-x border-b border-rose-200/80'
             : metrics.databaseLatencyMs > 100
-            ? 'bg-gradient-to-br from-amber-50/70 via-amber-50/20 to-white border-x border-b border-amber-200/80 border-t-amber-500'
-            : 'bg-gradient-to-br from-emerald-50/70 via-emerald-50/20 to-white border-x border-b border-emerald-200/80 border-t-emerald-600'
+            ? ' bg-white   border-x border-b border-amber-200/80'
+            : ' bg-white   border-x border-b border-emerald-200/80'
         }`}
       >
         {/* Large watermark background glyph */}
         <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
-          ⚡
+          <Glyph e="⚡" />
         </div>
 
         <div className="relative z-10 flex items-start gap-3.5">
@@ -91,7 +92,7 @@ export function HealthMetricsGrid() {
                 : 'bg-emerald-100 text-emerald-700 border border-emerald-200/70'
             }`}
           >
-            ⚡
+            <Glyph e="⚡" />
           </div>
 
           <div className="flex-1 min-w-0">
@@ -126,15 +127,15 @@ export function HealthMetricsGrid() {
       </div>
 
       {/* ── CARD 2: Active Staff Shifts ── */}
-      <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-blue-500 border-x border-b border-blue-200/80 bg-gradient-to-br from-blue-50/70 via-blue-50/20 to-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
+      <div className="relative overflow-hidden rounded-2xl border-x border-b border-blue-200/80  bg-white   p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
         {/* Large watermark background glyph */}
         <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
-          👥
+          <Glyph e="👥" />
         </div>
 
         <div className="relative z-10 flex items-start gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 border border-blue-200/70 flex items-center justify-center shrink-0 shadow-2xs text-[22px]">
-            👥
+            <Glyph e="👥" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-1">
@@ -159,7 +160,7 @@ export function HealthMetricsGrid() {
 
           <div className="mt-2.5 flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold border uppercase bg-blue-50 border-blue-200 text-blue-800">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
               Sesi Terbuka
             </span>
             <span className="text-[10px] text-brand-charcoal/50 font-mono">POS Terminal</span>
@@ -168,15 +169,15 @@ export function HealthMetricsGrid() {
       </div>
 
       {/* ── CARD 3: System Uptime & Memory Allocation Gauge (Span 2 Kolom Bento) ── */}
-      <div className="sm:col-span-2 relative overflow-hidden rounded-2xl border-t-[3px] border-t-amber-500 border-x border-b border-amber-200/80 bg-gradient-to-br from-amber-50/50 via-white to-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
+      <div className="sm:col-span-2 relative overflow-hidden rounded-2xl border-x border-b border-amber-200/80  bg-white   p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
         {/* Large watermark background glyph */}
         <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[64px] opacity-[0.08] font-black leading-none">
-          🖴
+          <Glyph e="🖴" />
         </div>
 
         <div className="relative z-10 flex items-start gap-3.5 pb-3 border-b border-brand-beige/40">
           <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 border border-amber-200/70 flex items-center justify-center shrink-0 shadow-2xs text-[22px]">
-            🖴
+            <Glyph e="🖴" />
           </div>
 
           <div className="flex-1 min-w-0">

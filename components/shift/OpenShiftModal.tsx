@@ -79,9 +79,9 @@ export function OpenShiftModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-brand-dark/60 backdrop-blur-xs flex justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-brand-dark/60 flex justify-center p-4">
       {/* Modal Box */}
-      <div className="relative bg-[#FAF8F5] rounded-3xl shadow-2xl w-full max-w-lg border border-brand-beige flex flex-col overflow-hidden animate-fade-in my-auto">
+      <div className="relative bg-surface rounded-2xl shadow-pop w-full max-w-lg border border-brand-beige flex flex-col overflow-hidden animate-fade-in my-auto">
         
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4.5 border-b border-brand-beige/60 bg-brand-cream/50">

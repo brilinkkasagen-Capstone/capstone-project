@@ -4,6 +4,18 @@ import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import type { Profile } from '@/lib/types'
+import { clearOfflineData } from '@/lib/offline/queryCache'
+
+const PROFILE_CACHE_KEY = 'pos-cached-profile-v1'
+
+function readCachedProfile(): Profile | null {
+  try {
+    const raw = localStorage.getItem(PROFILE_CACHE_KEY)
+    return raw ? (JSON.parse(raw) as Profile) : null
+  } catch {
+    return null
+  }
+}
 
 export function useAuth() {
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -106,9 +118,27 @@ export function useAuth() {
         }
       }
 
+      // Offline: pakai profil terakhir yang tersimpan agar kasir tetap bisa bekerja
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        const cached = readCachedProfile()
+        if (cached) {
+          setProfile(cached)
+          setLoading(false)
+          return
+        }
+      }
+
       try {
         const { data: { user }, error: userError } = await supabase.auth.getUser()
         if (userError || !user) {
+          if (typeof navigator !== 'undefined' && !navigator.onLine) {
+            const cached = readCachedProfile()
+            if (cached) {
+              setProfile(cached)
+              setLoading(false)
+              return
+            }
+          }
           setProfile(null)
           setLoading(false)
           return
@@ -138,11 +168,13 @@ export function useAuth() {
         if (data && !error) {
           const rawRole = (data.role ?? 'kasir').toLowerCase();
           const normalizedRole = rawRole === 'karyawan' ? 'kasir' : rawRole;
-          setProfile({
+          const fullProfile = {
             ...data,
             role: normalizedRole,
             permissions: userPermissions,
-          } as any)
+          } as any
+          setProfile(fullProfile)
+          try { localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(fullProfile)) } catch {}
         } else {
           // Fallback to local user session metadata if profiles DB query returns null or errors out
           const rawRole = (user.user_metadata?.role ?? 'KASIR').toLowerCase();
@@ -161,6 +193,8 @@ export function useAuth() {
         }
       } catch (err) {
         console.error('Error fetching user profile, using metadata fallback:', err)
+        const cached = readCachedProfile()
+        if (cached) setProfile(cached)
       } finally {
         setLoading(false)
       }
@@ -219,6 +253,7 @@ export function useAuth() {
       document.cookie = "owner-mock-session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
       document.cookie = "cashier-mock-session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
       sessionStorage.removeItem('impersonated_user')
+      await clearOfflineData()
       await supabase.auth.signOut()
       window.location.href = '/login'
     } else {

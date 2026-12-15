@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { StaffUser, StaffRole, StaffPermissions, CreateStaffPayload, ROLE_PERMISSION_PRESETS, PERMISSION_CATEGORIES, DEFAULT_STAFF_PERMISSIONS } from '../types/staff-master';
@@ -98,10 +99,10 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10">
+      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10">
         {/* Header */}
         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -116,7 +117,7 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
         </div>
 
         {/* Multi-step progress bar */}
-        <div className="bg-[#FAF8F5] border-b border-brand-beige/60 px-5 py-2.5 flex items-center justify-between text-[10px] font-black uppercase text-brand-charcoal-muted shrink-0">
+        <div className="bg-surface border-b border-brand-beige/60 px-5 py-2.5 flex items-center justify-between text-[10px] font-black uppercase text-brand-charcoal-muted shrink-0">
           <span className={step === 1 ? 'text-brand-terracotta' : 'text-brand-charcoal-muted'}>1. Data Diri</span>
           <span className="w-6 h-px bg-brand-beige/60" />
           <span className={step === 2 ? 'text-brand-terracotta' : 'text-brand-charcoal-muted'}>2. PIN Kredensial</span>
@@ -138,7 +139,7 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
                   placeholder="Contoh: Siti Aminah"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-[#FAF8F5] focus:bg-white text-brand-charcoal font-bold"
+                  className="w-full px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-surface focus:bg-white text-brand-charcoal font-bold"
                 />
               </div>
 
@@ -150,7 +151,7 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
                   placeholder="Contoh: sitiaminah"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-[#FAF8F5] focus:bg-white text-brand-charcoal font-mono font-bold"
+                  className="w-full px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-surface focus:bg-white text-brand-charcoal font-mono font-bold"
                 />
               </div>
 
@@ -162,7 +163,7 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
                   placeholder="Contoh: 08123456789"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-[#FAF8F5] focus:bg-white text-brand-charcoal font-bold"
+                  className="w-full px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-surface focus:bg-white text-brand-charcoal font-bold"
                 />
               </div>
 
@@ -200,7 +201,7 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
                   placeholder="------"
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-                  className="w-full text-center tracking-widest px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-[#FAF8F5] focus:bg-white font-mono font-bold text-brand-charcoal text-[14px]"
+                  className="w-full text-center tracking-widest px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-surface focus:bg-white font-mono font-bold text-brand-charcoal text-[14px]"
                 />
               </div>
 
@@ -213,7 +214,7 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
                   placeholder="------"
                   value={confirmPin}
                   onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, ''))}
-                  className="w-full text-center tracking-widest px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-[#FAF8F5] focus:bg-white font-mono font-bold text-brand-charcoal text-[14px]"
+                  className="w-full text-center tracking-widest px-3 py-2 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-surface focus:bg-white font-mono font-bold text-brand-charcoal text-[14px]"
                 />
               </div>
             </div>
@@ -234,21 +235,21 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
                     onClick={() => applyPreset('TRAINEE')}
                     className="py-1.5 px-2 border border-slate-200 hover:bg-slate-50 rounded-xl text-[10px] font-bold cursor-pointer"
                   >
-                    🌱 Trainee
+                    <Glyph e="🌱" className="mr-1" /> Trainee
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset('JUNIOR_CASHIER')}
                     className="py-1.5 px-2 border border-slate-200 hover:bg-slate-50 rounded-xl text-[10px] font-bold cursor-pointer"
                   >
-                    💼 Standar (Junior)
+                    <Glyph e="💼" className="mr-1" /> Standar (Junior)
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset('SENIOR_CASHIER')}
                     className="py-1.5 px-2 border border-slate-200 hover:bg-slate-50 rounded-xl text-[10px] font-bold cursor-pointer"
                   >
-                    👑 Senior (Full)
+                    <Glyph e="👑" className="mr-1" /> Senior (Full)
                   </button>
                 </div>
               </div>

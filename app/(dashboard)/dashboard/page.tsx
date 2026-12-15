@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { AIChatDrawer } from '@/components/ai/AIChatDrawer';
@@ -289,17 +290,17 @@ export default function ExecutiveDashboard() {
 
   if (isStatsLoading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5]">
+      <div className="flex h-screen w-full items-center justify-center bg-surface">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-dark border-t-transparent" />
-          <span className="text-sm font-semibold text-brand-charcoal-muted">Memuat dashboard eksekutif...</span>
+          <span className="text-sm font-semibold text-brand-charcoal-muted">Memuat ringkasan...</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#FAF8F5] relative">
+    <div className="flex h-screen w-full overflow-hidden bg-surface relative">
       {/* Sidebar */}
       <div className="hidden lg:block">
         <Sidebar />
@@ -309,10 +310,10 @@ export default function ExecutiveDashboard() {
       {isMobileSidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-brand-dark/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-brand-dark/40"
             onClick={() => setIsMobileSidebarOpen(false)}
           />
-          <div className="relative flex w-auto bg-white shadow-2xl">
+          <div className="relative flex w-auto bg-white shadow-pop">
             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
           </div>
         </div>
@@ -324,7 +325,7 @@ export default function ExecutiveDashboard() {
         {/* Header */}
         <OwnerPageHeader
           emoji="🏠"
-          title="Dashboard Eksekutif"
+          title="Ringkasan"
           subtitle="Analisis bisnis & performa outlet Agen BRILink"
           onMenuClick={() => setIsMobileSidebarOpen(true)}
 
@@ -347,12 +348,12 @@ export default function ExecutiveDashboard() {
                   <div className="mt-1 space-y-1">
                     {stats.alerts.lowBalanceAccounts.map((alert: any, i: number) => (
                       <p key={i} className="text-[11px] text-amber-700">
-                        ⚠️ Saldo EDC rendah: <span className="font-semibold">{alert}</span> di bawah batas minimum (Rp 3.000.000)
+                        <Glyph e="⚠️" className="mr-1" /> Saldo EDC rendah: <span className="font-semibold">{alert}</span> di bawah batas minimum (Rp 3.000.000)
                       </p>
                     ))}
                     {stats.alerts.unmatchedShiftsCount > 0 && (
                       <p className="text-[11px] text-amber-700">
-                        🔴 Ditemukan <span className="font-bold">{stats.alerts.unmatchedShiftsCount} laporan shift kasir</span> dengan selisih kas opname!
+                        <Glyph e="🔴" className="mr-1" /> Ditemukan <span className="font-bold">{stats.alerts.unmatchedShiftsCount} laporan shift kasir</span> dengan selisih kas opname!
                       </p>
                     )}
                   </div>
@@ -371,16 +372,15 @@ export default function ExecutiveDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 font-sans">
 
             {/* Laba Bersih Card */}
-            <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden ring-1 ring-emerald-500/20 bg-gradient-to-b from-white to-emerald-50/15">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-emerald-500" />
+            <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden ">
               <div className="flex justify-between items-center">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Laba Bersih (Net Profit)</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Laba Bersih</span>
                 <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[18px]">
-                  📈
+                  <Glyph e="📈" />
                 </div>
               </div>
               <div>
-                <p className="text-[20px] font-black text-emerald-700 leading-tight tabular-nums">{formatRupiah(filteredStats.netProfit)}</p>
+                <p className="text-[26px] font-black text-emerald-700 leading-tight tabular-nums">{formatRupiah(filteredStats.netProfit)}</p>
                 <p className="text-[10px] text-brand-charcoal-muted mt-1">Laba bersih berdasarkan waktu terpilih</p>
               </div>
               <div className="pt-2 border-t border-brand-beige/40 flex justify-between text-[10px] text-brand-charcoal-muted font-semibold">
@@ -390,53 +390,40 @@ export default function ExecutiveDashboard() {
             </div>
 
             {/* Likuiditas Digital Card */}
-            <div className="bg-brand-dark rounded-2xl border border-brand-beige/30 p-4.5 shadow-xs text-white space-y-3 relative overflow-hidden ring-1 ring-white/10">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-terracotta to-brand-cream/60" />
-              <div className="absolute right-2.5 top-2 text-white/5 text-[54px] font-black pointer-events-none">💳</div>
+            <div className="bg-brand-dark rounded-2xl border border-brand-beige/30 p-4.5 shadow-xs text-white space-y-3 relative overflow-hidden">
+              <div className="absolute right-2.5 top-2 text-white/5 text-[54px] font-black pointer-events-none"><Glyph e="💳" /></div>
               <div className="flex justify-between items-center">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-bluegray">Likuiditas Digital</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-bluegray">Saldo Digital</span>
                 <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-[18px]">
-                  💳
+                  <Glyph e="💳" />
                 </div>
               </div>
               <div>
                 <p className="text-[20px] font-black leading-tight text-white tabular-nums">{formatRupiah(liquidityBalances.totalDigitalLiquidity)}</p>
                 <p className="text-[10px] text-brand-bluegray mt-1">Gabungan seluruh saldo EDC & Bank</p>
               </div>
-              <div className="pt-2 border-t border-white/10 flex justify-between text-[10px] text-brand-cream/80">
-                <span>Aktif Terpantau</span>
-                <span className="text-emerald-400 font-bold">Terkonsolidasi</span>
-              </div>
             </div>
 
             {/* Uang Tunai Laci Card */}
-            <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden ring-1 ring-amber-500/20">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-amber-500" />
+            <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden">
               <div className="flex justify-between items-center">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Uang Tunai Laci</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Kas Laci</span>
                 <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[18px]">
-                  💵
+                  <Glyph e="💵" />
                 </div>
               </div>
               <div>
                 <p className="text-[20px] font-black text-brand-charcoal leading-tight tabular-nums">{formatRupiah(liquidityBalances.totalPhysicalCash)}</p>
                 <p className="text-[10px] text-brand-charcoal-muted mt-1">Total estimasi fisik kas laci aktif</p>
               </div>
-              <div className="pt-2 border-t border-brand-beige/40 flex justify-between text-[10px] text-brand-charcoal-muted font-semibold">
-                <span>Shift Aktif</span>
-                <span className="text-brand-dark flex items-center gap-1 font-bold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live Kasir
-                </span>
-              </div>
             </div>
 
             {/* Volume Gross Card */}
-            <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden ring-1 ring-brand-terracotta/20">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-brand-terracotta" />
+            <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden">
               <div className="flex justify-between items-center">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Volume Gross</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Transaksi</span>
                 <div className="w-9 h-9 rounded-xl bg-brand-terracotta/10 border border-brand-terracotta/20 flex items-center justify-center text-[18px]">
-                  📊
+                  <Glyph e="📊" />
                 </div>
               </div>
               <div>
@@ -461,12 +448,12 @@ export default function ExecutiveDashboard() {
                 : 'text-brand-charcoal-muted hover:text-brand-charcoal hover:bg-brand-cream/60'
                 }`}
             >
-              <span>📊 Analisis Finansial & Tren</span>
+              <span><Glyph e="📊" className="mr-1" /> Grafik</span>
               <span className={`text-[10px] py-0.5 px-2 rounded-full font-bold ${activeTab === 'financial'
                 ? 'bg-white/15 text-brand-cream'
                 : 'bg-brand-cream text-brand-charcoal-muted'
                 }`}>
-                Grafik & Komposisi
+                Tren & Komposisi
               </span>
             </button>
 
@@ -479,16 +466,16 @@ export default function ExecutiveDashboard() {
                 }`}
             >
               <div className="flex items-center gap-1.5">
-                <span>🏪 Operasional Kasir & Kas</span>
+                <span><Glyph e="🏪" className="mr-1" /> Aktivitas Kasir</span>
                 {stats.alerts.unmatchedShiftsCount > 0 && (
-                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" title="Ada selisih shift kasir" />
+                  <span className="w-2 h-2 rounded-full bg-rose-500" title="Ada selisih shift kasir" />
                 )}
               </div>
               <span className={`text-[10px] py-0.5 px-2 rounded-full font-bold ${activeTab === 'operational'
                 ? 'bg-white/15 text-brand-cream'
                 : 'bg-brand-cream text-brand-charcoal-muted'
                 }`}>
-                Audit & Log Kasir
+                Catatan Kasir
               </span>
             </button>
           </div>
@@ -506,11 +493,10 @@ export default function ExecutiveDashboard() {
                 {/* ── PIE / DONUT CHART (Takes 1 column) ── */}
                 <div className="bg-white rounded-2xl border border-brand-beige/80 p-5 shadow-xs space-y-4 flex flex-col relative overflow-hidden">
                   {/* Accent top stripe */}
-                  <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-terracotta via-amber-400 to-brand-terracotta/40" />
 
                   <div className="flex items-center gap-2.5 border-b border-brand-beige/40 pb-3.5">
                     <div className="w-8 h-8 rounded-xl bg-brand-cream/80 border border-brand-beige/60 flex items-center justify-center text-[15px] shadow-2xs">
-                      📊
+                      <Glyph e="📊" />
                     </div>
                     <div>
                       <h3 className="font-bold text-[14px] text-brand-charcoal leading-tight">Komposisi Layanan</h3>
@@ -523,7 +509,7 @@ export default function ExecutiveDashboard() {
                       const total = filteredStats.txCount || 1; // Prevent div zero
 
                       // Palette for top 5 using harmonized brand palette
-                      const colors = ['#1E293B', '#C85A32', '#10B981', '#D97706', '#64748B', '#8C7A6B'];
+                      const colors = ['var(--color-ink)', 'var(--color-brand-terracotta)', 'var(--color-success)', 'var(--color-warning)', 'var(--color-brand-dark)', 'var(--color-brand-beige)'];
 
                       let accumulatedPct = 0;
                       const slices: { color: string, name: string, pct: number, start: number, end: number }[] = [];
@@ -544,7 +530,7 @@ export default function ExecutiveDashboard() {
                       }
 
                       const gradStr = filteredStats.txCount === 0
-                        ? 'conic-gradient(#E8E3D9 0% 100%)'
+                        ? 'conic-gradient(var(--color-brand-cream) 0% 100%)'
                         : `conic-gradient(${slices.map(s => `${s.color} ${s.start}% ${s.end}%`).join(', ')})`;
 
                       return (
@@ -604,16 +590,16 @@ export default function ExecutiveDashboard() {
                 const unmatchedCount = stats.alerts?.unmatchedShiftsCount || 0;
 
                 return (
-                  <div className="bg-gradient-to-r from-brand-cream-light to-brand-beige/20 border border-brand-beige/80 rounded-2xl p-5 shadow-xs space-y-3 relative overflow-hidden font-sans">
-                    <div className="absolute right-4 top-4 text-brand-dark/5 text-5xl">✨</div>
+                  <div className=" bg-brand-cream-light  border border-brand-beige/80 rounded-2xl p-5 shadow-xs space-y-3 relative overflow-hidden font-sans">
+                    <div className="absolute right-4 top-4 text-brand-dark/5 text-5xl"><Glyph e="✨" /></div>
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4.5 h-4.5 text-brand-terracotta animate-pulse" />
-                      <h3 className="font-bold text-[14px] text-brand-charcoal">Analisa AI Co-Pilot Bisnis Anda</h3>
+                      <Sparkles className="w-4.5 h-4.5 text-brand-terracotta" />
+                      <h3 className="font-bold text-[14px] text-brand-charcoal">Catatan Asisten AI</h3>
                       <span className="bg-brand-cream text-brand-dark text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border border-brand-beige/60">Insight Operasional</span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
                       {/* Card 1: Kas Fisik */}
-                      <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
+                      <div className="bg-white/90 p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
                         <span className={`text-[10px] font-extrabold uppercase tracking-wider ${physicalCash >= 3000000 ? 'text-emerald-600' : physicalCash > 0 ? 'text-amber-600' : 'text-brand-dark'}`}>
                           {physicalCash >= 3000000 ? 'Kas Fisik Optimal' : physicalCash > 0 ? 'Kas Fisik Terbatas' : 'Kas Fisik Laci'}
                         </span>
@@ -629,7 +615,7 @@ export default function ExecutiveDashboard() {
                       </div>
 
                       {/* Card 2: Likuiditas Digital */}
-                      <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
+                      <div className="bg-white/90 p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
                         <span className={`text-[10px] font-extrabold uppercase tracking-wider ${lowAccounts.length > 0 ? 'text-rose-500' : 'text-brand-dark'}`}>
                           {lowAccounts.length > 0 ? 'Peringatan Saldo Rendah' : 'Likuiditas Operasional'}
                         </span>
@@ -643,7 +629,7 @@ export default function ExecutiveDashboard() {
                       </div>
 
                       {/* Card 3: Rekonsiliasi Shift */}
-                      <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
+                      <div className="bg-white/90 p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
                         <span className={`text-[10px] font-extrabold uppercase tracking-wider ${unmatchedCount > 0 ? 'text-rose-500' : 'text-emerald-600'}`}>
                           {unmatchedCount > 0 ? 'Audit Selisih Kas' : 'Integritas Kasir'}
                         </span>

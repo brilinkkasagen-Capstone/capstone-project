@@ -17,13 +17,13 @@ export function ActivityDetailModal({ isOpen, onClose, log }: ActivityDetailModa
   // Resolve Activity Type Label
   const getActivityTypeLabel = (type: string) => {
     switch (type) {
-      case 'TRANSACTION': return '🛒 TRANSAKSI POS KASIR';
-      case 'REBALANCE': return '🔄 PEMINDAHAN SALDO (REBALANCE)';
-      case 'SHIFT_START': return '🚪 PEMBUKAAN SHIFT';
-      case 'SHIFT_END': return '🚪 PENUTUPAN SHIFT';
-      case 'EXPENSE_ADD': return '💸 PENGELUARAN OPEX TOKO';
-      case 'VOID_TRANSACTION': return '⚠️ PEMBATALAN TRANSAKSI (VOID)';
-      case 'ADMIN_OVERRIDE': return '⚙️ OVERRIDE ADMIN MANUAL';
+      case 'TRANSACTION': return 'TRANSAKSI POS KASIR';
+      case 'REBALANCE': return 'PEMINDAHAN SALDO (REBALANCE)';
+      case 'SHIFT_START': return 'PEMBUKAAN SHIFT';
+      case 'SHIFT_END': return 'PENUTUPAN SHIFT';
+      case 'EXPENSE_ADD': return 'PENGELUARAN OPEX TOKO';
+      case 'VOID_TRANSACTION': return 'PEMBATALAN TRANSAKSI (VOID)';
+      case 'ADMIN_OVERRIDE': return 'OVERRIDE ADMIN MANUAL';
       default: return type;
     }
   };
@@ -34,10 +34,10 @@ export function ActivityDetailModal({ isOpen, onClose, log }: ActivityDetailModa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10">
+      <div className="relative w-full max-w-lg bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10">
         {/* Header */}
         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
           <div className="flex items-center gap-2">

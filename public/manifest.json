@@ -1,7 +1,7 @@
 {
-  "name": "BRILink POS Digital",
-  "short_name": "BRILink POS",
-  "description": "Sistem Point of Sale Digital Multi-Platform Agen BRILink",
+  "name": "Kas Agen",
+  "short_name": "Kas Agen",
+  "description": "Aplikasi kasir dan pencatatan transaksi untuk agen BRILink",
   "start_url": "/pos",
   "display": "standalone",
   "background_color": "#0f172a",

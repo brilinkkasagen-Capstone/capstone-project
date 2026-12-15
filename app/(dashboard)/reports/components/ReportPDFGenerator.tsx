@@ -180,7 +180,7 @@ export function FinancialReportPDFDocument({
         <View style={styles.header}>
           <View style={styles.headerLeft}>
             <Text style={styles.title}>LAPORAN KINERJA BISNIS & LABA RUGI</Text>
-            <Text style={styles.subtitle}>Agen BRILink Gemilang POS Auditor • Transparansi 100%</Text>
+            <Text style={styles.subtitle}>Kas Agen • Agen BRILink</Text>
           </View>
           <View style={styles.datePill}>
             <Text style={{ fontWeight: 'bold' }}>Periode: {summary.periodLabel}</Text>
@@ -189,7 +189,7 @@ export function FinancialReportPDFDocument({
         </View>
 
         {/* AI Co-Pilot Strategic Briefing */}
-        <Text style={styles.sectionTitle}>AI Executive Advisor & Health Score ({aiAdvice.healthScore}/100)</Text>
+        <Text style={styles.sectionTitle}>Saran Keuangan AI & Skor Kesehatan ({aiAdvice.healthScore}/100)</Text>
         <View style={styles.aiContainer}>
           <Text style={styles.aiTitle}>Ringkasan Finansial:</Text>
           {aiAdvice.executiveSummary.map((text, idx) => (
@@ -206,11 +206,11 @@ export function FinancialReportPDFDocument({
         <Text style={styles.sectionTitle}>Ringkasan KPI Finansial</Text>
         <View style={styles.kpiGrid}>
           <View style={styles.kpiCard}>
-            <Text style={styles.kpiLabel}>Omset Gross</Text>
+            <Text style={styles.kpiLabel}>Omzet</Text>
             <Text style={styles.kpiVal}>{formatRupiah(summary.grossVolume)}</Text>
           </View>
           <View style={styles.kpiCard}>
-            <Text style={styles.kpiLabel}>Beban COGS Bank</Text>
+            <Text style={styles.kpiLabel}>Biaya Bank</Text>
             <Text style={[styles.kpiVal, styles.kpiLoss]}>-{formatRupiah(summary.cogsBankFee)}</Text>
           </View>
           <View style={styles.kpiCard}>
@@ -218,7 +218,7 @@ export function FinancialReportPDFDocument({
             <Text style={[styles.kpiVal, styles.kpiLoss]}>-{formatRupiah(summary.totalOpex)}</Text>
           </View>
           <View style={styles.kpiCard}>
-            <Text style={styles.kpiLabel}>Net Profit Riil</Text>
+            <Text style={styles.kpiLabel}>Laba Bersih</Text>
             <Text style={[styles.kpiVal, styles.kpiProfit]}>{formatRupiah(summary.netProfitReal)}</Text>
           </View>
         </View>
@@ -244,7 +244,7 @@ export function FinancialReportPDFDocument({
         </View>
 
         {/* Detailed P&L */}
-        <Text style={styles.sectionTitle}>Breakdown Laba-Rugi Statement (P&L)</Text>
+        <Text style={styles.sectionTitle}>Rincian Laba Rugi Statement (P&L)</Text>
         <View style={styles.table}>
           <View style={styles.tableHeader}>
             <Text style={[styles.tableHeaderCol, { flex: 2 }]}>Deskripsi Akun</Text>
@@ -261,14 +261,14 @@ export function FinancialReportPDFDocument({
           </View>
 
           <View style={styles.tableRow}>
-            <Text style={[styles.tableRowCol, { flex: 2 }]}>Merchant Fee / COGS Bank</Text>
+            <Text style={[styles.tableRowCol, { flex: 2 }]}>Biaya Merchant / Biaya Bank</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right', color: '#e11d48' }]}>-{formatRupiah(summary.cogsBankFee)}</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right', color: '#e11d48' }]}>-{formatRupiah(summary.cogsBankFee)}</Text>
           </View>
 
           <View style={[styles.tableRow, { backgroundColor: '#f8fafc', fontWeight: 'bold' }]}>
-            <Text style={[styles.tableRowCol, { flex: 2, fontWeight: 'bold' }]}>Gross Profit (Laba Kotor)</Text>
+            <Text style={[styles.tableRowCol, { flex: 2, fontWeight: 'bold' }]}>Laba Kotor</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right', fontWeight: 'bold' }]}>{formatRupiah(summary.grossProfit)}</Text>
@@ -291,7 +291,7 @@ export function FinancialReportPDFDocument({
           </View>
 
           <View style={[styles.tableRow, { backgroundColor: '#ecfdf5', borderTop: '1px solid #10b981' }]}>
-            <Text style={[styles.tableRowCol, { flex: 2, fontWeight: 'bold', color: '#065f46' }]}>Net Profit Riil (Laba Bersih)</Text>
+            <Text style={[styles.tableRowCol, { flex: 2, fontWeight: 'bold', color: '#065f46' }]}>Laba Bersih</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right', fontWeight: 'bold', color: '#059669', fontSize: 9.5 }]}>{formatRupiah(summary.netProfitReal)}</Text>

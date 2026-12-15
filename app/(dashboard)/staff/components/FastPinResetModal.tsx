@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { StaffUser, ResetPinPayload } from '../types/staff-master';
 import { X, Key, ShieldAlert, Sparkles } from 'lucide-react';
@@ -53,10 +54,10 @@ export function FastPinResetModal({ isOpen, onClose, staff, onReset }: FastPinRe
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10">
+      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10">
         {/* Header */}
         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
@@ -77,7 +78,7 @@ export function FastPinResetModal({ isOpen, onClose, staff, onReset }: FastPinRe
         <form onSubmit={handleSubmit} className="p-5 space-y-4 text-[12px] text-slate-600 font-semibold">
           
           {/* Target Staff detail */}
-          <div className="bg-[#FAF8F5] border border-brand-beige/60 p-3.5 rounded-2xl">
+          <div className="bg-surface border border-brand-beige/60 p-3.5 rounded-2xl">
             <span className="text-[9px] text-brand-charcoal-muted uppercase font-black tracking-wider block">Staf Terpilih</span>
             <p className="font-extrabold text-brand-charcoal text-[13px]">{staff.fullName}</p>
             <p className="text-[10px] text-brand-charcoal-muted font-mono mt-0.5">Username: @{staff.username}</p>
@@ -104,7 +105,7 @@ export function FastPinResetModal({ isOpen, onClose, staff, onReset }: FastPinRe
               placeholder="------"
               value={newPin}
               onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
-              className="w-full text-center tracking-widest px-3 py-2.5 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-[#FAF8F5] focus:bg-white font-mono font-bold text-brand-charcoal text-[16px]"
+              className="w-full text-center tracking-widest px-3 py-2.5 border border-brand-beige/60 rounded-xl outline-none focus:border-brand-terracotta bg-surface focus:bg-white font-mono font-bold text-brand-charcoal text-[16px]"
             />
           </div>
 
@@ -137,7 +138,7 @@ export function FastPinResetModal({ isOpen, onClose, staff, onReset }: FastPinRe
               type="submit"
               className="py-2 px-4.5 bg-brand-dark hover:bg-brand-charcoal text-white font-extrabold rounded-xl transition-all active:scale-95 cursor-pointer"
             >
-              🔒 Terapkan PIN Baru
+              <Glyph e="🔒" className="mr-1" /> Terapkan PIN Baru
             </button>
           </div>
 

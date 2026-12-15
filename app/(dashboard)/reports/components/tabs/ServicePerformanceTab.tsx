@@ -21,11 +21,11 @@ export function ServicePerformanceTab({ services }: ServicePerformanceTabProps) 
 
   // Colors list for services
   const colors = [
-    { text: 'text-brand-dark', stroke: '#536972', bg: 'bg-brand-dark' },
-    { text: 'text-brand-terracotta', stroke: '#B87458', bg: 'bg-brand-terracotta' },
-    { text: 'text-emerald-500', stroke: '#10b981', bg: 'bg-emerald-500' },
-    { text: 'text-brand-bluegray', stroke: '#A6B2B5', bg: 'bg-brand-bluegray' },
-    { text: 'text-amber-500', stroke: '#f59e0b', bg: 'bg-amber-500' },
+    { text: 'text-brand-dark', stroke: 'var(--color-brand-dark)', bg: 'bg-brand-dark' },
+    { text: 'text-brand-terracotta', stroke: 'var(--color-brand-terracotta)', bg: 'bg-brand-terracotta' },
+    { text: 'text-emerald-500', stroke: 'var(--color-success)', bg: 'bg-emerald-500' },
+    { text: 'text-brand-bluegray', stroke: 'var(--color-brand-bluegray)', bg: 'bg-brand-bluegray' },
+    { text: 'text-amber-500', stroke: 'var(--color-warning)', bg: 'bg-amber-500' },
   ];
 
   return (
@@ -42,12 +42,12 @@ export function ServicePerformanceTab({ services }: ServicePerformanceTabProps) 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[12px]">
             <thead>
-              <tr className="bg-[#FAF8F5] border-b border-brand-beige/60 text-brand-charcoal-muted font-bold uppercase tracking-wider text-[11px]">
+              <tr className="bg-surface border-b border-brand-beige/60 text-brand-charcoal-muted font-bold uppercase tracking-wider text-[11px]">
                 <th className="px-4 py-3">Nama Layanan</th>
                 <th className="px-4 py-3 text-center">Volume Tx</th>
-                <th className="px-4 py-3 text-right">Gross Admin</th>
-                <th className="px-4 py-3 text-right">COGS Bank</th>
-                <th className="px-4 py-3 text-right text-emerald-600 font-bold">Net Profit</th>
+                <th className="px-4 py-3 text-right">Biaya Admin</th>
+                <th className="px-4 py-3 text-right">Biaya Bank</th>
+                <th className="px-4 py-3 text-right text-emerald-600 font-bold">Laba Bersih</th>
                 <th className="px-4 py-3 text-center">Margin %</th>
               </tr>
             </thead>
@@ -79,7 +79,7 @@ export function ServicePerformanceTab({ services }: ServicePerformanceTabProps) 
       <div className="bg-white rounded-2xl border border-brand-beige/60 shadow-sm p-5 flex flex-col justify-between space-y-4">
         <div className="border-b border-brand-beige/40 pb-3">
           <h3 className="text-[14px] font-extrabold text-brand-charcoal uppercase tracking-wider">
-            Distribusi Net Profit
+            Distribusi Laba Bersih
           </h3>
         </div>
 
@@ -92,7 +92,7 @@ export function ServicePerformanceTab({ services }: ServicePerformanceTabProps) 
               cy="50"
               r={radius}
               fill="transparent"
-              stroke="#E8E3D9"
+              stroke="var(--color-brand-cream)"
               strokeWidth="10"
             />
             {services.map((item, index) => {

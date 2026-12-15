@@ -114,9 +114,9 @@ export function ShiftClosingModal({ isOpen, onClose, initialSession }: ShiftClos
   }, [variance]);
 
   const statusLabel = useMemo(() => {
-    if (statusType === 'MATCH') return '🟢 MATCH (Sesuai)';
-    if (statusType === 'MINUS') return `🔴 MINUS (${formatRupiah(Math.abs(variance))})`;
-    return `🟡 PLUS (${formatRupiah(variance)})`;
+    if (statusType === 'MATCH') return 'MATCH (Sesuai)';
+    if (statusType === 'MINUS') return `MINUS (${formatRupiah(Math.abs(variance))})`;
+    return `PLUS (${formatRupiah(variance)})`;
   }, [statusType, variance]);
 
   // Note for discrepancy
@@ -261,9 +261,9 @@ export function ShiftClosingModal({ isOpen, onClose, initialSession }: ShiftClos
 
   if (isLoading) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
         <div className="bg-white rounded-2xl p-6 shadow-xl max-w-md w-full text-center space-y-4">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#001E36] border-t-transparent mx-auto" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-ink border-t-transparent mx-auto" />
           <p className="text-sm font-semibold text-slate-600">Mempersiapkan data rekonsiliasi shift...</p>
         </div>
       </div>
@@ -271,8 +271,8 @@ export function ShiftClosingModal({ isOpen, onClose, initialSession }: ShiftClos
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs overflow-y-auto">
-      <div className="relative bg-[#FAF8F5] rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden animate-fade-in my-8 border border-brand-beige">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 overflow-y-auto">
+      <div className="relative bg-surface rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden animate-fade-in my-8 border border-brand-beige">
         
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-brand-beige/60 bg-brand-cream/50">

@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useEffect, useState } from 'react';
 
 interface ImpersonationBannerProps {
@@ -62,7 +63,7 @@ export function ImpersonationBanner({ ownerName, onExit }: ImpersonationBannerPr
   return (
     <div className="bg-amber-500 text-white px-4 py-2.5 shadow-md flex items-center justify-between z-[9999] text-xs sm:text-sm font-semibold sticky top-0 w-full shrink-0">
       <div className="flex items-center gap-2 mx-auto">
-        <span className="text-base animate-pulse">⚠️</span>
+        <span className="text-base"><Glyph e="⚠️" /></span>
         <span>
           Mode Penyamaran Developer — Terhubung sebagai [<strong className="underline">{displayName}</strong> ({displayRole})]. Seluruh tindakan dicatat di Audit Log.
         </span>

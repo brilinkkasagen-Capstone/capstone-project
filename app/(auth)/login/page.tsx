@@ -1,3 +1,4 @@
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import LoginForm from '@/components/auth/LoginForm';
 
@@ -20,10 +21,9 @@ export default function LoginPage() {
         {/* ══════════════════════════════════════════
             LEFT PANEL — Login Form (Putih / Light)
             ══════════════════════════════════════════ */}
-        <div className="relative flex flex-col justify-center bg-[#FDFCFA] px-10 py-12 md:w-[48%] md:min-h-[600px]">
+        <div className="relative flex flex-col justify-center bg-surface px-10 py-12 md:w-[48%] md:min-h-[600px]">
 
           {/* Subtle top accent stripe */}
-          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-dark via-brand-terracotta to-transparent" />
 
           {/* Form content */}
           <div className="w-full max-w-[380px]">
@@ -61,7 +61,7 @@ export default function LoginPage() {
 
           {/* TOP: Logo row */}
           <div className="relative z-10 flex items-center gap-3">
-            <div className="rounded-lg border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.1em] text-white/80 backdrop-blur-sm">
+            <div className="rounded-lg border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.1em] text-white/80">
               BANK BRI
             </div>
             <div className="h-3.5 w-[1px] bg-white/20" />
@@ -88,8 +88,8 @@ export default function LoginPage() {
                 { emoji: '📊', label: 'Rekap Laporan Shift Otomatis', desc: 'Rekonsiliasi setiap akhir shift' },
               ].map((f) => (
                 <div key={f.label} className="flex items-center gap-3.5 group">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-terracotta/25 bg-brand-terracotta/12 text-[17px] transition-all group-hover:scale-110 group-hover:bg-brand-terracotta/20">
-                    {f.emoji}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-terracotta/25 bg-brand-terracotta/12 text-[17px] text-brand-cream transition-all group-hover:scale-110 group-hover:bg-brand-terracotta/20">
+                    <Glyph e={f.emoji} />
                   </div>
                   <div>
                     <p className="text-[13px] font-semibold text-white/85 leading-tight">{f.label}</p>
@@ -102,7 +102,7 @@ export default function LoginPage() {
 
           {/* BOTTOM: Security badge */}
           <div className="relative z-10">
-            <div className="inline-flex w-fit items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-[11.5px] font-medium text-brand-cream-light/60 backdrop-blur-sm">
+            <div className="inline-flex w-fit items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-[11.5px] font-medium text-brand-cream-light/60">
               <div className="relative h-2 w-2 shrink-0">
                 <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-70" />
                 <span className="relative block h-2 w-2 rounded-full bg-emerald-500" />

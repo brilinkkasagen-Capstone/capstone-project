@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import { useState, useEffect } from 'react';
 import type { ServiceItem } from './ServiceGrid';
 
@@ -90,7 +91,7 @@ export function TransactionSummary({
   const isCashValid = requiredCashAmount === 0 || (cashReceived >= requiredCashAmount);
 
   return (
-    <div className="flex flex-col bg-[#FAF8F5]">
+    <div className="flex flex-col bg-surface">
       {/* Title Header */}
       <div className="flex items-center gap-2.5 px-5 py-4 bg-brand-dark">
         <div className="w-1 h-4 rounded-full bg-brand-terracotta" />
@@ -103,7 +104,7 @@ export function TransactionSummary({
         {!selectedService ? (
           <div className="flex flex-col items-center justify-center py-10 px-6 text-center">
             <div className="w-16 h-16 rounded-2xl bg-white border border-brand-beige shadow-xs flex items-center justify-center text-3xl mb-4">
-              🧾
+              <Glyph e="🧾" />
             </div>
             <h3 className="text-[15px] font-extrabold text-brand-dark">Belum Ada Transaksi</h3>
             <p className="text-[12px] text-brand-charcoal/60 mt-1 max-w-[300px] leading-relaxed">
@@ -117,7 +118,7 @@ export function TransactionSummary({
                 { step: '3', label: 'Proses Struk', icon: '🖨️' },
               ].map(({ step, label, icon }) => (
                 <div key={step} className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-brand-beige shadow-2xs">
-                  <span className="text-xl">{icon}</span>
+                  <span className="text-xl"><Glyph e={icon} /></span>
                   <span className="text-[10px] font-black text-brand-terracotta uppercase tracking-wider">#{step}</span>
                   <span className="text-[11px] font-semibold text-brand-charcoal text-center leading-tight">{label}</span>
                 </div>
@@ -157,7 +158,7 @@ export function TransactionSummary({
             </div>
 
             {/* Total Header */}
-            <div className="relative px-5 py-5 border-b border-brand-beige bg-gradient-to-r from-brand-dark to-[#2a3f52] overflow-hidden">
+            <div className="relative px-5 py-5 border-b border-brand-beige  bg-brand-dark  overflow-hidden">
               {/* Decorative circle */}
               <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/5" />
               <div className="absolute -right-2 -bottom-8 w-20 h-20 rounded-full bg-white/5" />
@@ -186,7 +187,7 @@ export function TransactionSummary({
             {cfType === 'TRANSFER_STORE_BALANCE' && (
               <div className="p-3 bg-brand-cream/50 border border-brand-beige rounded-xl flex items-center justify-between">
                 <div className="flex items-center gap-2 text-brand-dark font-bold text-[12px]">
-                  <span className="text-[16px]">🏦</span>
+                  <span className="text-[16px]"><Glyph e="🏦" /></span>
                   <span>Rekening BRILink (Saldo Toko)</span>
                 </div>
                 <span className="text-[10px] bg-brand-dark text-white px-2 py-0.5 rounded font-bold">TERKUNCI</span>
@@ -196,7 +197,7 @@ export function TransactionSummary({
             {cfType === 'TRANSFER_CUSTOMER_BALANCE' && (
               <div className="p-3 bg-brand-cream/50 border border-brand-beige rounded-xl flex items-center justify-between">
                 <div className="flex items-center gap-2 text-brand-dark font-bold text-[12px]">
-                  <span className="text-[16px]">👤</span>
+                  <span className="text-[16px]"><Glyph e="👤" /></span>
                   <span>Rekening Nasabah (Mini ATM EDC)</span>
                 </div>
                 <span className="text-[10px] bg-brand-dark text-white px-2 py-0.5 rounded font-bold">TERKUNCI</span>
@@ -215,7 +216,7 @@ export function TransactionSummary({
                         : 'border-brand-beige bg-white text-brand-charcoal/70 hover:border-brand-bluegray'
                     }`}
                   >
-                    <span className="text-[18px]">🏦</span>
+                    <span className="text-[18px]"><Glyph e="🏦" /></span>
                     <span>Rekening BRILink</span>
                   </button>
 
@@ -228,7 +229,7 @@ export function TransactionSummary({
                         : 'border-brand-beige bg-white text-brand-charcoal/70 hover:border-brand-bluegray'
                     }`}
                   >
-                    <span className="text-[18px]">👤</span>
+                    <span className="text-[18px]"><Glyph e="👤" /></span>
                     <span>Rekening Nasabah</span>
                   </button>
                 </div>
@@ -244,7 +245,7 @@ export function TransactionSummary({
                       <span className="font-mono text-brand-dark">+{formatRp(total)}</span>
                     </div>
                     <p className="text-[10px] text-brand-charcoal/60 pt-0.5 leading-tight">
-                      💡 Kasir mentransfer dari saldo toko, nasabah menyetorkan uang tunai nominal + admin ke laci kasir.
+                      <Glyph e="💡" className="mr-1" /> Kasir mentransfer dari saldo toko, nasabah menyetorkan uang tunai nominal + admin ke laci kasir.
                     </p>
                   </div>
                 ) : (
@@ -258,7 +259,7 @@ export function TransactionSummary({
                       <span className="font-mono text-brand-terracotta">+{formatRp(adminFee)}</span>
                     </div>
                     <p className="text-[10px] text-brand-charcoal/60 pt-0.5 leading-tight">
-                      💡 Nasabah gesek kartu ATM di Mini ATM EDC. Saldo toko tidak berkurang, kas laci bertambah uang admin tunai.
+                      <Glyph e="💡" className="mr-1" /> Nasabah gesek kartu ATM di Mini ATM EDC. Saldo toko tidak berkurang, kas laci bertambah uang admin tunai.
                     </p>
                   </div>
                 )}
@@ -288,7 +289,7 @@ export function TransactionSummary({
                       : 'border-brand-beige bg-white text-brand-charcoal/70 hover:border-brand-bluegray'
                   }`}
                 >
-                  <span className="text-[18px]">💳</span>
+                  <span className="text-[18px]"><Glyph e="💳" /></span>
                   <span>Potong Saldo (Gabung)</span>
                 </button>
 
@@ -301,7 +302,7 @@ export function TransactionSummary({
                       : 'border-brand-beige bg-white text-brand-charcoal/70 hover:border-brand-bluegray'
                   }`}
                 >
-                  <span className="text-[18px]">💵</span>
+                  <span className="text-[18px]"><Glyph e="💵" /></span>
                   <span>Tunai Pas (Pisah)</span>
                 </button>
               </div>
@@ -317,7 +318,7 @@ export function TransactionSummary({
                     <span className="font-mono font-bold text-rose-600">-{formatRp(amount)}</span>
                   </div>
                   <p className="text-[10px] text-brand-charcoal/60 pt-0.5 leading-tight">
-                    💡 Biaya admin <strong>{formatRp(adminFee)}</strong> sudah digabung dalam gesekan kartu nasabah. Nasabah tidak perlu bayar uang tunai.
+                    <Glyph e="💡" className="mr-1" /> Biaya admin <strong>{formatRp(adminFee)}</strong> sudah digabung dalam gesekan kartu nasabah. Nasabah tidak perlu bayar uang tunai.
                   </p>
                 </div>
               ) : (
@@ -351,7 +352,7 @@ export function TransactionSummary({
             </div>
             <div className="p-3 bg-brand-cream/50 border border-brand-beige rounded-xl flex items-center justify-between">
               <div className="flex items-center gap-2 text-brand-dark font-bold text-[12px]">
-                <span className="text-[16px]">💵</span>
+                <span className="text-[16px]"><Glyph e="💵" /></span>
                 <span>Tunai (Pelanggan Menyerahkan Uang Fisik Penuh)</span>
               </div>
               <span className="text-[10px] bg-brand-dark text-white px-2 py-0.5 rounded font-bold">TUNAI</span>
@@ -450,7 +451,7 @@ export function TransactionSummary({
               </div>
               {change < 0 && cashReceived > 0 && (
                 <p className="text-[11px] text-rose-600 font-bold text-center">
-                  ⚠ Uang diterima kurang {formatRp(Math.abs(change))} dari total tagihan
+                  <Glyph e="⚠" className="mr-1" /> Uang diterima kurang {formatRp(Math.abs(change))} dari total tagihan
                 </p>
               )}
             </div>
@@ -461,7 +462,7 @@ export function TransactionSummary({
       </div>
 
       {/* CTA Button */}
-      <div className="border-t border-brand-beige p-4 bg-gradient-to-b from-brand-cream/50 to-[#FAF8F5]">
+      <div className="border-t border-brand-beige p-4  bg-brand-cream/50 ">
         <button
           onClick={() => canProcess && isCashValid && onProcess(paymentMethod, cashReceived)}
           disabled={!canProcess || processing || !isCashValid}
@@ -475,7 +476,7 @@ export function TransactionSummary({
             <span>Memproses...</span>
           ) : (
             <>
-              <span className="text-[18px] leading-none">🖨️</span>
+              <span className="text-[18px] leading-none"><Glyph e="🖨️" /></span>
               <span>
                 {requiredCashAmount > 0 && cashReceived === 0
                   ? `Masukkan Uang Fisik (Min ${formatRp(requiredCashAmount)})`

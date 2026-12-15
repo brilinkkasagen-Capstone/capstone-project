@@ -33,7 +33,7 @@ export function AccountBalanceTab({ accounts }: AccountBalanceTabProps) {
               key={acc.accountId}
               className={`bg-white rounded-2xl border p-4.5 shadow-xs flex flex-col justify-between space-y-4 transition-all hover:shadow-md ${
                 isBelowThreshold 
-                  ? 'border-rose-300 ring-1 ring-rose-500/10 bg-gradient-to-b from-white to-rose-50/5' 
+                  ? 'border-rose-300 ring-1 ring-rose-500/10  bg-white ' 
                   : 'border-brand-beige/60'
               }`}
             >
@@ -54,7 +54,7 @@ export function AccountBalanceTab({ accounts }: AccountBalanceTabProps) {
 
                 {/* Balance Info */}
                 <div className="mt-3.5">
-                  <span className="text-[9px] text-brand-charcoal-muted font-black uppercase tracking-widest">Saldo Digital Riil</span>
+                  <span className="text-[9px] text-brand-charcoal-muted font-black uppercase tracking-widest">Saldo Digital</span>
                   <p className="text-[17px] font-black text-brand-charcoal leading-tight mt-0.5">
                     {formatRupiah(acc.currentBalance)}
                   </p>

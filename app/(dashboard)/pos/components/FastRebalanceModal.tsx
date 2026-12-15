@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { X, ArrowRightLeft, ShieldAlert } from 'lucide-react';
 import { AccountOption } from '@/components/layout/Header';
@@ -188,7 +189,7 @@ export function FastRebalanceModal({ isOpen, onClose, cashierName, cashierId }: 
       shiftId: 'shift-1',
       activityType: 'REBALANCE',
       title: 'PINDAH SALDO',
-      summary: `${formatRupiah(amt)} (${sourceAcc.name.split(' ').slice(0, 2).join(' ')} ➔ ${destAcc.name.split(' ').slice(0, 2).join(' ')})`,
+      summary: `${formatRupiah(amt)} (${sourceAcc.name.split(' ').slice(0, 2).join(' ')} → ${destAcc.name.split(' ').slice(0, 2).join(' ')})`,
       notes: notes.trim() || 'Setor tunai internal kasir',
       deviceInfo: 'POS-TERMINAL-01 (192.168.1.15)',
       impacts,
@@ -231,12 +232,12 @@ export function FastRebalanceModal({ isOpen, onClose, cashierName, cashierId }: 
   if (!isOpen || !canRebalance) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10">
+      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10">
         {/* Header */}
-        <div className="bg-[#001E36] text-white px-5 py-4 flex items-center justify-between">
+        <div className="bg-ink text-white px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ArrowRightLeft className="w-5 h-5 text-blue-300" />
             <div>
@@ -347,7 +348,7 @@ export function FastRebalanceModal({ isOpen, onClose, cashierName, cashierId }: 
               type="submit"
               className="py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl transition-all active:scale-95 cursor-pointer"
             >
-              🚀 Pindahkan Saldo
+              <Glyph e="🚀" className="mr-1" /> Pindahkan Saldo
             </button>
           </div>
         </form>

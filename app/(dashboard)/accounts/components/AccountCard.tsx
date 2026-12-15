@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import { FinancialAccount } from '../types/account-master';
 import { formatRupiah } from '@/lib/utils/format';
@@ -42,28 +43,28 @@ export function AccountCard({ account, onAdjust, onMutations, onEdit }: AccountC
   // Dynamic Border & Background Accent Classes
   const getCardStyle = () => {
     if (isBelowThreshold) {
-      return 'border-t-[3px] border-t-rose-500 border border-rose-300 ring-1 ring-rose-500/20 bg-gradient-to-b from-rose-50/20 via-white to-white';
+      return ' border border-rose-300 ring-1 ring-rose-500/20  bg-white  ';
     }
     switch (account.accountType) {
       case 'CASH_DRAWER':
-        return 'border-t-[3px] border-t-amber-500 border border-brand-beige/70 bg-gradient-to-b from-amber-50/15 via-white to-white';
+        return 'border border-brand-beige/70  bg-white  ';
       case 'BANK_ACCOUNT':
-        return 'border-t-[3px] border-t-blue-500 border border-brand-beige/70 bg-gradient-to-b from-blue-50/15 via-white to-white';
+        return 'border border-brand-beige/70  bg-white  ';
       case 'EDC_MERCHANT':
-        return 'border-t-[3px] border-t-teal-500 border border-brand-beige/70 bg-gradient-to-b from-teal-50/15 via-white to-white';
+        return 'border border-brand-beige/70  bg-white  ';
       default:
-        return 'border-t-[3px] border-t-brand-dark border border-brand-beige/70 bg-gradient-to-b from-brand-cream/15 via-white to-white';
+        return 'border border-brand-beige/70  bg-brand-cream/15  ';
     }
   };
 
   return (
-    <div className={`rounded-3xl p-5 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all font-sans relative ${getCardStyle()}`}>
+    <div className={`rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all font-sans relative ${getCardStyle()}`}>
       
       {/* Top row */}
       <div className="space-y-3">
         <div className="flex justify-between items-start">
           <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-[20px] bg-white border border-brand-beige/60 shadow-2xs">
-            {getIcon()}
+            <Glyph e={getIcon()} />
           </div>
 
           <div className="flex items-center gap-1.5">

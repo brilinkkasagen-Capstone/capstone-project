@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { BrlBadge } from '@/components/layout/BrlBadge';
 import Link from 'next/link';
@@ -57,7 +58,7 @@ export function DeveloperSidebar() {
               <span className="text-[12px] font-black text-brand-charcoal uppercase tracking-tight">
                 Dev Console
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             </div>
             <span className="font-mono text-[9px] text-brand-charcoal/50 block leading-none">
               Command Rail
@@ -79,12 +80,12 @@ export function DeveloperSidebar() {
         <div className="fixed inset-0 z-50 md:hidden flex font-sans">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-brand-charcoal/50 transition-opacity"
             onClick={() => setMobileOpen(false)}
           />
 
           {/* Drawer Body */}
-          <aside className="relative z-10 my-3 ml-3 w-72 rounded-2xl bg-white border border-brand-beige/70 shadow-2xl flex flex-col py-4 px-3 overflow-hidden animate-slide-in">
+          <aside className="relative z-10 my-3 ml-3 w-72 rounded-2xl bg-white border border-brand-beige/70 shadow-pop flex flex-col py-4 px-3 overflow-hidden animate-slide-in">
             {/* Drawer Header */}
             <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-brand-beige/40">
               <div className="flex items-center gap-2.5">
@@ -131,7 +132,7 @@ export function DeveloperSidebar() {
                               isActive ? 'bg-white/15' : 'bg-brand-cream/80 group-hover:bg-white'
                             }`}
                           >
-                            {emoji}
+                            <Glyph e={emoji} />
                           </div>
                           <span className="truncate">{label}</span>
                           {isActive && (
@@ -165,7 +166,7 @@ export function DeveloperSidebar() {
                 onClick={handleLogout}
                 className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-rose-700 bg-rose-50 hover:bg-rose-100 text-[11.5px] font-bold transition-colors"
               >
-                <span className="text-[14px]">🔒</span>
+                <span className="text-[14px]"><Glyph e="🔒" /></span>
                 Keluar Konsol
               </button>
             </div>
@@ -235,7 +236,7 @@ export function DeveloperSidebar() {
                           isActive ? 'bg-white/15' : 'bg-brand-cream/80 group-hover:bg-white'
                         }`}
                       >
-                        {emoji}
+                        <Glyph e={emoji} />
                       </div>
                       {!collapsed && (
                         <span className={`text-[12.5px] font-bold truncate ${isActive ? 'text-white' : ''}`}>
@@ -298,7 +299,7 @@ export function DeveloperSidebar() {
                 title="Keluar Konsol"
                 className="p-1.5 rounded-lg text-brand-charcoal/60 hover:bg-rose-50 hover:text-rose-600 transition-colors text-[13px]"
               >
-                🔒
+                <Glyph e="🔒" />
               </button>
             )}
           </div>

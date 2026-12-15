@@ -112,7 +112,7 @@ export function StartingCashForm({
         className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-brand-terracotta hover:bg-brand-terracotta-hover text-white font-extrabold text-[14px] rounded-2xl shadow-md shadow-brand-terracotta/20 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
       >
         <Rocket className="w-4 h-4" />
-        {loading ? 'MEMBUKA SHIFT...' : '🚀 MULAI SHIFT'}
+        {loading ? 'MEMBUKA SHIFT...' : 'MULAI SHIFT'}
       </button>
     </form>
   );

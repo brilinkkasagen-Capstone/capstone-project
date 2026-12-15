@@ -71,10 +71,10 @@ export function DenominationModal({ isOpen, onClose, onApply, initialBreakdown }
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60">
       <div className="fixed inset-0" onClick={onClose} />
       
-      <div className="relative bg-[#FAF8F5] rounded-2xl shadow-2xl w-full max-w-lg border border-brand-beige flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative bg-surface rounded-2xl shadow-pop w-full max-w-lg border border-brand-beige flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-brand-beige/60 bg-brand-cream/60">
           <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export function DenominationModal({ isOpen, onClose, onApply, initialBreakdown }
             <button
               type="button"
               onClick={handleApply}
-              className="flex-1 py-2 px-3 bg-brand-terracotta hover:bg-[#A5634A] text-white text-[12px] font-bold rounded-xl shadow-md shadow-brand-terracotta/20 transition-all cursor-pointer active:scale-[0.99]"
+              className="flex-1 py-2 px-3 bg-brand-terracotta hover:bg-brand-terracotta-hover text-white text-[12px] font-bold rounded-xl shadow-md shadow-brand-terracotta/20 transition-all cursor-pointer active:scale-[0.99]"
             >
               Terapkan Nominal
             </button>

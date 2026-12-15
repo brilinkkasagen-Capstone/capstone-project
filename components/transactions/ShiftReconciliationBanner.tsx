@@ -1,5 +1,6 @@
 'use client'
 
+import { Glyph } from '@/components/common/Glyph'
 import { useState } from 'react'
 import { TrendingUp, TrendingDown, ChevronDown, ChevronUp, AlertCircle, CheckCircle2 } from 'lucide-react'
 import type { ShiftReconciliationSummary } from '@/lib/types/transaction'
@@ -40,15 +41,15 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* 1. Status Rekonsiliasi (Hero Card) */}
         <div
-          className={`relative overflow-hidden rounded-2xl border-t-[3px] p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${
+          className={`relative overflow-hidden rounded-2xl p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${
             isAllMatched
-              ? 'bg-gradient-to-br from-emerald-50/90 via-emerald-50/40 to-white border-x border-b border-emerald-200/80 border-t-emerald-600'
-              : 'bg-gradient-to-br from-amber-50/90 via-amber-50/40 to-white border-x border-b border-amber-200/80 border-t-amber-500'
+              ? ' bg-white   border-x border-b border-emerald-200/80'
+              : ' bg-white   border-x border-b border-amber-200/80'
           }`}
         >
           {/* Large watermark background glyph */}
           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
-            🎯
+            <Glyph e="🎯" />
           </div>
 
           <div className="relative z-10 flex items-start gap-3.5">
@@ -60,7 +61,7 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
                   : 'bg-amber-100 text-amber-700 border border-amber-200/70'
               }`}
             >
-              🎯
+              <Glyph e="🎯" />
             </div>
 
             {/* Right Data Column */}
@@ -115,16 +116,16 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
         </div>
 
         {/* 2. Saldo Digital Net */}
-        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-blue-500 border border-brand-beige/80 bg-gradient-to-br from-blue-50/30 via-white to-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+        <div className="relative overflow-hidden rounded-2xl border border-brand-beige/80  bg-white   p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
           {/* Large watermark background glyph */}
           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
-            💳
+            <Glyph e="💳" />
           </div>
 
           <div className="relative z-10 flex items-start gap-3.5">
             {/* Large Left Icon Badge */}
             <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 shadow-2xs text-[22px]">
-              💳
+              <Glyph e="💳" />
             </div>
 
             {/* Right Data Column */}
@@ -154,16 +155,16 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
         </div>
 
         {/* 3. Kas Fisik Laci Net */}
-        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/80 bg-gradient-to-br from-amber-50/30 via-white to-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+        <div className="relative overflow-hidden rounded-2xl border border-brand-beige/80  bg-white   p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
           {/* Large watermark background glyph */}
           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
-            💵
+            <Glyph e="💵" />
           </div>
 
           <div className="relative z-10 flex items-start gap-3.5">
             {/* Large Left Icon Badge */}
             <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0 shadow-2xs text-[22px]">
-              💵
+              <Glyph e="💵" />
             </div>
 
             {/* Right Data Column */}
@@ -193,16 +194,16 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
         </div>
 
         {/* 4. Total Transaksi */}
-        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-brand-dark border border-brand-beige/80 bg-gradient-to-br from-brand-cream/30 via-white to-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+        <div className="relative overflow-hidden rounded-2xl border border-brand-beige/80  bg-brand-cream/30   p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
           {/* Large watermark background glyph */}
           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
-            🧾
+            <Glyph e="🧾" />
           </div>
 
           <div className="relative z-10 flex items-start gap-3.5">
             {/* Large Left Icon Badge */}
             <div className="w-12 h-12 rounded-2xl bg-brand-cream border border-brand-beige flex items-center justify-center shrink-0 shadow-2xs text-[22px]">
-              🧾
+              <Glyph e="🧾" />
             </div>
 
             {/* Right Data Column */}
@@ -242,7 +243,7 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
             {summaries.map((item) => (
               <div
                 key={item.accountId}
-                className={`rounded-xl p-3 border bg-[#FAF8F5] transition-all ${
+                className={`rounded-xl p-3 border bg-surface transition-all ${
                   item.isMatched
                     ? 'border-emerald-200/80'
                     : 'border-amber-300 ring-1 ring-amber-300/40'
@@ -260,7 +261,7 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
                         : 'bg-amber-100 text-amber-700 border border-amber-200'
                     }`}
                   >
-                    {item.isMatched ? '✓ OK' : '! Selisih'}
+                    {item.isMatched ? 'OK' : '! Selisih'}
                   </span>
                 </div>
 

@@ -27,7 +27,7 @@ export default function DeveloperLayout({
 
   if (loading || !profile) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] font-sans">
+      <div className="flex h-screen w-full items-center justify-center bg-surface font-sans">
         <div className="flex flex-col items-center gap-3">
           <div className="h-9 w-9 animate-spin rounded-full border-4 border-brand-dark border-t-transparent" />
           <span className="text-sm font-bold text-brand-charcoal/60">Memeriksa kredensial...</span>
@@ -38,8 +38,8 @@ export default function DeveloperLayout({
 
   if (profile.role !== 'developer') {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] p-5 font-sans">
-        <div className="w-full max-w-md bg-white border border-brand-beige/60 rounded-3xl p-6 shadow-xl text-center space-y-4 animate-fade-in">
+      <div className="flex h-screen w-full items-center justify-center bg-surface p-5 font-sans">
+        <div className="w-full max-w-md bg-white border border-brand-beige/60 rounded-2xl p-6 shadow-xl text-center space-y-4 animate-fade-in">
           <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto text-rose-600">
             <ShieldAlert className="w-6 h-6" />
           </div>
@@ -55,7 +55,7 @@ export default function DeveloperLayout({
   }
 
   return (
-    <div className="flex flex-col md:flex-row h-screen w-full overflow-hidden bg-[#FAF8F5] relative font-sans antialiased text-brand-charcoal">
+    <div className="flex flex-col md:flex-row h-screen w-full overflow-hidden bg-surface relative font-sans antialiased text-brand-charcoal">
       {/* Dev Floating Command Rail */}
       <DeveloperSidebar />
 

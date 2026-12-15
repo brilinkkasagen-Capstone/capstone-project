@@ -107,12 +107,12 @@ export function FeeSimulatorModal({ isOpen, onClose, services }: FeeSimulatorMod
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-slate-900/50" onClick={onClose} />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in">
+      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden z-10 animate-fade-in">
         {/* Header */}
-        <div className="bg-[#001E36] text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div className="bg-ink text-white px-5 py-4 flex items-center justify-between shrink-0">
           <div>
             <span className="text-[10px] font-black text-blue-300 uppercase tracking-widest">Kalkulator Simulasi</span>
             <h3 className="font-extrabold text-[14px] uppercase tracking-wider mt-0.5">Simulator Tarif & Margin</h3>
@@ -169,11 +169,11 @@ export function FeeSimulatorModal({ isOpen, onClose, services }: FeeSimulatorMod
                     <span className="text-indigo-600 font-extrabold">+{formatRupiah(result.adminFee)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Beban COGS Bank:</span>
+                    <span>Biaya Bank:</span>
                     <span className="text-rose-500 font-extrabold">-{formatRupiah(result.bankCogs)}</span>
                   </div>
                   <div className="border-t border-slate-200 pt-2 flex justify-between items-baseline">
-                    <span className="font-bold text-slate-800">Net Profit Toko:</span>
+                    <span className="font-bold text-slate-800">Laba Bersih Toko:</span>
                     <div className="text-right">
                       <span className="text-emerald-600 font-black text-[14px]">
                         +{formatRupiah(result.netProfit)}

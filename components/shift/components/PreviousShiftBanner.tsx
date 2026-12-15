@@ -15,7 +15,7 @@ export function PreviousShiftBanner({ info, isAutoFilled, onCopy }: PreviousShif
   if (!info) return null;
 
   return (
-    <div className="bg-[#FAF8F5] border border-brand-beige rounded-2xl p-4.5 space-y-3.5">
+    <div className="bg-surface border border-brand-beige rounded-2xl p-4.5 space-y-3.5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h4 className="text-[10px] font-black text-brand-bluegray uppercase tracking-wider mb-1">Saldo Kas Shift Sebelumnya</h4>

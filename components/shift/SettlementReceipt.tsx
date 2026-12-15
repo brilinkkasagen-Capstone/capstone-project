@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import type { ShiftSession, DenominationState, ShiftPrintData, ShiftPrintDenomination } from '@/lib/types/shift';
 import { formatRupiah, formatDateTime } from '@/lib/utils/format';
@@ -66,7 +67,7 @@ export function SettlementReceipt({
         <div className="space-y-1 max-w-[65%] text-left">
           <div className="flex items-center gap-2">
             <span className="bg-brand-dark text-white font-black text-xs px-2 py-0.5 rounded tracking-wider">
-              BRILink POS
+              Kas Agen
             </span>
             <span className="text-[10px] font-black tracking-widest uppercase text-slate-500">
               AGEN RESMI BANK BRI
@@ -88,7 +89,7 @@ export function SettlementReceipt({
           {isMatch ? (
             <div className="px-4 py-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-600 text-emerald-900">
               <div className="text-[13px] font-black tracking-wider uppercase flex items-center justify-end gap-1.5 text-emerald-700">
-                <span>✓</span> MATCH (SESUAI)
+                <span><Glyph e="✓" /></span> MATCH (SESUAI)
               </div>
               <p className="text-[9.5px] font-bold text-emerald-600 mt-0.5">
                 Kas Laci Sesuai Sistem 100%
@@ -97,7 +98,7 @@ export function SettlementReceipt({
           ) : (
             <div className="px-4 py-2.5 rounded-xl bg-rose-50 border-2 border-rose-600 text-rose-900">
               <div className="text-[13px] font-black tracking-wider uppercase flex items-center justify-end gap-1.5 text-rose-700">
-                <span>⚠</span> SELISIH / DEVIASI
+                <span><Glyph e="⚠" /></span> SELISIH / DEVIASI
               </div>
               <p className="text-[9.5px] font-black text-rose-600 mt-0.5">
                 {safeDifferenceCash < 0 ? 'DEFISIT' : 'SURPLUS'}: {formatRupiah(Math.abs(safeDifferenceCash))}
@@ -346,7 +347,7 @@ export function SettlementReceipt({
       {/* ── 7. FOOTER AUDIT TRAIL ── */}
       <div className="border-t border-slate-200 pt-2 text-center text-[9px] text-slate-400 space-y-0.5">
         <p className="font-medium">
-          Dokumen ini dicetak otomatis secara resmi oleh sistem <strong>BRILink POS</strong> untuk arsip pembukuan kasir outlet.
+          Dokumen ini dicetak otomatis secara resmi oleh sistem <strong>Kas Agen</strong> untuk arsip pembukuan kasir outlet.
         </p>
         <p className="font-mono text-[8.5px]">
           Hash: {reconciliationId}-SHA256 • Dicetak pada: {formatDateTime(new Date())}

@@ -112,7 +112,7 @@ interface Props {
 
 export function TransactionTable({ transactions, isLoading = false, embedded = false }: Props) {
   return (
-    <div className={embedded ? 'hidden lg:block bg-white overflow-hidden' : 'hidden lg:block bg-[#FAF8F5] rounded-2xl border border-brand-beige shadow-sm overflow-hidden'}>
+    <div className={embedded ? 'hidden lg:block bg-white overflow-hidden' : 'hidden lg:block bg-surface rounded-2xl border border-brand-beige shadow-sm overflow-hidden'}>
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>

@@ -41,22 +41,22 @@ export function AIExecutiveAdvisor({
 
   return (
     <div className="bg-brand-dark text-white rounded-2xl p-5 border border-brand-dark-hover shadow-md space-y-4">
-      {/* Header with AI Badge and Health Score */}
+      {/* Header with AI Badge and Skor Kesehatan */}
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-xl bg-brand-cream/15 flex items-center justify-center border border-brand-beige/30 shrink-0">
             <Cpu className="w-4.5 h-4.5 text-brand-beige" />
           </div>
           <div>
-            <h3 className="font-extrabold text-[13px] text-white">AI Executive Advisor</h3>
-            <p className="text-[10px] text-brand-bluegray font-medium">Analisis Finansial Otomatis oleh Co-Pilot</p>
+            <h3 className="font-extrabold text-[13px] text-white">Saran Keuangan AI</h3>
+            <p className="text-[10px] text-brand-bluegray font-medium">Analisis otomatis</p>
           </div>
         </div>
 
-        {/* Health Score Badge */}
+        {/* Skor Kesehatan Badge */}
         <div className={`flex items-center gap-2 px-3 py-1 border rounded-xl text-[11px] font-bold ${badgeStyles.bg}`}>
-          <span className={`w-2 h-2 rounded-full animate-pulse ${badgeStyles.dot}`} />
-          <span>Health Score: {healthScore}/100 ({badgeStyles.label})</span>
+          <span className={`w-2 h-2 rounded-full ${badgeStyles.dot}`} />
+          <span>Skor Kesehatan: {healthScore}/100 ({badgeStyles.label})</span>
         </div>
       </div>
 
