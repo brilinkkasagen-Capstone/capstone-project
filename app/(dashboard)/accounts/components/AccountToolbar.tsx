@@ -22,7 +22,7 @@ export function AccountToolbar({
   onRebalance,
 }: AccountToolbarProps) {
   return (
-    <div className="bg-white p-3.5 rounded-3xl border border-brand-beige/60 shadow-xs flex flex-col md:flex-row items-stretch md:items-center gap-3 font-sans">
+    <div className="bg-white p-3.5 rounded-2xl border border-brand-beige/60 shadow-xs flex flex-col md:flex-row items-stretch md:items-center gap-3 font-sans">
       {/* Search Input */}
       <div className="relative flex-1">
         <input

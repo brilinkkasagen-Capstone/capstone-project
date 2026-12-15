@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Calendar, ChevronDown, Download, Share2, Search } from 'lucide-react';
@@ -82,7 +83,7 @@ export function ReportHeaderFilters({
         <div className="relative">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center gap-2 px-3.5 py-2 bg-[#FAF8F5] hover:bg-brand-cream-light border border-brand-beige/60 text-brand-charcoal rounded-xl text-[12px] font-bold transition-all"
+            className="flex items-center gap-2 px-3.5 py-2 bg-surface hover:bg-brand-cream-light border border-brand-beige/60 text-brand-charcoal rounded-xl text-[12px] font-bold transition-all"
           >
             <Calendar className="w-4 h-4 text-brand-charcoal-muted" />
             <span>{getPresetLabel()} ({formatDateLabel(dateRange.startDate)} - {formatDateLabel(dateRange.endDate)})</span>
@@ -135,7 +136,7 @@ export function ReportHeaderFilters({
                           startDate: start.toISOString(),
                         });
                       }}
-                      className="w-full px-2.5 py-1.5 bg-[#FAF8F5] border border-brand-beige/60 rounded-lg outline-none font-semibold text-brand-charcoal focus:border-brand-dark"
+                      className="w-full px-2.5 py-1.5 bg-surface border border-brand-beige/60 rounded-lg outline-none font-semibold text-brand-charcoal focus:border-brand-dark"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
@@ -152,7 +153,7 @@ export function ReportHeaderFilters({
                           endDate: end.toISOString(),
                         });
                       }}
-                      className="w-full px-2.5 py-1.5 bg-[#FAF8F5] border border-brand-beige/60 rounded-lg outline-none font-semibold text-brand-charcoal focus:border-brand-dark"
+                      className="w-full px-2.5 py-1.5 bg-surface border border-brand-beige/60 rounded-lg outline-none font-semibold text-brand-charcoal focus:border-brand-dark"
                     />
                   </div>
                 </div>
@@ -172,7 +173,7 @@ export function ReportHeaderFilters({
             />
             <div className="w-9 h-5 bg-brand-cream peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-brand-beige after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-dark"></div>
           </div>
-          <span className="text-[12px] font-bold text-brand-charcoal">⚖️ Bandingkan Periode Lalu</span>
+          <span className="text-[12px] font-bold text-brand-charcoal"><Glyph e="⚖️" className="mr-1" /> Bandingkan Periode Lalu</span>
         </label>
       </div>
 

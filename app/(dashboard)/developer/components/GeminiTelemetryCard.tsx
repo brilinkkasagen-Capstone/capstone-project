@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { Cpu, DollarSign, Zap, AlertOctagon, CheckCircle } from 'lucide-react';
 import type { GeminiUsageMetrics } from '../types/developer';
@@ -71,16 +72,16 @@ export function GeminiTelemetryCard() {
   const statusInfo = getStatusDisplay(metrics.rateLimitStatus);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-indigo-500 border-x border-b border-indigo-200/70 bg-gradient-to-br from-indigo-50/40 via-white to-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between font-sans">
+    <div className="relative overflow-hidden rounded-2xl border-x border-b border-indigo-200/70  bg-white   shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between font-sans">
       {/* Large watermark background glyph */}
       <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[64px] opacity-[0.08] font-black leading-none">
-        🤖
+        <Glyph e="🤖" />
       </div>
 
       <div className="relative z-10 p-5 border-b border-brand-beige/40 flex items-center justify-between">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 border border-indigo-200/70 flex items-center justify-center shrink-0 shadow-2xs text-[22px]">
-            🤖
+            <Glyph e="🤖" />
           </div>
           <div>
             <div className="flex items-center gap-2">

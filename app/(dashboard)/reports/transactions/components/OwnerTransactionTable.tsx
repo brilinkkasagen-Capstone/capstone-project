@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import { RefactoredOwnerTransaction } from '@/types/owner-transaction';
 import { formatRupiah } from '@/lib/utils/format';
@@ -41,7 +42,7 @@ export function OwnerTransactionTable({
     if (tx.netProfit <= 0 || tx.hasAnomaly) {
       return (
         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">
-          🔴 Anomali Margin
+          <Glyph e="🔴" className="mr-1" /> Anomali Margin
         </span>
       );
     }
@@ -50,20 +51,20 @@ export function OwnerTransactionTable({
     if (tx.anomalyNote?.toLowerCase().includes('diskon') || tx.anomalyNote === 'DISCOUNT') {
       return (
         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-700 border border-amber-200">
-          🟡 Diskon Admin
+          <Glyph e="🟡" className="mr-1" /> Diskon Admin
         </span>
       );
     }
 
     return (
       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
-        🟢 OK
+        <Glyph e="🟢" className="mr-1" /> OK
       </span>
     );
   };
 
   return (
-    <div className="bg-white rounded-2xl md:rounded-3xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+    <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
       {/* Title Header — Block Abu-abu / Brand Dark (Gaya Audit Trail Dashboard) */}
       <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
         <div>
@@ -89,7 +90,7 @@ export function OwnerTransactionTable({
               <th className="px-5 py-3.5 border-r border-brand-beige/40">Layanan & EDC</th>
               <th className="px-5 py-3.5 border-r border-brand-beige/40">Kasir</th>
               <th className="px-5 py-3.5 text-right border-r border-brand-beige/40">Nominal Transaksi</th>
-              <th className="px-5 py-3.5 text-right border-r border-brand-beige/40">Margin Breakdown (Admin - COGS)</th>
+              <th className="px-5 py-3.5 text-right border-r border-brand-beige/40">Rincian Laba (Admin - Biaya Bank)</th>
               <th className="px-5 py-3.5 text-center border-r border-brand-beige/40">Status Audit</th>
               <th className="px-5 py-3.5 text-center">Detail</th>
             </tr>

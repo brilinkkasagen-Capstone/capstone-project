@@ -93,7 +93,7 @@ export function ExpenseTable({
   return (
     <>
       {/* ── Master Unified Container: Header Brand Dark + Filter Bar + Tabel ── */}
-      <div className="bg-white rounded-2xl md:rounded-3xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+      <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
         {/* Master Header — Block Brand Dark (Gaya Audit Trail & Dashboard) */}
         <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
           <div>
@@ -152,14 +152,14 @@ export function ExpenseTable({
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="px-2 py-1 bg-[#FAF8F5] border border-brand-beige/60 rounded-lg outline-none font-bold focus:bg-white text-[11px] text-brand-charcoal focus:border-brand-dark"
+                className="px-2 py-1 bg-surface border border-brand-beige/60 rounded-lg outline-none font-bold focus:bg-white text-[11px] text-brand-charcoal focus:border-brand-dark"
               />
               <span className="text-brand-charcoal-muted px-0.5">s/d</span>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="px-2 py-1 bg-[#FAF8F5] border border-brand-beige/60 rounded-lg outline-none font-bold focus:bg-white text-[11px] text-brand-charcoal focus:border-brand-dark"
+                className="px-2 py-1 bg-surface border border-brand-beige/60 rounded-lg outline-none font-bold focus:bg-white text-[11px] text-brand-charcoal focus:border-brand-dark"
               />
             </div>
           </div>
@@ -238,7 +238,7 @@ export function ExpenseTable({
                         {item.receiptUrl ? (
                           <button
                             onClick={() => setLightboxImage(item.receiptUrl || null)}
-                            className="inline-flex w-8 h-8 rounded-lg border border-brand-beige/60 overflow-hidden hover:border-brand-dark active:scale-95 cursor-pointer shadow-xs transition-all bg-[#FAF8F5] items-center justify-center"
+                            className="inline-flex w-8 h-8 rounded-lg border border-brand-beige/60 overflow-hidden hover:border-brand-dark active:scale-95 cursor-pointer shadow-xs transition-all bg-surface items-center justify-center"
                           >
                             <img
                               src={item.receiptUrl}
@@ -291,9 +291,9 @@ export function ExpenseTable({
 
       {/* ── Lightbox Image Modal ── */}
       {lightboxImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/80 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/80">
           <div className="fixed inset-0" onClick={() => setLightboxImage(null)} />
-          <div className="relative max-w-3xl max-h-[85vh] bg-white rounded-2xl overflow-hidden p-2 border border-brand-beige/60 shadow-2xl flex flex-col z-10">
+          <div className="relative max-w-3xl max-h-[85vh] bg-white rounded-2xl overflow-hidden p-2 border border-brand-beige/60 shadow-pop flex flex-col z-10">
             <button
               onClick={() => setLightboxImage(null)}
               className="absolute right-4 top-4 p-1.5 bg-brand-dark/50 hover:bg-brand-dark text-white rounded-full hover:scale-105 active:scale-90 transition-all cursor-pointer"

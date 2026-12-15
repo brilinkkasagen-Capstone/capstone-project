@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { StaffUser, StaffPermissions, StaffRole, PERMISSION_CATEGORIES, ROLE_PERMISSION_PRESETS, DEFAULT_STAFF_PERMISSIONS } from '../types/staff-master';
 import { X, Shield, Save, CheckCircle2, Store, Wallet, FileText, Sparkles, Sliders } from 'lucide-react';
@@ -83,10 +84,10 @@ export function EditPermissionsModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] z-10">
+      <div className="relative w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col max-h-[90vh] z-10">
         {/* Header */}
         <div className="bg-brand-dark text-white px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -109,7 +110,7 @@ export function EditPermissionsModal({
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5 text-[12px] text-slate-600">
           
           {/* Selected staff detail */}
-          <div className="bg-[#FAF8F5] border border-brand-beige/60 p-4 rounded-2xl flex items-center justify-between">
+          <div className="bg-surface border border-brand-beige/60 p-4 rounded-2xl flex items-center justify-between">
             <div>
               <span className="text-[9px] text-brand-charcoal-muted uppercase font-black tracking-wider block">Staf Kasir Terpilih</span>
               <p className="font-extrabold text-brand-charcoal text-[14px]">{staff.fullName}</p>
@@ -142,7 +143,7 @@ export function EditPermissionsModal({
                     : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
                 }`}
               >
-                🌱 Trainee / Magang
+                <Glyph e="🌱" className="mr-1" /> Trainee / Magang
                 <span className="block text-[9px] font-medium text-slate-400 mt-0.5">POS & Struk Saja</span>
               </button>
 
@@ -155,7 +156,7 @@ export function EditPermissionsModal({
                     : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
                 }`}
               >
-                💼 Junior Kasir (Standar)
+                <Glyph e="💼" className="mr-1" /> Junior Kasir (Standar)
                 <span className="block text-[9px] font-medium text-slate-400 mt-0.5">POS, Shift, OPEX, Riwayat</span>
               </button>
 
@@ -168,7 +169,7 @@ export function EditPermissionsModal({
                     : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
                 }`}
               >
-                👑 Senior Kasir (Full)
+                <Glyph e="👑" className="mr-1" /> Senior Kasir (Full)
                 <span className="block text-[9px] font-medium text-slate-400 mt-0.5">Semua Fitur Termasuk Rebalance</span>
               </button>
             </div>

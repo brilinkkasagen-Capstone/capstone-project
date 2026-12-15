@@ -88,7 +88,7 @@ function PrintReceiptModal({ tx, onClose }: PrintModalProps) {
           </style>
         </head>
         <body>
-          <div class="center bold large">BRILink POS</div>
+          <div class="center bold large">Kas Agen</div>
           <div class="center" style="font-size:11px; color:#555;">Agen BRILink Resmi</div>
           <div class="divider"></div>
           <div class="center bold">${tx.serviceName.toUpperCase()}</div>
@@ -118,11 +118,11 @@ function PrintReceiptModal({ tx, onClose }: PrintModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60"
       onClick={onClose}
     >
       <div
-        className="relative bg-[#FAF8F5] rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden animate-fade-in border border-brand-beige"
+        className="relative bg-surface rounded-2xl shadow-pop w-full max-w-xs overflow-hidden animate-fade-in border border-brand-beige"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -142,10 +142,10 @@ function PrintReceiptModal({ tx, onClose }: PrintModalProps) {
         {/* Thermal Receipt Preview */}
         <div id="thermal-receipt-content" className="p-5">
           <div
-            className="font-mono text-[11px] bg-[#FFFDF9] rounded-xl p-4 border border-brand-beige space-y-1 leading-relaxed text-brand-charcoal"
+            className="font-mono text-[11px] bg-surface rounded-xl p-4 border border-brand-beige space-y-1 leading-relaxed text-brand-charcoal"
             style={{ fontFamily: "'Courier New', Courier, monospace" }}
           >
-            <div className="text-center font-bold text-[13px] text-brand-dark">BRILink POS</div>
+            <div className="text-center font-bold text-[13px] text-brand-dark">Kas Agen</div>
             <div className="text-center text-brand-charcoal/60 text-[10px]">Agen BRILink Resmi</div>
             <div className="border-t border-dashed border-brand-beige my-2" />
             <div className="text-center font-bold">{tx.serviceName.toUpperCase()}</div>
@@ -202,7 +202,7 @@ function PrintReceiptModal({ tx, onClose }: PrintModalProps) {
               const phone = tx.customerName ? '' : '' // could pre-fill if phone known
               window.open(`https://wa.me/${phone}?text=${buildWhatsAppText(tx)}`, '_blank')
             }}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[13px] font-semibold rounded-xl transition-all active:scale-95 shadow-xs"
+            className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-whatsapp hover:bg-whatsapp-hover text-white text-[13px] font-semibold rounded-xl transition-all active:scale-95 shadow-xs"
           >
             <MessageCircle className="w-4 h-4" />
             Kirim WA
@@ -234,7 +234,7 @@ export function ReceiptActions({ transaction }: Props) {
           id={`btn-wa-quick-${transaction.id}`}
           onClick={() => window.open(`https://wa.me/?text=${buildWhatsAppText(transaction)}`, '_blank')}
           title="Kirim via WhatsApp"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C4A] text-[12px] font-medium transition-all active:scale-95"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-whatsapp/10 hover:bg-whatsapp/20 text-success text-[12px] font-medium transition-all active:scale-95"
         >
           <MessageCircle className="w-3.5 h-3.5" />
           <span className="hidden xl:inline">WA</span>

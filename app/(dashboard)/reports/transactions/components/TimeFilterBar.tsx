@@ -82,7 +82,7 @@ export function TimeFilterBar({ filter, onChange }: TimeFilterBarProps) {
   };
 
   return (
-    <div className="bg-white p-4.5 rounded-3xl border border-brand-beige/60 shadow-xs space-y-4">
+    <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-4">
       
       {/* ── Quick Time Presets & Granular Range Picker ── */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-brand-beige/40 pb-3">
@@ -98,7 +98,7 @@ export function TimeFilterBar({ filter, onChange }: TimeFilterBarProps) {
                 className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition-all border active:scale-95 cursor-pointer ${
                   isActive
                     ? 'bg-brand-dark text-white border-brand-dark shadow-sm'
-                    : 'bg-[#FAF8F5] hover:bg-brand-cream-light text-brand-charcoal-muted border-brand-beige/60'
+                    : 'bg-surface hover:bg-brand-cream-light text-brand-charcoal-muted border-brand-beige/60'
                 }`}
               >
                 {p.label}
@@ -122,7 +122,7 @@ export function TimeFilterBar({ filter, onChange }: TimeFilterBarProps) {
                   startDateTime: val ? new Date(val).toISOString() : '',
                 });
               }}
-              className="pl-8 pr-2.5 py-1.5 bg-[#FAF8F5] hover:bg-brand-cream-light/70 border border-brand-beige/60 rounded-xl outline-none focus:bg-white text-[11px] font-bold text-brand-charcoal focus:border-brand-dark"
+              className="pl-8 pr-2.5 py-1.5 bg-surface hover:bg-brand-cream-light/70 border border-brand-beige/60 rounded-xl outline-none focus:bg-white text-[11px] font-bold text-brand-charcoal focus:border-brand-dark"
             />
           </div>
           <span className="text-brand-charcoal-muted">s/d</span>
@@ -139,14 +139,14 @@ export function TimeFilterBar({ filter, onChange }: TimeFilterBarProps) {
                   endDateTime: val ? new Date(val).toISOString() : '',
                 });
               }}
-              className="pl-8 pr-2.5 py-1.5 bg-[#FAF8F5] hover:bg-brand-cream-light/70 border border-brand-beige/60 rounded-xl outline-none focus:bg-white text-[11px] font-bold text-brand-charcoal focus:border-brand-dark"
+              className="pl-8 pr-2.5 py-1.5 bg-surface hover:bg-brand-cream-light/70 border border-brand-beige/60 rounded-xl outline-none focus:bg-white text-[11px] font-bold text-brand-charcoal focus:border-brand-dark"
             />
           </div>
         </div>
       </div>
 
       {/* ── Secondary Multi-parametric Dropdowns ── */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
         {/* Cashier Selector */}
         <div className="space-y-1">
           <CustomSelect

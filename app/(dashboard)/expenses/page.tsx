@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect, useCallback, useTransition } from 'react';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { AIChatDrawer } from '@/components/ai/AIChatDrawer';
@@ -95,7 +96,7 @@ export default function ExpensesPage() {
   // ── Auth check ──
   if (authLoading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5]">
+      <div className="flex h-screen w-full items-center justify-center bg-surface">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-dark"></div>
       </div>
     );
@@ -103,7 +104,7 @@ export default function ExpensesPage() {
 
   if (!profile) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] font-sans">
+      <div className="flex h-screen w-full items-center justify-center bg-surface font-sans">
         <div className="text-center">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-dark border-t-transparent mx-auto mb-3" />
           <span className="text-[13px] font-semibold text-brand-charcoal-muted">Memuat profil pengguna...</span>
@@ -116,8 +117,8 @@ export default function ExpensesPage() {
 
   if (!isAuthorized) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] p-5">
-        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-3xl p-6 text-center space-y-4 shadow-sm">
+      <div className="flex h-screen w-full items-center justify-center bg-surface p-5">
+        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-2xl p-6 text-center space-y-4 shadow-sm">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100">
             <Lock className="w-6 h-6" />
           </div>
@@ -240,12 +241,12 @@ export default function ExpensesPage() {
   }));
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#FAF8F5] relative">
+    <div className="flex h-screen w-full overflow-hidden bg-surface relative">
       <div className="hidden lg:block"><Sidebar /></div>
       {isMobileSidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-brand-charcoal/40 backdrop-blur-xs" onClick={() => setIsMobileSidebarOpen(false)} />
-          <div className="relative flex w-auto bg-white shadow-2xl"><Sidebar onClose={() => setIsMobileSidebarOpen(false)} /></div>
+          <div className="fixed inset-0 bg-brand-charcoal/40" onClick={() => setIsMobileSidebarOpen(false)} />
+          <div className="relative flex w-auto bg-white shadow-pop"><Sidebar onClose={() => setIsMobileSidebarOpen(false)} /></div>
         </div>
       )}
 
@@ -266,11 +267,11 @@ export default function ExpensesPage() {
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans">
                 {/* Total OPEX Bulan Ini */}
-                <div className="bg-white rounded-2xl border-t-[3px] border-t-rose-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3 bg-gradient-to-b from-rose-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="bg-white rounded-2xl border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                   <div className="flex justify-between items-center">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total OPEX Bulan Ini</span>
                     <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
-                      📉
+                      <Glyph e="📉" />
                     </div>
                   </div>
                   <div>
@@ -286,11 +287,11 @@ export default function ExpensesPage() {
                 </div>
 
                 {/* Kategori Terbesar */}
-                <div className="bg-white rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3 bg-gradient-to-b from-amber-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <div className="bg-white rounded-2xl border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                   <div className="flex justify-between items-center">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Kategori Terbesar</span>
                     <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[18px]">
-                      🏷️
+                      <Glyph e="🏷️" />
                     </div>
                   </div>
                   <div>

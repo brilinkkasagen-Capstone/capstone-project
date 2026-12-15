@@ -23,8 +23,8 @@ export function ProfitLossTab({
   netProfitReal,
 }: ProfitLossTabProps) {
   return (
-    <div className="bg-white rounded-2xl md:rounded-3xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
-      {/* Title Header — Block Brand Dark pada bagian teks: Laporan Laba-Rugi Statement (P&L) */}
+    <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+      {/* Title Header — Block Brand Dark pada bagian teks: Laporan Laba Rugi */}
       <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
@@ -33,7 +33,7 @@ export function ProfitLossTab({
           <div>
             <span className="text-[10px] font-black text-brand-bluegray uppercase tracking-widest block">Ringkasan Finansial</span>
             <h3 className="font-extrabold text-[14px] uppercase tracking-wider mt-0.5 text-white">
-              Laporan Laba-Rugi Statement (P&L)
+              Laporan Laba Rugi
             </h3>
           </div>
         </div>
@@ -70,7 +70,7 @@ export function ProfitLossTab({
 
             {/* 2. COGS */}
             <tr className="hover:bg-brand-cream-light/30">
-              <td className="px-4 py-3.5 font-bold text-brand-charcoal">Biaya Administrasi Bank (COGS)</td>
+              <td className="px-4 py-3.5 font-bold text-brand-charcoal">Biaya Administrasi Bank</td>
               <td className="px-4 py-3.5 text-right text-brand-charcoal-muted/40">-</td>
               <td className="px-4 py-3.5 text-right text-rose-500 font-bold">
                 -{formatRupiah(cogsBankFee)}
@@ -81,8 +81,8 @@ export function ProfitLossTab({
             </tr>
 
             {/* 3. Gross Profit */}
-            <tr className="bg-[#FAF8F5] font-bold border-y border-brand-beige/60">
-              <td className="px-4 py-3.5 font-extrabold text-brand-charcoal text-[12.5px] uppercase">Laba Kotor (Gross Profit)</td>
+            <tr className="bg-surface font-bold border-y border-brand-beige/60">
+              <td className="px-4 py-3.5 font-extrabold text-brand-charcoal text-[12.5px] uppercase">Laba Kotor</td>
               <td className="px-4 py-3.5 text-right text-brand-charcoal-muted/40">-</td>
               <td className="px-4 py-3.5 text-right text-brand-charcoal-muted/40">-</td>
               <td className="px-4 py-3.5 text-right text-brand-charcoal font-black text-[13px]">
@@ -110,7 +110,7 @@ export function ProfitLossTab({
             ))}
 
             {/* 5. Total OPEX */}
-            <tr className="bg-[#FAF8F5] font-bold">
+            <tr className="bg-surface font-bold">
               <td className="px-4 py-3.5 font-extrabold text-brand-charcoal pl-6">Total Beban Operasional (OPEX)</td>
               <td className="px-4 py-3.5 text-right text-brand-charcoal-muted/40">-</td>
               <td className="px-4 py-3.5 text-right text-rose-500 font-black">

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { User, Monitor, Clock, Calendar } from 'lucide-react';
+import { useOnlineStatus } from '@/lib/hooks/useOnlineStatus';
 
 interface ShiftMetadataHeaderProps {
   cashierName: string;
@@ -10,6 +11,7 @@ interface ShiftMetadataHeaderProps {
 
 export function ShiftMetadataHeader({ cashierName, cashierRole }: ShiftMetadataHeaderProps) {
   const [time, setTime] = useState<string>('');
+  const isOnline = useOnlineStatus();
 
   useEffect(() => {
     setTime(new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB');
@@ -27,8 +29,8 @@ export function ShiftMetadataHeader({ cashierName, cashierRole }: ShiftMetadataH
   });
 
   return (
-    <div className="bg-[#FAF8F5] border border-brand-beige rounded-2xl p-4.5 space-y-3 shadow-xs">
-      <h3 className="text-[12px] font-black text-brand-bluegray uppercase tracking-widest">Metadata Sesi & Terminal</h3>
+    <div className="bg-surface border border-brand-beige rounded-2xl p-4.5 space-y-3 shadow-xs">
+      <h3 className="text-[12px] font-black text-brand-bluegray uppercase tracking-widest">Info Sesi</h3>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Cashier Info */}
@@ -51,10 +53,10 @@ export function ShiftMetadataHeader({ cashierName, cashierRole }: ShiftMetadataH
             <Monitor className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <p className="text-[10px] text-brand-bluegray font-bold uppercase tracking-wider">Terminal ID</p>
+            <p className="text-[10px] text-brand-bluegray font-bold uppercase tracking-wider">ID Terminal</p>
             <p className="text-[14px] font-bold text-brand-charcoal">POS-TERMINAL-01</p>
             <span className="inline-block mt-0.5 px-1.5 py-0.5 text-[9px] font-bold bg-brand-beige text-brand-charcoal rounded uppercase">
-              Online
+              {isOnline ? 'Online' : 'Offline'}
             </span>
           </div>
         </div>
@@ -66,7 +68,7 @@ export function ShiftMetadataHeader({ cashierName, cashierRole }: ShiftMetadataH
           {formattedDate}
         </span>
         <span className="flex items-center gap-1.5 font-mono font-bold text-brand-charcoal">
-          <Clock className="w-4 h-4 text-brand-bluegray animate-pulse" />
+          <Clock className="w-4 h-4 text-brand-bluegray" />
           {time}
         </span>
       </div>

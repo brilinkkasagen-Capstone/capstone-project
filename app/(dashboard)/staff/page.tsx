@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect } from 'react';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { OwnerPageHeader } from '@/components/layout/OwnerPageHeader';
@@ -296,7 +297,7 @@ export default function StaffPage() {
   // 3. Guards & Authentication UI States
   if (authLoading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] font-sans">
+      <div className="flex h-screen w-full items-center justify-center bg-surface font-sans">
         <div className="flex flex-col items-center gap-3">
           <div className="h-9 w-9 animate-spin rounded-full border-4 border-brand-terracotta border-t-transparent" />
           <span className="text-sm font-bold text-brand-charcoal-muted">Memuat data otorisasi...</span>
@@ -307,7 +308,7 @@ export default function StaffPage() {
 
   if (!profile) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FAF8F5] font-sans">
+      <div className="flex h-screen w-full items-center justify-center bg-surface font-sans">
         <div className="text-center">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-terracotta border-t-transparent mx-auto mb-3" />
           <span className="text-[13px] font-semibold text-brand-charcoal-muted">Memuat profil pengguna...</span>
@@ -322,7 +323,7 @@ export default function StaffPage() {
   if (!isAuthorized) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-slate-50 p-5 font-sans">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 shadow-xl text-center space-y-4">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-xl text-center space-y-4">
           <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto text-rose-600">
             <ShieldAlert className="w-6 h-6" />
           </div>
@@ -338,7 +339,7 @@ export default function StaffPage() {
   }
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#FAF8F5] relative">
+    <div className="flex h-screen w-full overflow-hidden bg-surface relative">
       {/* Sidebar Desktop */}
       <div className="hidden lg:block">
         <Sidebar />
@@ -348,10 +349,10 @@ export default function StaffPage() {
       {isMobileSidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-900/40"
             onClick={() => setIsMobileSidebarOpen(false)}
           />
-          <div className="relative flex w-auto bg-white shadow-2xl">
+          <div className="relative flex w-auto bg-white shadow-pop">
             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
           </div>
         </div>
@@ -452,7 +453,7 @@ export default function StaffPage() {
 
       {/* Delete Confirmation Modal */}
       {isDeleteConfirmOpen && staffToDelete && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60">
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-5 animate-fade-in">
             {/* Icon */}
             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-50 border border-red-200 mx-auto">
@@ -495,7 +496,7 @@ export default function StaffPage() {
                 onClick={handleConfirmDelete}
                 className="flex-1 py-2.5 px-4 text-[13px] font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition-all shadow-sm shadow-red-600/30 active:scale-[0.98]"
               >
-                🗑️ Hapus Permanen
+                <Glyph e="🗑️" className="mr-1" /> Hapus Permanen
               </button>
             </div>
           </div>

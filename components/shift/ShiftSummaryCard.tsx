@@ -25,7 +25,7 @@ export function ShiftSummaryCard({
   onCloseShift,
 }: ShiftSummaryCardProps) {
   return (
-    <div className="bg-[#FAF8F5] border border-brand-beige rounded-2xl p-6 space-y-6 shadow-sm">
+    <div className="bg-surface border border-brand-beige rounded-2xl p-6 space-y-6 shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-brand-beige/60">
         <div>

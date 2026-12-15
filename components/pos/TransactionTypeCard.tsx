@@ -104,7 +104,7 @@ export function TransactionTypeCard({ selected, onSelect }: TransactionTypeCardP
             className={`relative p-4 rounded-2xl border transition-all duration-200 text-left group ${
               selected === t.type
                 ? 'border-brand-dark bg-white ring-2 ring-brand-dark/20 shadow-sm scale-[0.98]'
-                : 'border-brand-beige bg-[#FAF8F5] hover:border-brand-bluegray hover:bg-white hover:scale-[1.01]'
+                : 'border-brand-beige bg-surface hover:border-brand-bluegray hover:bg-white hover:scale-[1.01]'
             }`}
           >
             <div className={`mb-3 ${

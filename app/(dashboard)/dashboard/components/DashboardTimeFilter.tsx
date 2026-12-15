@@ -87,7 +87,7 @@ export function DashboardTimeFilter({ filter, onChange }: DashboardTimeFilterPro
           <div className="w-8 h-8 rounded-lg bg-brand-cream-light text-brand-dark flex items-center justify-center shrink-0">
             <Calendar className="w-4 h-4" />
           </div>
-          <span className="text-[13px] font-bold text-brand-charcoal">Filter Data Dashboard:</span>
+          <span className="text-[13px] font-bold text-brand-charcoal">Periode:</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

@@ -52,14 +52,14 @@ export function CustomSelect({
 
   return (
     <div ref={ref} className={`relative ${className}`} style={{ minWidth }}>
-      <label className="absolute -top-2 left-3 z-10 select-none pointer-events-none px-1 text-[10px] font-semibold bg-white text-blue-600">
+      <label className="absolute -top-2 left-3 z-10 select-none pointer-events-none px-1 text-[10px] font-semibold bg-white text-brand-bluegray">
         {label}
       </label>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         className={[
-          'w-full flex items-center justify-between gap-2 bg-white border rounded-lg',
+          'w-full flex items-center justify-between gap-2 bg-white border rounded-xl',
           'px-3 pt-3.5 pb-1.5 text-[12.5px] font-semibold text-slate-800',
           'outline-none transition-all duration-200 cursor-pointer text-left',
           open ? 'border-blue-600 ring-2 ring-blue-500/15' : 'border-slate-300 hover:border-slate-400',
@@ -72,7 +72,7 @@ export function CustomSelect({
         <ChevronDown className={['w-3.5 h-3.5 shrink-0 transition-transform duration-200', open ? 'rotate-180 text-blue-500' : 'text-slate-400'].join(' ')} />
       </button>
       {open && (
-        <div className="absolute top-[calc(100%+6px)] left-0 right-0 z-50 bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/80 overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
+        <div className="absolute top-[calc(100%+6px)] left-0 right-0 z-50 bg-white border border-slate-200 rounded-xl shadow-pop overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
           <div className="py-1.5 max-h-60 overflow-y-auto">
             {options.map((opt) => {
               const isSelected = opt.value === value;

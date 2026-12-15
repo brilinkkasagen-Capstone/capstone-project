@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import { FinancialAccount } from '../types/account-master';
 import { formatRupiah } from '@/lib/utils/format';
@@ -31,12 +32,12 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-sans">
       {/* Card 1: Total Liquidity */}
-      <div className="bg-brand-dark text-white rounded-3xl p-5 shadow-sm space-y-3 relative overflow-hidden border-t-[3px] border-t-brand-terracotta border border-brand-beige/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-        <div className="absolute right-4 top-4 text-white/5 text-[54px] font-black">💰</div>
+      <div className="bg-brand-dark text-white rounded-2xl p-5 shadow-sm space-y-3 relative overflow-hidden border border-brand-beige/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+        <div className="absolute right-4 top-4 text-white/5 text-[54px] font-black"><Glyph e="💰" /></div>
         <div className="flex justify-between items-center">
-          <span className="text-[10px] font-black uppercase tracking-wider text-brand-bluegray">Total Likuiditas Toko</span>
+          <span className="text-[10px] font-black uppercase tracking-wider text-brand-bluegray">Total Saldo Toko</span>
           <div className="w-8 h-8 rounded-xl bg-white/10 text-brand-cream flex items-center justify-center text-[16px]">
-            💰
+            <Glyph e="💰" />
           </div>
         </div>
         <div>
@@ -48,11 +49,11 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
       </div>
 
       {/* Card 2: Cash vs Digital Ratio */}
-      <div className="bg-white rounded-3xl border-t-[3px] border-t-blue-500 border border-brand-beige/70 p-5 shadow-xs flex flex-col justify-between bg-gradient-to-b from-blue-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      <div className="bg-white rounded-2xl border border-brand-beige/70 p-5 shadow-xs flex flex-col justify-between  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
         <div className="flex justify-between items-center pb-2">
           <span className="text-[10px] font-black uppercase tracking-wider text-brand-charcoal-muted">Porsi Alokasi Modal</span>
           <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-[16px] border border-blue-100">
-            📊
+            <Glyph e="📊" />
           </div>
         </div>
         <div className="space-y-2">
@@ -73,10 +74,10 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
       </div>
 
       {/* Card 3: Alert low threshold accounts */}
-      <div className={`rounded-3xl border-t-[3px] border p-5 shadow-xs flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+      <div className={`rounded-2xl border p-5 shadow-xs flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
         criticalAccounts.length > 0
-          ? 'bg-rose-50/80 border-rose-300 border-t-rose-500 ring-1 ring-rose-500/20'
-          : 'bg-gradient-to-b from-emerald-50/20 via-white to-white border-brand-beige/70 border-t-emerald-500 ring-1 ring-emerald-500/10'
+          ? 'bg-rose-50/80 border-rose-300 ring-1 ring-rose-500/20'
+          : ' bg-white   border-brand-beige/70 ring-1 ring-emerald-500/10'
       }`}>
         <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
           criticalAccounts.length > 0
@@ -86,7 +87,7 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
           {criticalAccounts.length > 0 ? (
             <AlertTriangle className="w-5 h-5 animate-pulse" />
           ) : (
-            <span className="text-[20px]">✅</span>
+            <span className="text-[20px]"><Glyph e="✅" /></span>
           )}
         </div>
         <div className="space-y-0.5">

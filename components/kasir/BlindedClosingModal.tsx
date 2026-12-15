@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState } from 'react';
 import { closeShiftAction } from '@/lib/actions/shift';
 
@@ -72,13 +73,13 @@ export function BlindedClosingModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4 backdrop-blur-xs">
-      <div className="bg-[#FAF8F5] rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-brand-beige animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4">
+      <div className="bg-surface rounded-2xl shadow-pop w-full max-w-lg overflow-hidden border border-brand-beige animate-in fade-in duration-200">
         {/* Header */}
         <div className="bg-brand-dark px-6 py-4 text-white flex justify-between items-center">
           <div>
             <h2 className="text-lg font-bold flex items-center gap-2">
-              <span>🔒</span> Blinded Closing Shift Kasir
+              <span><Glyph e="🔒" /></span> Blinded Closing Shift Kasir
             </h2>
             <p className="text-xs text-brand-bluegray">
               Input hitungan uang fisik di laci kasir (Target laci disembunyikan)
@@ -88,7 +89,7 @@ export function BlindedClosingModal({
             onClick={onClose}
             className="text-white/80 hover:text-white text-xl font-bold p-1 hover:bg-white/10 rounded-lg transition"
           >
-            ✕
+            <Glyph e="✕" />
           </button>
         </div>
 
@@ -168,7 +169,7 @@ export function BlindedClosingModal({
                   <span>Mengunci Shift...</span>
                 </>
               ) : (
-                <span>🔒 Kunci & Tutup Shift</span>
+                <span><Glyph e="🔒" className="mr-1" /> Kunci & Tutup Shift</span>
               )}
             </button>
           </div>

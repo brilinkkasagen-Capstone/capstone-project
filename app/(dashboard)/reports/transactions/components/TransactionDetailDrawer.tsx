@@ -42,14 +42,14 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
       return [
         { account: 'Kas Laci Fisik (Debit - Terima Tunai)', debit: tx.amount + tx.customerAdminFee, credit: 0 },
         { account: `Saldo Digital ${tx.sourceAccountName} (Kredit - Transfer out)`, debit: 0, credit: tx.amount },
-        { account: 'Beban Admin Bank / COGS (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
+        { account: 'Biaya Admin Bank (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
         { account: 'Pendapatan Komisi / Margin Bersih (Kredit)', debit: 0, credit: tx.netProfit },
       ];
     } else if (isTarik) {
       return [
         { account: `Saldo Digital ${tx.sourceAccountName} (Debit - Terima Transfer)`, debit: tx.amount, credit: 0 },
         { account: 'Kas Laci Fisik (Kredit - Keluar Tunai)', debit: 0, credit: tx.amount - tx.customerAdminFee },
-        { account: 'Beban Admin Bank / COGS (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
+        { account: 'Biaya Admin Bank (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
         { account: 'Pendapatan Komisi / Margin Bersih (Kredit)', debit: 0, credit: tx.netProfit },
       ];
     } else {
@@ -57,7 +57,7 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
       return [
         { account: 'Kas Laci Fisik (Debit - Terima Tunai)', debit: tx.amount + tx.customerAdminFee, credit: 0 },
         { account: `Saldo Digital ${tx.sourceAccountName} (Kredit - Transfer out)`, debit: 0, credit: tx.amount },
-        { account: 'Beban Admin Bank / COGS (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
+        { account: 'Biaya Admin Bank (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
         { account: 'Pendapatan Komisi / Margin Bersih (Kredit)', debit: 0, credit: tx.netProfit },
       ];
     }
@@ -71,12 +71,12 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-brand-charcoal/50 transition-opacity"
         onClick={onClose}
       />
 
       {/* Drawer content */}
-      <div className="relative w-full max-w-md bg-[#FAF8F5] shadow-2xl max-h-[90vh] flex flex-col z-10 border border-brand-beige/60 rounded-3xl overflow-hidden animate-fade-in">
+      <div className="relative w-full max-w-md bg-surface shadow-pop max-h-[90vh] flex flex-col z-10 border border-brand-beige/60 rounded-2xl overflow-hidden animate-fade-in">
         
         {/* Header */}
         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
@@ -131,12 +131,12 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
                 +{formatRupiah(transaction.customerAdminFee)}
               </div>
               
-              <div className="text-rose-500 font-bold">Potongan COGS Bank:</div>
+              <div className="text-rose-500 font-bold">Potongan Biaya Bank:</div>
               <div className="text-right font-bold text-rose-500 font-mono">
                 -{formatRupiah(transaction.bankFee)}
               </div>
               
-              <div className="pt-2 border-t border-brand-beige/40 font-bold text-brand-charcoal">Laba Bersih Riil:</div>
+              <div className="pt-2 border-t border-brand-beige/40 font-bold text-brand-charcoal">Laba Bersih:</div>
               <div className={`pt-2 border-t border-brand-beige/40 text-right font-black font-mono text-[13px] ${
                 transaction.netProfit > 0 ? 'text-emerald-600' : 'text-rose-600'
               }`}>
@@ -176,7 +176,7 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
                     </tr>
                   ))}
                   {/* Balance Footer */}
-                  <tr className="border-t border-brand-beige/60 font-bold bg-[#FAF8F5]">
+                  <tr className="border-t border-brand-beige/60 font-bold bg-surface">
                     <td className="py-2 font-extrabold text-brand-charcoal">Total Jurnal (Balance)</td>
                     <td className="py-2 text-right font-mono font-black text-brand-charcoal">{formatRupiah(totalDebit)}</td>
                     <td className="py-2 text-right font-mono font-black text-brand-charcoal">{formatRupiah(totalCredit)}</td>

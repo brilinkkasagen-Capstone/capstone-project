@@ -1,0 +1,700 @@
+diff --git a/app/(dashboard)/accounts/components/AccountHeader.tsx b/app/(dashboard)/accounts/components/AccountHeader.tsx
+index 07df380..9042975 100644
+--- a/app/(dashboard)/accounts/components/AccountHeader.tsx
++++ b/app/(dashboard)/accounts/components/AccountHeader.tsx
+@@ -35,7 +35,7 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
+       <div className="bg-brand-dark text-white rounded-2xl p-5 shadow-sm space-y-3 relative overflow-hidden border border-brand-beige/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="absolute right-4 top-4 text-white/5 text-[54px] font-black"><Glyph e="💰" /></div>
+         <div className="flex justify-between items-center">
+-          <span className="text-[10px] font-black uppercase tracking-wider text-brand-bluegray">Total Likuiditas Toko</span>
++          <span className="text-[10px] font-black uppercase tracking-wider text-brand-bluegray">Total Saldo Toko</span>
+           <div className="w-8 h-8 rounded-xl bg-white/10 text-brand-cream flex items-center justify-center text-[16px]">
+             <Glyph e="💰" />
+           </div>
+diff --git a/app/(dashboard)/dashboard/components/DashboardTimeFilter.tsx b/app/(dashboard)/dashboard/components/DashboardTimeFilter.tsx
+index 706f350..61589c4 100644
+--- a/app/(dashboard)/dashboard/components/DashboardTimeFilter.tsx
++++ b/app/(dashboard)/dashboard/components/DashboardTimeFilter.tsx
+@@ -87,7 +87,7 @@ export function DashboardTimeFilter({ filter, onChange }: DashboardTimeFilterPro
+           <div className="w-8 h-8 rounded-lg bg-brand-cream-light text-brand-dark flex items-center justify-center shrink-0">
+             <Calendar className="w-4 h-4" />
+           </div>
+-          <span className="text-[13px] font-bold text-brand-charcoal">Filter Data Dashboard:</span>
++          <span className="text-[13px] font-bold text-brand-charcoal">Periode:</span>
+         </div>
+ 
+         <div className="flex flex-wrap items-center gap-2">
+diff --git a/app/(dashboard)/dashboard/components/IncomeProfitChart.tsx b/app/(dashboard)/dashboard/components/IncomeProfitChart.tsx
+index ceccb2e..4a83625 100644
+--- a/app/(dashboard)/dashboard/components/IncomeProfitChart.tsx
++++ b/app/(dashboard)/dashboard/components/IncomeProfitChart.tsx
+@@ -151,8 +151,8 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
+             <Glyph e="📈" />
+           </div>
+           <div>
+-            <h3 className="font-bold text-[14px] text-brand-charcoal leading-tight">Tren Performa Finansial</h3>
+-            <p className="text-[10.5px] text-brand-charcoal-muted mt-0.5">Analisis volume transaksi vs pengeluaran & laba bersih riil</p>
++            <h3 className="font-bold text-[14px] text-brand-charcoal leading-tight">Tren Keuangan</h3>
++            <p className="text-[10.5px] text-brand-charcoal-muted mt-0.5">Analisis volume transaksi vs pengeluaran & laba bersih</p>
+           </div>
+         </div>
+         
+@@ -160,7 +160,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
+         <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-cream/50 border border-brand-beige/60 text-brand-charcoal">
+             <span className="w-2.5 h-2.5 rounded-full bg-brand-dark" />
+-            <span>Omset Gross</span>
++            <span>Omzet</span>
+           </div>
+           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-cream/50 border border-brand-beige/60 text-brand-charcoal">
+             <span className="w-2.5 h-2.5 rounded-full bg-brand-terracotta" />
+@@ -168,7 +168,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
+           </div>
+           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
+             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+-            <span className="font-extrabold">Laba Bersih Riil</span>
++            <span className="font-extrabold">Laba Bersih</span>
+           </div>
+         </div>
+       </div>
+@@ -373,7 +373,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
+             
+             <div className="space-y-1.5 text-[11px] font-semibold">
+               <div className="flex justify-between items-center text-brand-cream">
+-                <span>Omset Gross:</span>
++                <span>Omzet:</span>
+                 <span className="font-bold">{formatRupiah(points[hoveredIdx].raw.grossVolume)}</span>
+               </div>
+               <div className="flex justify-between items-center text-brand-cream-light">
+@@ -381,7 +381,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
+                 <span className="font-bold">+{formatRupiah(points[hoveredIdx].raw.breakdown.customerAdmin)}</span>
+               </div>
+               <div className="flex justify-between items-center text-brand-beige pl-2">
+-                <span className="text-brand-bluegray font-medium">↳ Biaya Bank (COGS):</span>
++                <span className="text-brand-bluegray font-medium">↳ Biaya Bank:</span>
+                 <span>-{formatRupiah(points[hoveredIdx].raw.breakdown.cogsBank)}</span>
+               </div>
+               <div className="flex justify-between items-center text-brand-beige pl-2">
+@@ -393,7 +393,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
+                 <span className="font-bold">{formatRupiah(points[hoveredIdx].raw.totalExpenses)}</span>
+               </div>
+               <div className="flex justify-between items-center text-emerald-400 border-t border-white/15 pt-1.5 text-[11.5px] font-bold">
+-                <span>Laba Bersih Riil:</span>
++                <span>Laba Bersih:</span>
+                 <span className="font-black text-[12.5px]">{formatRupiah(points[hoveredIdx].raw.netProfitReal)}</span>
+               </div>
+             </div>
+diff --git a/app/(dashboard)/dashboard/page.tsx b/app/(dashboard)/dashboard/page.tsx
+index a9e7ecd..a2e44b6 100644
+--- a/app/(dashboard)/dashboard/page.tsx
++++ b/app/(dashboard)/dashboard/page.tsx
+@@ -293,7 +293,7 @@ export default function ExecutiveDashboard() {
+       <div className="flex h-screen w-full items-center justify-center bg-surface">
+         <div className="flex flex-col items-center gap-3">
+           <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-dark border-t-transparent" />
+-          <span className="text-sm font-semibold text-brand-charcoal-muted">Memuat dashboard eksekutif...</span>
++          <span className="text-sm font-semibold text-brand-charcoal-muted">Memuat ringkasan...</span>
+         </div>
+       </div>
+     );
+@@ -325,7 +325,7 @@ export default function ExecutiveDashboard() {
+         {/* Header */}
+         <OwnerPageHeader
+           emoji="🏠"
+-          title="Dashboard Eksekutif"
++          title="Ringkasan"
+           subtitle="Analisis bisnis & performa outlet Agen BRILink"
+           onMenuClick={() => setIsMobileSidebarOpen(true)}
+ 
+@@ -374,7 +374,7 @@ export default function ExecutiveDashboard() {
+             {/* Laba Bersih Card */}
+             <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden ">
+               <div className="flex justify-between items-center">
+-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Laba Bersih (Net Profit)</span>
++                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Laba Bersih</span>
+                 <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[18px]">
+                   <Glyph e="📈" />
+                 </div>
+@@ -393,7 +393,7 @@ export default function ExecutiveDashboard() {
+             <div className="bg-brand-dark rounded-2xl border border-brand-beige/30 p-4.5 shadow-xs text-white space-y-3 relative overflow-hidden">
+               <div className="absolute right-2.5 top-2 text-white/5 text-[54px] font-black pointer-events-none"><Glyph e="💳" /></div>
+               <div className="flex justify-between items-center">
+-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-bluegray">Likuiditas Digital</span>
++                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-bluegray">Saldo Digital</span>
+                 <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-[18px]">
+                   <Glyph e="💳" />
+                 </div>
+@@ -407,7 +407,7 @@ export default function ExecutiveDashboard() {
+             {/* Uang Tunai Laci Card */}
+             <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden">
+               <div className="flex justify-between items-center">
+-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Uang Tunai Laci</span>
++                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Kas Laci</span>
+                 <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[18px]">
+                   <Glyph e="💵" />
+                 </div>
+@@ -421,7 +421,7 @@ export default function ExecutiveDashboard() {
+             {/* Volume Gross Card */}
+             <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden">
+               <div className="flex justify-between items-center">
+-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Volume Gross</span>
++                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Transaksi</span>
+                 <div className="w-9 h-9 rounded-xl bg-brand-terracotta/10 border border-brand-terracotta/20 flex items-center justify-center text-[18px]">
+                   <Glyph e="📊" />
+                 </div>
+@@ -448,12 +448,12 @@ export default function ExecutiveDashboard() {
+                 : 'text-brand-charcoal-muted hover:text-brand-charcoal hover:bg-brand-cream/60'
+                 }`}
+             >
+-              <span><Glyph e="📊" className="mr-1" /> Analisis Finansial & Tren</span>
++              <span><Glyph e="📊" className="mr-1" /> Grafik</span>
+               <span className={`text-[10px] py-0.5 px-2 rounded-full font-bold ${activeTab === 'financial'
+                 ? 'bg-white/15 text-brand-cream'
+                 : 'bg-brand-cream text-brand-charcoal-muted'
+                 }`}>
+-                Grafik & Komposisi
++                Tren & Komposisi
+               </span>
+             </button>
+ 
+@@ -466,7 +466,7 @@ export default function ExecutiveDashboard() {
+                 }`}
+             >
+               <div className="flex items-center gap-1.5">
+-                <span><Glyph e="🏪" className="mr-1" /> Operasional Kasir & Kas</span>
++                <span><Glyph e="🏪" className="mr-1" /> Aktivitas Kasir</span>
+                 {stats.alerts.unmatchedShiftsCount > 0 && (
+                   <span className="w-2 h-2 rounded-full bg-rose-500" title="Ada selisih shift kasir" />
+                 )}
+@@ -475,7 +475,7 @@ export default function ExecutiveDashboard() {
+                 ? 'bg-white/15 text-brand-cream'
+                 : 'bg-brand-cream text-brand-charcoal-muted'
+                 }`}>
+-                Audit & Log Kasir
++                Catatan Kasir
+               </span>
+             </button>
+           </div>
+@@ -594,7 +594,7 @@ export default function ExecutiveDashboard() {
+                     <div className="absolute right-4 top-4 text-brand-dark/5 text-5xl"><Glyph e="✨" /></div>
+                     <div className="flex items-center gap-2">
+                       <Sparkles className="w-4.5 h-4.5 text-brand-terracotta" />
+-                      <h3 className="font-bold text-[14px] text-brand-charcoal">Analisa AI Co-Pilot Bisnis Anda</h3>
++                      <h3 className="font-bold text-[14px] text-brand-charcoal">Catatan Asisten AI</h3>
+                       <span className="bg-brand-cream text-brand-dark text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border border-brand-beige/60">Insight Operasional</span>
+                     </div>
+                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+diff --git a/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx b/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
+index 5156c7e..2e14ac1 100644
+--- a/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
++++ b/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
+@@ -48,8 +48,8 @@ export function AIExecutiveAdvisor({
+             <Cpu className="w-4.5 h-4.5 text-brand-beige" />
+           </div>
+           <div>
+-            <h3 className="font-extrabold text-[13px] text-white">AI Executive Advisor</h3>
+-            <p className="text-[10px] text-brand-bluegray font-medium">Analisis Finansial Otomatis oleh Co-Pilot</p>
++            <h3 className="font-extrabold text-[13px] text-white">Saran Keuangan AI</h3>
++            <p className="text-[10px] text-brand-bluegray font-medium">Analisis otomatis</p>
+           </div>
+         </div>
+ 
+diff --git a/app/(dashboard)/reports/components/ReportMetricCards.tsx b/app/(dashboard)/reports/components/ReportMetricCards.tsx
+index 739ed37..ab577b0 100644
+--- a/app/(dashboard)/reports/components/ReportMetricCards.tsx
++++ b/app/(dashboard)/reports/components/ReportMetricCards.tsx
+@@ -49,7 +49,7 @@ export function ReportMetricCards({
+       {/* 1. Omset Gross */}
+       <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
+         <div className="flex items-center justify-between">
+-          <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Omset Gross (Volume)</span>
++          <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Omzet</span>
+           <div className="w-9 h-9 rounded-xl bg-brand-cream/80 border border-brand-beige/50 flex items-center justify-center text-[18px]">
+             <Glyph e="💵" />
+           </div>
+@@ -69,7 +69,7 @@ export function ReportMetricCards({
+       {/* 2. COGS (Biaya Bank) */}
+       <div className="bg-white p-4.5 rounded-2xl border-t-rose-500 border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
+         <div className="flex items-center justify-between">
+-          <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">COGS (Biaya Bank)</span>
++          <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Biaya Bank</span>
+           <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
+             <Glyph e="🏦" />
+           </div>
+@@ -109,7 +109,7 @@ export function ReportMetricCards({
+       {/* 4. Net Profit Riil */}
+       <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-3 ring-1 ring-emerald-500/15  bg-white  ">
+         <div className="flex items-center justify-between">
+-          <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Net Profit Riil</span>
++          <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Laba Bersih</span>
+           <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[18px]">
+             <Glyph e="📈" />
+           </div>
+diff --git a/app/(dashboard)/reports/components/ReportPDFGenerator.tsx b/app/(dashboard)/reports/components/ReportPDFGenerator.tsx
+index c16f2ba..340b9df 100644
+--- a/app/(dashboard)/reports/components/ReportPDFGenerator.tsx
++++ b/app/(dashboard)/reports/components/ReportPDFGenerator.tsx
+@@ -180,7 +180,7 @@ export function FinancialReportPDFDocument({
+         <View style={styles.header}>
+           <View style={styles.headerLeft}>
+             <Text style={styles.title}>LAPORAN KINERJA BISNIS & LABA RUGI</Text>
+-            <Text style={styles.subtitle}>Agen BRILink Gemilang POS Auditor • Transparansi 100%</Text>
++            <Text style={styles.subtitle}>Kas Agen • Agen BRILink</Text>
+           </View>
+           <View style={styles.datePill}>
+             <Text style={{ fontWeight: 'bold' }}>Periode: {summary.periodLabel}</Text>
+@@ -189,7 +189,7 @@ export function FinancialReportPDFDocument({
+         </View>
+ 
+         {/* AI Co-Pilot Strategic Briefing */}
+-        <Text style={styles.sectionTitle}>AI Executive Advisor & Health Score ({aiAdvice.healthScore}/100)</Text>
++        <Text style={styles.sectionTitle}>Saran Keuangan AI & Skor Kesehatan ({aiAdvice.healthScore}/100)</Text>
+         <View style={styles.aiContainer}>
+           <Text style={styles.aiTitle}>Ringkasan Finansial:</Text>
+           {aiAdvice.executiveSummary.map((text, idx) => (
+@@ -206,11 +206,11 @@ export function FinancialReportPDFDocument({
+         <Text style={styles.sectionTitle}>Ringkasan KPI Finansial</Text>
+         <View style={styles.kpiGrid}>
+           <View style={styles.kpiCard}>
+-            <Text style={styles.kpiLabel}>Omset Gross</Text>
++            <Text style={styles.kpiLabel}>Omzet</Text>
+             <Text style={styles.kpiVal}>{formatRupiah(summary.grossVolume)}</Text>
+           </View>
+           <View style={styles.kpiCard}>
+-            <Text style={styles.kpiLabel}>Beban COGS Bank</Text>
++            <Text style={styles.kpiLabel}>Biaya Bank</Text>
+             <Text style={[styles.kpiVal, styles.kpiLoss]}>-{formatRupiah(summary.cogsBankFee)}</Text>
+           </View>
+           <View style={styles.kpiCard}>
+@@ -218,7 +218,7 @@ export function FinancialReportPDFDocument({
+             <Text style={[styles.kpiVal, styles.kpiLoss]}>-{formatRupiah(summary.totalOpex)}</Text>
+           </View>
+           <View style={styles.kpiCard}>
+-            <Text style={styles.kpiLabel}>Net Profit Riil</Text>
++            <Text style={styles.kpiLabel}>Laba Bersih</Text>
+             <Text style={[styles.kpiVal, styles.kpiProfit]}>{formatRupiah(summary.netProfitReal)}</Text>
+           </View>
+         </View>
+@@ -261,14 +261,14 @@ export function FinancialReportPDFDocument({
+           </View>
+ 
+           <View style={styles.tableRow}>
+-            <Text style={[styles.tableRowCol, { flex: 2 }]}>Merchant Fee / COGS Bank</Text>
++            <Text style={[styles.tableRowCol, { flex: 2 }]}>Biaya Merchant / Biaya Bank</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right', color: '#e11d48' }]}>-{formatRupiah(summary.cogsBankFee)}</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right', color: '#e11d48' }]}>-{formatRupiah(summary.cogsBankFee)}</Text>
+           </View>
+ 
+           <View style={[styles.tableRow, { backgroundColor: '#f8fafc', fontWeight: 'bold' }]}>
+-            <Text style={[styles.tableRowCol, { flex: 2, fontWeight: 'bold' }]}>Gross Profit (Laba Kotor)</Text>
++            <Text style={[styles.tableRowCol, { flex: 2, fontWeight: 'bold' }]}>Laba Kotor</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right', fontWeight: 'bold' }]}>{formatRupiah(summary.grossProfit)}</Text>
+@@ -291,7 +291,7 @@ export function FinancialReportPDFDocument({
+           </View>
+ 
+           <View style={[styles.tableRow, { backgroundColor: '#ecfdf5', borderTop: '1px solid #10b981' }]}>
+-            <Text style={[styles.tableRowCol, { flex: 2, fontWeight: 'bold', color: '#065f46' }]}>Net Profit Riil (Laba Bersih)</Text>
++            <Text style={[styles.tableRowCol, { flex: 2, fontWeight: 'bold', color: '#065f46' }]}>Laba Bersih</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right' }]}>-</Text>
+             <Text style={[styles.tableRowCol, { flex: 1, textAlign: 'right', fontWeight: 'bold', color: '#059669', fontSize: 9.5 }]}>{formatRupiah(summary.netProfitReal)}</Text>
+diff --git a/app/(dashboard)/reports/components/tabs/AccountBalanceTab.tsx b/app/(dashboard)/reports/components/tabs/AccountBalanceTab.tsx
+index 1c10fbe..74ff1e9 100644
+--- a/app/(dashboard)/reports/components/tabs/AccountBalanceTab.tsx
++++ b/app/(dashboard)/reports/components/tabs/AccountBalanceTab.tsx
+@@ -54,7 +54,7 @@ export function AccountBalanceTab({ accounts }: AccountBalanceTabProps) {
+ 
+                 {/* Balance Info */}
+                 <div className="mt-3.5">
+-                  <span className="text-[9px] text-brand-charcoal-muted font-black uppercase tracking-widest">Saldo Digital Riil</span>
++                  <span className="text-[9px] text-brand-charcoal-muted font-black uppercase tracking-widest">Saldo Digital</span>
+                   <p className="text-[17px] font-black text-brand-charcoal leading-tight mt-0.5">
+                     {formatRupiah(acc.currentBalance)}
+                   </p>
+diff --git a/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx b/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
+index 7a67287..0748a6d 100644
+--- a/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
++++ b/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
+@@ -70,7 +70,7 @@ export function ProfitLossTab({
+ 
+             {/* 2. COGS */}
+             <tr className="hover:bg-brand-cream-light/30">
+-              <td className="px-4 py-3.5 font-bold text-brand-charcoal">Biaya Administrasi Bank (COGS)</td>
++              <td className="px-4 py-3.5 font-bold text-brand-charcoal">Biaya Administrasi Bank</td>
+               <td className="px-4 py-3.5 text-right text-brand-charcoal-muted/40">-</td>
+               <td className="px-4 py-3.5 text-right text-rose-500 font-bold">
+                 -{formatRupiah(cogsBankFee)}
+@@ -82,7 +82,7 @@ export function ProfitLossTab({
+ 
+             {/* 3. Gross Profit */}
+             <tr className="bg-surface font-bold border-y border-brand-beige/60">
+-              <td className="px-4 py-3.5 font-extrabold text-brand-charcoal text-[12.5px] uppercase">Laba Kotor (Gross Profit)</td>
++              <td className="px-4 py-3.5 font-extrabold text-brand-charcoal text-[12.5px] uppercase">Laba Kotor</td>
+               <td className="px-4 py-3.5 text-right text-brand-charcoal-muted/40">-</td>
+               <td className="px-4 py-3.5 text-right text-brand-charcoal-muted/40">-</td>
+               <td className="px-4 py-3.5 text-right text-brand-charcoal font-black text-[13px]">
+diff --git a/app/(dashboard)/reports/components/tabs/ServicePerformanceTab.tsx b/app/(dashboard)/reports/components/tabs/ServicePerformanceTab.tsx
+index 5fa9bd7..a0f9dca 100644
+--- a/app/(dashboard)/reports/components/tabs/ServicePerformanceTab.tsx
++++ b/app/(dashboard)/reports/components/tabs/ServicePerformanceTab.tsx
+@@ -45,9 +45,9 @@ export function ServicePerformanceTab({ services }: ServicePerformanceTabProps)
+               <tr className="bg-surface border-b border-brand-beige/60 text-brand-charcoal-muted font-bold uppercase tracking-wider text-[11px]">
+                 <th className="px-4 py-3">Nama Layanan</th>
+                 <th className="px-4 py-3 text-center">Volume Tx</th>
+-                <th className="px-4 py-3 text-right">Gross Admin</th>
+-                <th className="px-4 py-3 text-right">COGS Bank</th>
+-                <th className="px-4 py-3 text-right text-emerald-600 font-bold">Net Profit</th>
++                <th className="px-4 py-3 text-right">Biaya Admin</th>
++                <th className="px-4 py-3 text-right">Biaya Bank</th>
++                <th className="px-4 py-3 text-right text-emerald-600 font-bold">Laba Bersih</th>
+                 <th className="px-4 py-3 text-center">Margin %</th>
+               </tr>
+             </thead>
+@@ -79,7 +79,7 @@ export function ServicePerformanceTab({ services }: ServicePerformanceTabProps)
+       <div className="bg-white rounded-2xl border border-brand-beige/60 shadow-sm p-5 flex flex-col justify-between space-y-4">
+         <div className="border-b border-brand-beige/40 pb-3">
+           <h3 className="text-[14px] font-extrabold text-brand-charcoal uppercase tracking-wider">
+-            Distribusi Net Profit
++            Distribusi Laba Bersih
+           </h3>
+         </div>
+ 
+diff --git a/app/(dashboard)/reports/transactions/components/AITransactionSummaryCard.tsx b/app/(dashboard)/reports/transactions/components/AITransactionSummaryCard.tsx
+index d1f642f..8af049f 100644
+--- a/app/(dashboard)/reports/transactions/components/AITransactionSummaryCard.tsx
++++ b/app/(dashboard)/reports/transactions/components/AITransactionSummaryCard.tsx
+@@ -97,9 +97,9 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
+       {/* Title */}
+       <div className="flex items-center gap-2">
+         <Sparkles className="w-4.5 h-4.5 text-brand-terracotta" />
+-        <h3 className="font-extrabold text-[14px] text-brand-charcoal">Analisa AI Auditor Transaksi</h3>
++        <h3 className="font-extrabold text-[14px] text-brand-charcoal">Catatan Otomatis Transaksi</h3>
+         <span className="bg-brand-dark/10 text-brand-dark text-[8.5px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">
+-          Live Audit
++          Contoh
+         </span>
+       </div>
+ 
+@@ -135,7 +135,7 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
+         <div className="bg-white/80 border border-brand-beige/60 rounded-2xl p-3.5 flex items-start gap-3">
+           <Lightbulb className="w-4.5 h-4.5 text-amber-500 shrink-0 mt-0.5" />
+           <div>
+-            <h4 className="text-[11.5px] font-black text-brand-dark uppercase tracking-wider">Tips Efisiensi COGS</h4>
++            <h4 className="text-[11.5px] font-black text-brand-dark uppercase tracking-wider">Tips Hemat Biaya</h4>
+             <p className="text-[11px] text-brand-charcoal-muted font-semibold leading-relaxed mt-0.5">
+               {auditData.efficiencyTip}
+             </p>
+diff --git a/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx b/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
+index edf8bc0..ac62587 100644
+--- a/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
++++ b/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
+@@ -48,7 +48,7 @@ export function FilteredTransactionSummary({ transactions }: FilteredTransaction
+       {/* Total COGS Bank Card */}
+       <div className="bg-white rounded-2xl border-t-rose-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="flex justify-between items-center">
+-          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total COGS Bank</span>
++          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Biaya Bank</span>
+           <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
+             <Glyph e="🏦" />
+           </div>
+@@ -77,7 +77,7 @@ export function FilteredTransactionSummary({ transactions }: FilteredTransaction
+           <p className={`text-[20px] font-black leading-tight tabular-nums ${netProfitTotal >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+             {netProfitTotal >= 0 ? '+' : ''}{formatRupiah(netProfitTotal)}
+           </p>
+-          <p className="text-[10px] text-brand-charcoal-muted mt-1">Margin riil (Fee Pelanggan dikurangi COGS Bank)</p>
++          <p className="text-[10px] text-brand-charcoal-muted mt-1">Laba (biaya admin pelanggan dikurangi biaya bank)</p>
+         </div>
+         <div className="pt-2 border-t border-brand-beige/40 flex justify-between text-[10px] text-brand-charcoal-muted font-semibold">
+           <span>Profitabilitas</span>
+diff --git a/app/(dashboard)/reports/transactions/components/OwnerTransactionTable.tsx b/app/(dashboard)/reports/transactions/components/OwnerTransactionTable.tsx
+index fb9eefd..cd40e9a 100644
+--- a/app/(dashboard)/reports/transactions/components/OwnerTransactionTable.tsx
++++ b/app/(dashboard)/reports/transactions/components/OwnerTransactionTable.tsx
+@@ -90,7 +90,7 @@ export function OwnerTransactionTable({
+               <th className="px-5 py-3.5 border-r border-brand-beige/40">Layanan & EDC</th>
+               <th className="px-5 py-3.5 border-r border-brand-beige/40">Kasir</th>
+               <th className="px-5 py-3.5 text-right border-r border-brand-beige/40">Nominal Transaksi</th>
+-              <th className="px-5 py-3.5 text-right border-r border-brand-beige/40">Margin Breakdown (Admin - COGS)</th>
++              <th className="px-5 py-3.5 text-right border-r border-brand-beige/40">Rincian Laba (Admin - Biaya Bank)</th>
+               <th className="px-5 py-3.5 text-center border-r border-brand-beige/40">Status Audit</th>
+               <th className="px-5 py-3.5 text-center">Detail</th>
+             </tr>
+diff --git a/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx b/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
+index 72d74c2..1b2f96f 100644
+--- a/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
++++ b/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
+@@ -131,12 +131,12 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
+                 +{formatRupiah(transaction.customerAdminFee)}
+               </div>
+               
+-              <div className="text-rose-500 font-bold">Potongan COGS Bank:</div>
++              <div className="text-rose-500 font-bold">Potongan Biaya Bank:</div>
+               <div className="text-right font-bold text-rose-500 font-mono">
+                 -{formatRupiah(transaction.bankFee)}
+               </div>
+               
+-              <div className="pt-2 border-t border-brand-beige/40 font-bold text-brand-charcoal">Laba Bersih Riil:</div>
++              <div className="pt-2 border-t border-brand-beige/40 font-bold text-brand-charcoal">Laba Bersih:</div>
+               <div className={`pt-2 border-t border-brand-beige/40 text-right font-black font-mono text-[13px] ${
+                 transaction.netProfit > 0 ? 'text-emerald-600' : 'text-rose-600'
+               }`}>
+diff --git a/app/(dashboard)/reports/transactions/components/TransactionExportMenu.tsx b/app/(dashboard)/reports/transactions/components/TransactionExportMenu.tsx
+index ce8f6bd..cdd26a7 100644
+--- a/app/(dashboard)/reports/transactions/components/TransactionExportMenu.tsx
++++ b/app/(dashboard)/reports/transactions/components/TransactionExportMenu.tsx
+@@ -275,7 +275,7 @@ export function TransactionExportMenu({ transactions, filterState, variant = 'da
+           <div class="header-container">
+             <div class="header-info">
+               <h1>Laporan Pengawasan Transaksi & Margin Owner</h1>
+-              <p>Agen BRILink Gemilang POS Auditor • Transparansi 100%</p>
++              <p>Kas Agen • Agen BRILink</p>
+             </div>
+             <div class="period-badge">
+               <div>Dicetak: ${new Date().toLocaleDateString('id-ID')}</div>
+@@ -289,7 +289,7 @@ export function TransactionExportMenu({ transactions, filterState, variant = 'da
+               <p>${formatRupiah(totalVolume)}</p>
+             </div>
+             <div class="kpi-card">
+-              <span>Beban COGS Bank</span>
++              <span>Biaya Bank</span>
+               <p class="cogs">-${formatRupiah(totalCogs)}</p>
+             </div>
+             <div class="kpi-card">
+@@ -307,8 +307,8 @@ export function TransactionExportMenu({ transactions, filterState, variant = 'da
+                 <th>Kasir</th>
+                 <th class="text-right">Nominal</th>
+                 <th class="text-right">Admin</th>
+-                <th class="text-right">COGS Bank</th>
+-                <th class="text-right">Net Profit</th>
++                <th class="text-right">Biaya Bank</th>
++                <th class="text-right">Laba Bersih</th>
+                 <th class="text-center">Status</th>
+               </tr>
+             </thead>
+@@ -356,7 +356,7 @@ export function TransactionExportMenu({ transactions, filterState, variant = 'da
+           </table>
+ 
+           <div class="footer">
+-            Generated by BRILink POS Executive Owner Panel. Seluruh perhitungan margin bersumber dari formula: Admin Pelanggan - COGS Bank.
++            Generated by Kas Agen. Seluruh perhitungan margin bersumber dari formula: Admin Pelanggan - Biaya Bank.
+           </div>
+ 
+           <script>
+diff --git a/app/(dashboard)/services/components/FeeSimulatorModal.tsx b/app/(dashboard)/services/components/FeeSimulatorModal.tsx
+index 2467a76..fa88124 100644
+--- a/app/(dashboard)/services/components/FeeSimulatorModal.tsx
++++ b/app/(dashboard)/services/components/FeeSimulatorModal.tsx
+@@ -169,11 +169,11 @@ export function FeeSimulatorModal({ isOpen, onClose, services }: FeeSimulatorMod
+                     <span className="text-indigo-600 font-extrabold">+{formatRupiah(result.adminFee)}</span>
+                   </div>
+                   <div className="flex justify-between">
+-                    <span>Beban COGS Bank:</span>
++                    <span>Biaya Bank:</span>
+                     <span className="text-rose-500 font-extrabold">-{formatRupiah(result.bankCogs)}</span>
+                   </div>
+                   <div className="border-t border-slate-200 pt-2 flex justify-between items-baseline">
+-                    <span className="font-bold text-slate-800">Net Profit Toko:</span>
++                    <span className="font-bold text-slate-800">Laba Bersih Toko:</span>
+                     <div className="text-right">
+                       <span className="text-emerald-600 font-black text-[14px]">
+                         +{formatRupiah(result.netProfit)}
+diff --git a/app/(dashboard)/services/components/ServiceFormModal.tsx b/app/(dashboard)/services/components/ServiceFormModal.tsx
+index 9eb5ba5..9120720 100644
+--- a/app/(dashboard)/services/components/ServiceFormModal.tsx
++++ b/app/(dashboard)/services/components/ServiceFormModal.tsx
+@@ -373,7 +373,7 @@ export function ServiceFormModal({
+                   />
+                 </div>
+                 <div>
+-                  <label className="block text-[10.5px] font-bold text-slate-500 mb-1">Beban COGS Bank (Rp)</label>
++                  <label className="block text-[10.5px] font-bold text-slate-500 mb-1">Biaya Bank (Rp)</label>
+                   <input
+                     type="number"
+                     {...register('flatBankFeeCogs')}
+@@ -402,7 +402,7 @@ export function ServiceFormModal({
+                   />
+                 </div>
+                 <div>
+-                  <label className="block text-[10.5px] font-bold text-slate-500 mb-1">Persentase COGS Bank (%)</label>
++                  <label className="block text-[10.5px] font-bold text-slate-500 mb-1">Persentase Biaya Bank (%)</label>
+                   <input
+                     type="number"
+                     step="0.01"
+@@ -492,7 +492,7 @@ export function ServiceFormModal({
+                             />
+                           </div>
+                           <div>
+-                            <label className="block text-[9.5px] font-bold text-slate-500 mb-0.5">COGS Bank (Rp)</label>
++                            <label className="block text-[9.5px] font-bold text-slate-500 mb-0.5">Biaya Bank (Rp)</label>
+                             <input
+                               type="number"
+                               required
+diff --git a/app/(dashboard)/services/components/ServiceTable.tsx b/app/(dashboard)/services/components/ServiceTable.tsx
+index fe2316b..e788234 100644
+--- a/app/(dashboard)/services/components/ServiceTable.tsx
++++ b/app/(dashboard)/services/components/ServiceTable.tsx
+@@ -111,7 +111,7 @@ export function ServiceTable({ services, onEdit, onDelete, embedded = false }: S
+             <th className="px-5 py-3.5 border-r border-brand-beige/40">Kanal / Rekening</th>
+             <th className="px-5 py-3.5 border-r border-brand-beige/40">Skema Biaya</th>
+             <th className="px-5 py-3.5 border-r border-brand-beige/40">Batas Nominal</th>
+-            <th className="px-5 py-3.5 border-r border-brand-beige/40">Formulasi (Admin - COGS = Laba)</th>
++            <th className="px-5 py-3.5 border-r border-brand-beige/40">Rumus (Admin - Biaya Bank = Laba)</th>
+             <th className="px-5 py-3.5 text-center border-r border-brand-beige/40">Status</th>
+             <th className="px-5 py-3.5 text-center">Aksi</th>
+           </tr>
+@@ -198,7 +198,7 @@ export function ServiceTable({ services, onEdit, onDelete, embedded = false }: S
+                                   <th className="py-1">Tier</th>
+                                   <th className="py-1">Rentang Nominal Uang</th>
+                                   <th className="py-1 text-right">Admin Pelanggan</th>
+-                                  <th className="py-1 text-right text-rose-500">COGS Bank</th>
++                                  <th className="py-1 text-right text-rose-500">Biaya Bank</th>
+                                   <th className="py-1 text-right text-emerald-600">Margin Laba</th>
+                                 </tr>
+                               </thead>
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 0dd92b5..de12986 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -3,8 +3,8 @@ import './globals.css';
+ import { Providers } from '@/components/providers';
+ 
+ export const metadata = {
+-  title: 'Kas Agen — BRILink POS Digital',
+-  description: 'Aplikasi Kasir POS Digital Dual-Balance & Multi-Outlet Agen BRILink',
++  title: 'Kas Agen',
++  description: 'Aplikasi kasir dan pencatatan transaksi untuk agen BRILink',
+   manifest: '/manifest.json',
+   icons: {
+     icon: '/icon.svg',
+diff --git a/components/ai/AIChatDrawer.tsx b/components/ai/AIChatDrawer.tsx
+index e32edae..8c1134c 100644
+--- a/components/ai/AIChatDrawer.tsx
++++ b/components/ai/AIChatDrawer.tsx
+@@ -13,7 +13,7 @@ export function AIChatDrawer() {
+   const [messages, setMessages] = useState<{ role: 'user' | 'model'; text: string }[]>([
+     {
+       role: 'model',
+-      text: 'Halo! Saya AI Business Co-Pilot Anda. Tanyakan apa saja seputar laba rugi, perputaran kas, atau performa kasir hari ini.',
++      text: 'Halo! Saya Asisten Bisnis AI Anda. Tanyakan apa saja seputar laba rugi, perputaran kas, atau performa kasir hari ini.',
+     },
+   ]);
+   const [input, setInput] = useState('');
+@@ -80,7 +80,7 @@ export function AIChatDrawer() {
+                   <Sparkles className="w-4 h-4 text-white" />
+                 </div>
+                 <div>
+-                  <h3 className="font-bold text-[14px]">AI Business Co-Pilot</h3>
++                  <h3 className="font-bold text-[14px]">Asisten Bisnis AI</h3>
+                   <p className="text-[10px] text-blue-200">Didukung oleh Google Gemini</p>
+                 </div>
+               </div>
+diff --git a/components/layout/KasirSidebar.tsx b/components/layout/KasirSidebar.tsx
+index 9035b97..9716b47 100644
+--- a/components/layout/KasirSidebar.tsx
++++ b/components/layout/KasirSidebar.tsx
+@@ -74,7 +74,7 @@ export function KasirSidebar() {
+               </svg>
+             </div>
+             <div>
+-              <p className="text-white font-bold text-sm leading-none tracking-tight">BRILink POS</p>
++              <p className="text-white font-bold text-sm leading-none tracking-tight">Kas Agen</p>
+               <p className="text-brand-bluegray text-xs mt-0.5">Digital Kasir</p>
+             </div>
+           </div>
+diff --git a/components/layout/OwnerSidebar.tsx b/components/layout/OwnerSidebar.tsx
+index 1a9b47c..a791cf7 100644
+--- a/components/layout/OwnerSidebar.tsx
++++ b/components/layout/OwnerSidebar.tsx
+@@ -80,7 +80,7 @@ export function OwnerSidebar() {
+               </svg>
+             </div>
+             <div>
+-              <p className="text-white font-bold text-sm leading-none">BRILink POS</p>
++              <p className="text-white font-bold text-sm leading-none">Kas Agen</p>
+               <p className="text-brand-bluegray text-xs mt-0.5">Owner Dashboard</p>
+             </div>
+           </div>
+diff --git a/components/shift/SettlementReceipt.tsx b/components/shift/SettlementReceipt.tsx
+index 00dbb8e..35fad24 100644
+--- a/components/shift/SettlementReceipt.tsx
++++ b/components/shift/SettlementReceipt.tsx
+@@ -67,7 +67,7 @@ export function SettlementReceipt({
+         <div className="space-y-1 max-w-[65%] text-left">
+           <div className="flex items-center gap-2">
+             <span className="bg-brand-dark text-white font-black text-xs px-2 py-0.5 rounded tracking-wider">
+-              BRILink POS
++              Kas Agen
+             </span>
+             <span className="text-[10px] font-black tracking-widest uppercase text-slate-500">
+               AGEN RESMI BANK BRI
+@@ -347,7 +347,7 @@ export function SettlementReceipt({
+       {/* ── 7. FOOTER AUDIT TRAIL ── */}
+       <div className="border-t border-slate-200 pt-2 text-center text-[9px] text-slate-400 space-y-0.5">
+         <p className="font-medium">
+-          Dokumen ini dicetak otomatis secara resmi oleh sistem <strong>BRILink POS</strong> untuk arsip pembukuan kasir outlet.
++          Dokumen ini dicetak otomatis secara resmi oleh sistem <strong>Kas Agen</strong> untuk arsip pembukuan kasir outlet.
+         </p>
+         <p className="font-mono text-[8.5px]">
+           Hash: {reconciliationId}-SHA256 • Dicetak pada: {formatDateTime(new Date())}
+diff --git a/components/shift/components/ShiftMetadataHeader.tsx b/components/shift/components/ShiftMetadataHeader.tsx
+index 01c1669..a2ca935 100644
+--- a/components/shift/components/ShiftMetadataHeader.tsx
++++ b/components/shift/components/ShiftMetadataHeader.tsx
+@@ -30,7 +30,7 @@ export function ShiftMetadataHeader({ cashierName, cashierRole }: ShiftMetadataH
+ 
+   return (
+     <div className="bg-surface border border-brand-beige rounded-2xl p-4.5 space-y-3 shadow-xs">
+-      <h3 className="text-[12px] font-black text-brand-bluegray uppercase tracking-widest">Metadata Sesi & Terminal</h3>
++      <h3 className="text-[12px] font-black text-brand-bluegray uppercase tracking-widest">Info Sesi</h3>
+       
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+         {/* Cashier Info */}
+@@ -53,7 +53,7 @@ export function ShiftMetadataHeader({ cashierName, cashierRole }: ShiftMetadataH
+             <Monitor className="w-5 h-5" />
+           </div>
+           <div className="min-w-0">
+-            <p className="text-[10px] text-brand-bluegray font-bold uppercase tracking-wider">Terminal ID</p>
++            <p className="text-[10px] text-brand-bluegray font-bold uppercase tracking-wider">ID Terminal</p>
+             <p className="text-[14px] font-bold text-brand-charcoal">POS-TERMINAL-01</p>
+             <span className="inline-block mt-0.5 px-1.5 py-0.5 text-[9px] font-bold bg-brand-beige text-brand-charcoal rounded uppercase">
+               {isOnline ? 'Online' : 'Offline'}
+diff --git a/components/transactions/ReceiptActions.tsx b/components/transactions/ReceiptActions.tsx
+index aa8c3a4..d1b1642 100644
+--- a/components/transactions/ReceiptActions.tsx
++++ b/components/transactions/ReceiptActions.tsx
+@@ -88,7 +88,7 @@ function PrintReceiptModal({ tx, onClose }: PrintModalProps) {
+           </style>
+         </head>
+         <body>
+-          <div class="center bold large">BRILink POS</div>
++          <div class="center bold large">Kas Agen</div>
+           <div class="center" style="font-size:11px; color:#555;">Agen BRILink Resmi</div>
+           <div class="divider"></div>
+           <div class="center bold">${tx.serviceName.toUpperCase()}</div>
+@@ -145,7 +145,7 @@ function PrintReceiptModal({ tx, onClose }: PrintModalProps) {
+             className="font-mono text-[11px] bg-surface rounded-xl p-4 border border-brand-beige space-y-1 leading-relaxed text-brand-charcoal"
+             style={{ fontFamily: "'Courier New', Courier, monospace" }}
+           >
+-            <div className="text-center font-bold text-[13px] text-brand-dark">BRILink POS</div>
++            <div className="text-center font-bold text-[13px] text-brand-dark">Kas Agen</div>
+             <div className="text-center text-brand-charcoal/60 text-[10px]">Agen BRILink Resmi</div>
+             <div className="border-t border-dashed border-brand-beige my-2" />
+             <div className="text-center font-bold">{tx.serviceName.toUpperCase()}</div>
+diff --git a/public/manifest.json b/public/manifest.json
+index 4a1c78d..a2dca7a 100644
+--- a/public/manifest.json
++++ b/public/manifest.json
+@@ -1,7 +1,7 @@
+ {
+-  "name": "BRILink POS Digital",
+-  "short_name": "BRILink POS",
+-  "description": "Sistem Point of Sale Digital Multi-Platform Agen BRILink",
++  "name": "Kas Agen",
++  "short_name": "Kas Agen",
++  "description": "Aplikasi kasir dan pencatatan transaksi untuk agen BRILink",
+   "start_url": "/pos",
+   "display": "standalone",
+   "background_color": "#0f172a",

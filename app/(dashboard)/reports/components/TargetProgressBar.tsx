@@ -45,10 +45,10 @@ export function TargetProgressBar({ netProfitReal, monthlyTarget }: TargetProgre
         <div
           className={`h-full rounded-full transition-all duration-500 ease-out ${
             percentage >= 100 
-              ? 'bg-gradient-to-r from-emerald-500 to-teal-500' 
+              ? ' bg-emerald-500 ' 
               : percentage >= 50
-                ? 'bg-gradient-to-r from-brand-dark to-brand-bluegray'
-                : 'bg-gradient-to-r from-brand-terracotta to-amber-500'
+                ? ' bg-brand-dark '
+                : ' bg-brand-terracotta '
           }`}
           style={{ width: `${barWidth}%` }}
         />

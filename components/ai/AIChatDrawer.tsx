@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageSquare, Send, X, Bot, User, Sparkles, Loader2 } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils/format';
@@ -12,7 +13,7 @@ export function AIChatDrawer() {
   const [messages, setMessages] = useState<{ role: 'user' | 'model'; text: string }[]>([
     {
       role: 'model',
-      text: 'Halo! Saya AI Business Co-Pilot Anda. Tanyakan apa saja seputar laba rugi, perputaran kas, atau performa kasir hari ini.',
+      text: 'Halo! Saya Asisten Bisnis AI Anda. Tanyakan apa saja seputar laba rugi, perputaran kas, atau performa kasir hari ini.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -55,10 +56,10 @@ export function AIChatDrawer() {
       {/* Floating Button — hidden sementara */}
       <button
         onClick={() => setIsOpen(true)}
-        className="hidden fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-[#FF6600] hover:bg-[#E55C00] text-white px-4 py-3 rounded-full shadow-lg shadow-orange-600/30 font-bold text-xs uppercase transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        className="hidden fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-brand-terracotta hover:bg-brand-terracotta-hover text-white px-4 py-3 rounded-full shadow-lg shadow-orange-600/30 font-bold text-xs uppercase transition-all hover:scale-105 active:scale-95 cursor-pointer"
       >
-        <Sparkles className="w-4 h-4 text-white animate-pulse" />
-        <span>✨ Tanya AI Bisnis</span>
+        <Sparkles className="w-4 h-4 text-white" />
+        <span><Glyph e="✨" className="mr-1" /> Tanya AI Bisnis</span>
       </button>
 
       {/* Chat Drawer Side Panel */}
@@ -66,20 +67,20 @@ export function AIChatDrawer() {
         <div className="fixed inset-0 z-50 flex justify-end">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity duration-300"
+            className="fixed inset-0 bg-slate-900/40 transition-opacity duration-300"
             onClick={() => setIsOpen(false)}
           />
 
           {/* Drawer Body */}
-          <div className="relative z-10 flex flex-col w-full max-w-md bg-white h-full shadow-2xl transition-transform duration-300 ease-out">
+          <div className="relative z-10 flex flex-col w-full max-w-md bg-white h-full shadow-pop transition-transform duration-300 ease-out">
             {/* Drawer Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-[#001E36] text-white">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-ink text-white">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#FF6600] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-brand-terracotta flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[14px]">AI Business Co-Pilot</h3>
+                  <h3 className="font-bold text-[14px]">Asisten Bisnis AI</h3>
                   <p className="text-[10px] text-blue-200">Didukung oleh Google Gemini</p>
                 </div>
               </div>
@@ -146,7 +147,7 @@ export function AIChatDrawer() {
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="w-10 h-10 bg-[#FF6600] hover:bg-[#E55C00] disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center rounded-xl transition-colors shrink-0 active:scale-95"
+                className="w-10 h-10 bg-brand-terracotta hover:bg-brand-terracotta-hover disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center rounded-xl transition-colors shrink-0 active:scale-95"
               >
                 <Send className="w-4.5 h-4.5" />
               </button>

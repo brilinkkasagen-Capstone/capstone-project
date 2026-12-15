@@ -16,6 +16,8 @@ import { useActiveShift } from '@/lib/hooks/useShift';
 import { useAccounts } from '@/lib/hooks/useAccounts';
 import { OpenShiftModal } from '@/components/shift/OpenShiftModal';
 import { processTransactionAction } from '@/lib/actions/pos';
+import { addOfflineTransaction } from '@/lib/db/dexie';
+import { notifyQueueChanged } from '@/lib/offline/sync';
 import { useQueryClient } from '@tanstack/react-query';
 
 export default function PosPage() {
@@ -131,8 +133,29 @@ export default function PosPage() {
       bankFee: selectedService.bankFee || 0,
       paymentMethod: method,
       accountNumber: accountNumber,
-      idempotencyKey: `tx_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`,
+      idempotencyKey: crypto.randomUUID(),
     };
+
+    // Simpan ke antrean perangkat; dikirim otomatis saat online (kunci idempotensi mencegah duplikat)
+    const queueOffline = async () => {
+      await addOfflineTransaction(payload);
+      notifyQueueChanged();
+      toast.warning(`Offline: transaksi ${selectedService.name} disimpan di perangkat dan akan dikirim otomatis.`);
+      setSelectedService(null);
+      setAccountNumber('');
+      setAmount(0);
+    };
+
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      try {
+        await queueOffline();
+      } catch {
+        toast.error('Gagal menyimpan transaksi offline di perangkat.');
+      } finally {
+        setProcessing(false);
+      }
+      return;
+    }
 
     try {
       const result = await processTransactionAction(payload);
@@ -153,7 +176,12 @@ export default function PosPage() {
       setAccountNumber('');
       setAmount(0);
     } catch (e) {
-      toast.error('Terjadi kesalahan saat memproses transaksi.');
+      // Server Action melempar error hanya bila jaringan/server tak terjangkau (kesalahan bisnis dikembalikan sebagai hasil)
+      try {
+        await queueOffline();
+      } catch {
+        toast.error('Terjadi kesalahan saat memproses transaksi.');
+      }
     } finally {
       setProcessing(false);
     }
@@ -163,7 +191,7 @@ export default function PosPage() {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-slate-100">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#001E36] border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-ink border-t-transparent" />
           <span className="text-sm font-semibold text-slate-500">Memeriksa status shift kasir...</span>
         </div>
       </div>
@@ -182,11 +210,11 @@ export default function PosPage() {
         <div className="fixed inset-0 z-50 flex lg:hidden">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-brand-dark/40 backdrop-blur-xs transition-opacity duration-300"
+            className="fixed inset-0 bg-brand-dark/40 transition-opacity duration-300"
             onClick={() => setIsMobileSidebarOpen(false)}
           />
           {/* Sidebar Drawer Panel */}
-          <div className="relative flex w-auto bg-[#FAF8F5] shadow-2xl transition-transform duration-300 ease-out">
+          <div className="relative flex w-auto bg-surface shadow-pop transition-transform duration-300 ease-out">
             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
           </div>
         </div>
@@ -244,7 +272,7 @@ export default function PosPage() {
 
       {/* Sticky Bottom Actions Bar (Mobile/Tablet only) */}
       {selectedService && amount > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-between border-t border-brand-beige bg-[#FAF8F5] p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] lg:hidden transition-all duration-300">
+        <div className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-between border-t border-brand-beige bg-surface p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] lg:hidden transition-all duration-300">
           <div className="flex flex-col">
             <span className="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/60">Total Bayar</span>
             <span className="text-[18px] font-black text-brand-dark">
@@ -269,11 +297,11 @@ export default function PosPage() {
         <div className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity duration-300"
+            className="fixed inset-0 bg-slate-900/50 transition-opacity duration-300"
             onClick={() => setIsMobileSummaryOpen(false)}
           />
           {/* Sheet container */}
-          <div className="relative z-10 max-h-[90vh] w-full rounded-t-2xl bg-white shadow-2xl flex flex-col overflow-hidden transition-transform duration-300 ease-out transform translate-y-0">
+          <div className="relative z-10 max-h-[90vh] w-full rounded-t-2xl bg-white shadow-pop flex flex-col overflow-hidden transition-transform duration-300 ease-out transform translate-y-0">
             {/* Header/Close handle */}
             <div className="flex justify-between items-center px-5 py-3.5 border-b border-slate-100">
               <span className="text-[13px] font-black uppercase tracking-wider text-slate-400">Detail Transaksi</span>

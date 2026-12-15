@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
@@ -114,7 +115,7 @@ export function Sidebar({ onClose }: SidebarProps) {
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[16px] transition-all ${isActive ? 'bg-white/15' : 'bg-brand-cream/80 group-hover:bg-white'
                   }`}
               >
-                {emoji}
+                <Glyph e={emoji} />
               </div>
               {!collapsed && (
                 <span className={`text-[12.5px] font-bold truncate ${isActive ? 'text-white' : ''}`}>
@@ -159,7 +160,7 @@ export function Sidebar({ onClose }: SidebarProps) {
                 }`}
             >
               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-terracotta/15 text-[15px] group-hover:scale-105 transition-all">
-                🔒
+                <Glyph e="🔒" />
               </div>
               {!collapsed && (
                 <span className="text-[12.5px] font-bold text-brand-terracotta">

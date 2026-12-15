@@ -7,6 +7,9 @@ import { formatRupiah } from '@/lib/utils/format';
 import { getStoreAccounts } from '@/lib/actions/shift.actions';
 import { UserDropdown } from './UserDropdown';
 import { FastRebalanceButton } from '../pos/FastRebalanceButton';
+import { useOnlineStatus } from '@/lib/hooks/useOnlineStatus';
+import { syncPendingTransactions } from '@/lib/offline/sync';
+import { useQueryClient } from '@tanstack/react-query';
 
 export interface AccountOption {
   id: string;
@@ -46,6 +49,8 @@ export function Header({ selectedAccountId = '1', onAccountChange, onMenuClick, 
   const { profile } = useAuth();
   const [open, setOpen] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const isOnline = useOnlineStatus();
+  const queryClient = useQueryClient();
   const [accounts, setAccounts] = useState<AccountOption[]>(DEFAULT_ACCOUNTS);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -106,15 +111,19 @@ export function Header({ selectedAccountId = '1', onAccountChange, onMenuClick, 
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
-  const handleSync = () => {
+  const handleSync = async () => {
     setSyncing(true);
-    setTimeout(() => setSyncing(false), 1500);
+    try {
+      await syncPendingTransactions();
+      await queryClient.invalidateQueries();
+    } finally {
+      setSyncing(false);
+    }
   };
 
   return (
     <header className="shrink-0 my-3 mx-3 lg:mx-4 rounded-2xl border border-brand-beige/70 bg-white shadow-sm px-4 sm:px-5 py-3 relative overflow-hidden z-30 transition-all">
       {/* Accent Top Border Stripe (Gradient seperti Header Developer) */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
 
       <div className="flex items-center justify-between gap-3">
         {/* ── Zona Kiri: Brand Identity & Badge Subtitle ── */}
@@ -171,7 +180,7 @@ export function Header({ selectedAccountId = '1', onAccountChange, onMenuClick, 
 
             {/* Dropdown Selector Popover */}
             {open && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+8px)] z-50 w-[330px] rounded-2xl border border-brand-beige/80 bg-[#FAF8F5] p-2 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+8px)] z-50 w-[330px] rounded-2xl border border-brand-beige/80 bg-surface p-2 shadow-pop animate-in fade-in zoom-in-95 duration-150">
                 <div className="px-3 py-1.5 flex justify-between items-center border-b border-brand-beige/60 mb-1">
                   <span className="text-[10.5px] font-bold uppercase tracking-wider text-brand-charcoal/60">
                     Rekening / EDC Digital Sumber
@@ -228,10 +237,10 @@ export function Header({ selectedAccountId = '1', onAccountChange, onMenuClick, 
           <button
             onClick={handleSync}
             className="flex items-center gap-1.5 rounded-xl bg-brand-cream/60 hover:bg-brand-cream border border-brand-beige/70 px-3 py-1.5 text-[11px] font-bold text-brand-charcoal transition-all shadow-2xs active:scale-95 cursor-pointer"
-            title="Sinkronisasi status online dengan server"
+            title="Muat ulang data dan kirim transaksi yang menunggu"
           >
-            <RefreshCw className={`h-3 w-3 text-brand-dark ${syncing ? 'animate-spin' : ''}`} />
-            <span className="hidden lg:inline">{syncing ? 'Syncing...' : 'Online'}</span>
+            <RefreshCw className={`h-3 w-3 ${isOnline ? 'text-brand-dark' : 'text-danger'} ${syncing ? 'animate-spin' : ''}`} />
+            <span className="hidden lg:inline">{syncing ? 'Menyinkronkan...' : isOnline ? 'Online' : 'Offline'}</span>
           </button>
 
           {/* User Dropdown Capsule with Live Shift Status */}

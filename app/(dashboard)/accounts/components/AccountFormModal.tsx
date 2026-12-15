@@ -125,10 +125,10 @@ export function AccountFormModal({ isOpen, onClose, onSave, accountToEdit }: Acc
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 font-sans">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 animate-fade-in">
+      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 animate-fade-in">
         {/* Header */}
         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
           <div>

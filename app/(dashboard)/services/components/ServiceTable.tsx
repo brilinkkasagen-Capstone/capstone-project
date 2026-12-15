@@ -78,7 +78,7 @@ export function ServiceTable({ services, onEdit, onDelete, embedded = false }: S
       return (
         <div className="space-y-0.5">
           <p className="font-semibold text-brand-charcoal leading-tight">
-            Admin: {admin}% | COGS: <span className="text-rose-500">{cogs}%</span>
+            Admin: {admin}% | Biaya Bank: <span className="text-rose-500">{cogs}%</span>
           </p>
           {service.maxPercentageCap && service.maxPercentageCap > 0 ? (
             <p className="text-[9.5px] text-brand-charcoal-muted font-bold">
@@ -111,7 +111,7 @@ export function ServiceTable({ services, onEdit, onDelete, embedded = false }: S
             <th className="px-5 py-3.5 border-r border-brand-beige/40">Kanal / Rekening</th>
             <th className="px-5 py-3.5 border-r border-brand-beige/40">Skema Biaya</th>
             <th className="px-5 py-3.5 border-r border-brand-beige/40">Batas Nominal</th>
-            <th className="px-5 py-3.5 border-r border-brand-beige/40">Formulasi (Admin - COGS = Laba)</th>
+            <th className="px-5 py-3.5 border-r border-brand-beige/40">Rumus (Admin - Biaya Bank = Laba)</th>
             <th className="px-5 py-3.5 text-center border-r border-brand-beige/40">Status</th>
             <th className="px-5 py-3.5 text-center">Aksi</th>
           </tr>
@@ -198,7 +198,7 @@ export function ServiceTable({ services, onEdit, onDelete, embedded = false }: S
                                   <th className="py-1">Tier</th>
                                   <th className="py-1">Rentang Nominal Uang</th>
                                   <th className="py-1 text-right">Admin Pelanggan</th>
-                                  <th className="py-1 text-right text-rose-500">COGS Bank</th>
+                                  <th className="py-1 text-right text-rose-500">Biaya Bank</th>
                                   <th className="py-1 text-right text-emerald-600">Margin Laba</th>
                                 </tr>
                               </thead>

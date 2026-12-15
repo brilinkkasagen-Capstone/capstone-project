@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import { FinancialAccount } from '../types/account-master';
 import { formatRupiah } from '@/lib/utils/format';
@@ -28,11 +29,11 @@ export function AILiquidityBanner({ accounts, onTriggerRebalance }: AILiquidityB
   if (!isCashTooHigh || suggestedTransferAmount < 1000000) return null;
 
   return (
-    <div className="bg-gradient-to-r from-brand-cream-light to-brand-beige/20 border border-brand-beige/80 rounded-3xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 font-sans relative overflow-hidden">
-      <div className="absolute right-4 top-4 text-brand-dark/5 text-[80px] font-black pointer-events-none">✨</div>
+    <div className=" bg-brand-cream-light  border border-brand-beige/80 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 font-sans relative overflow-hidden">
+      <div className="absolute right-4 top-4 text-brand-dark/5 text-[80px] font-black pointer-events-none"><Glyph e="✨" /></div>
       <div className="flex items-start gap-3.5 max-w-2xl">
         <div className="w-10 h-10 rounded-2xl bg-brand-cream border border-brand-beige flex items-center justify-center shrink-0">
-          <Sparkles className="w-5 h-5 text-brand-terracotta animate-pulse" />
+          <Sparkles className="w-5 h-5 text-brand-terracotta" />
         </div>
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">

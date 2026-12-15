@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Search, Layers } from 'lucide-react';
@@ -163,7 +164,7 @@ export function ServiceGrid({ selectedServiceId, onSelect }: ServiceGridProps) {
         <h2 className="text-[13px] font-black uppercase tracking-wider text-white/90">Pilih Jenis Layanan</h2>
       </div>
 
-      <div className="p-4 bg-[#FAF8F5] flex flex-col gap-4">
+      <div className="p-4 bg-surface flex flex-col gap-4">
         {/* Search */}
         <div className="relative flex items-center">
           <Search className="absolute left-3.5 h-4 w-4 text-brand-charcoal/40 pointer-events-none" />
@@ -189,19 +190,19 @@ export function ServiceGrid({ selectedServiceId, onSelect }: ServiceGridProps) {
                     group relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[12px] font-bold
                     transition-all duration-200 ease-out
                     ${isActive
-                      ? 'bg-gradient-to-b from-brand-dark to-[#45575F] text-white shadow-[0_2px_8px_rgba(83,105,114,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] scale-[1.03]'
-                      : 'bg-white/80 backdrop-blur-sm border border-brand-beige/80 text-brand-charcoal/70 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-brand-dark/30 hover:bg-white hover:shadow-[0_3px_12px_rgba(83,105,114,0.12)] hover:scale-[1.02] hover:text-brand-charcoal active:scale-[0.98]'
+                      ? ' bg-brand-dark  text-white shadow-[0_2px_8px_rgba(83,105,114,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] scale-[1.03]'
+                      : 'bg-white/80 border border-brand-beige/80 text-brand-charcoal/70 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-brand-dark/30 hover:bg-white hover:shadow-[0_3px_12px_rgba(83,105,114,0.12)] hover:scale-[1.02] hover:text-brand-charcoal active:scale-[0.98]'
                     }
                   `}
                 >
                   {/* Active indicator dot */}
                   {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand-terracotta shadow-[0_0_6px_rgba(184,116,88,0.6)] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-terracotta shadow-[0_0_6px_rgba(184,116,88,0.6)]" />
                   )}
                   <span>{cat}</span>
                   {/* Subtle bottom accent bar for active */}
                   {isActive && (
-                    <span className="absolute -bottom-px left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-brand-terracotta/60 via-brand-terracotta to-brand-terracotta/60" />
+                    <span className="absolute -bottom-px left-3 right-3 h-[2px] rounded-full  bg-brand-terracotta/60  " />
                   )}
                 </button>
               );
@@ -239,7 +240,7 @@ export function ServiceGrid({ selectedServiceId, onSelect }: ServiceGridProps) {
                       ? 'bg-brand-cream-light border border-brand-dark/20 ring-2 ring-brand-dark/15 shadow-2xs'
                       : 'bg-brand-cream/60 border border-brand-beige/60 group-hover:bg-brand-cream group-hover:border-brand-bluegray/40'
                   } transition-all group-hover:scale-105`}>
-                    {service.icon}
+                    <Glyph e={service.icon} />
                   </div>
 
                   {/* Text */}

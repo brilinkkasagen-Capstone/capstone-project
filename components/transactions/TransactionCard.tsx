@@ -1,5 +1,6 @@
 'use client'
 
+import { Glyph } from '@/components/common/Glyph'
 import { TrendingUp, TrendingDown } from 'lucide-react'
 import type { TransactionItem, TransactionStatus } from '@/lib/types/transaction'
 import { formatRupiah, formatDateTime } from '@/lib/utils/format'
@@ -86,7 +87,7 @@ function TransactionCard({ tx }: { tx: TransactionItem }) {
 
   return (
     <div
-      className={`relative rounded-xl border border-brand-beige border-l-4 ${cfg.borderColor} bg-[#FAF8F5] shadow-xs overflow-hidden active:scale-[0.99] transition-transform`}
+      className={`relative rounded-xl border border-brand-beige border-l-4 ${cfg.borderColor} bg-surface shadow-xs overflow-hidden active:scale-[0.99] transition-transform`}
     >
       {/* Card Top Row */}
       <div className="flex items-start justify-between gap-3 p-4 pb-3">
@@ -137,7 +138,7 @@ function TransactionCard({ tx }: { tx: TransactionItem }) {
       {/* Notes (if any) */}
       {tx.notes && (
         <div className="px-4 py-2 bg-amber-50 border-t border-amber-100">
-          <p className="text-[11px] text-amber-700">📝 {tx.notes}</p>
+          <p className="text-[11px] text-amber-700"><Glyph e="📝" className="mr-1" /> {tx.notes}</p>
         </div>
       )}
 

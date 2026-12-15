@@ -1,0 +1,1869 @@
+diff --git a/app/(auth)/login/page.tsx b/app/(auth)/login/page.tsx
+index 4cdc4d6..f1f8c4b 100644
+--- a/app/(auth)/login/page.tsx
++++ b/app/(auth)/login/page.tsx
+@@ -24,7 +24,7 @@ export default function LoginPage() {
+         <div className="relative flex flex-col justify-center bg-surface px-10 py-12 md:w-[48%] md:min-h-[600px]">
+ 
+           {/* Subtle top accent stripe */}
+-          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-dark via-brand-terracotta to-transparent" />
++          <div className="absolute inset-x-0 top-0 h-[3px]  bg-brand-dark  " />
+ 
+           {/* Form content */}
+           <div className="w-full max-w-[380px]">
+@@ -62,7 +62,7 @@ export default function LoginPage() {
+ 
+           {/* TOP: Logo row */}
+           <div className="relative z-10 flex items-center gap-3">
+-            <div className="rounded-lg border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.1em] text-white/80 backdrop-blur-sm">
++            <div className="rounded-lg border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.1em] text-white/80">
+               BANK BRI
+             </div>
+             <div className="h-3.5 w-[1px] bg-white/20" />
+@@ -103,7 +103,7 @@ export default function LoginPage() {
+ 
+           {/* BOTTOM: Security badge */}
+           <div className="relative z-10">
+-            <div className="inline-flex w-fit items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-[11.5px] font-medium text-brand-cream-light/60 backdrop-blur-sm">
++            <div className="inline-flex w-fit items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-[11.5px] font-medium text-brand-cream-light/60">
+               <div className="relative h-2 w-2 shrink-0">
+                 <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-70" />
+                 <span className="relative block h-2 w-2 rounded-full bg-emerald-500" />
+diff --git a/app/(dashboard)/accounts/components/AILiquidityBanner.tsx b/app/(dashboard)/accounts/components/AILiquidityBanner.tsx
+index 525b9d8..7fef5f0 100644
+--- a/app/(dashboard)/accounts/components/AILiquidityBanner.tsx
++++ b/app/(dashboard)/accounts/components/AILiquidityBanner.tsx
+@@ -29,11 +29,11 @@ export function AILiquidityBanner({ accounts, onTriggerRebalance }: AILiquidityB
+   if (!isCashTooHigh || suggestedTransferAmount < 1000000) return null;
+ 
+   return (
+-    <div className="bg-gradient-to-r from-brand-cream-light to-brand-beige/20 border border-brand-beige/80 rounded-3xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 font-sans relative overflow-hidden">
++    <div className=" bg-brand-cream-light  border border-brand-beige/80 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 font-sans relative overflow-hidden">
+       <div className="absolute right-4 top-4 text-brand-dark/5 text-[80px] font-black pointer-events-none"><Glyph e="✨" /></div>
+       <div className="flex items-start gap-3.5 max-w-2xl">
+         <div className="w-10 h-10 rounded-2xl bg-brand-cream border border-brand-beige flex items-center justify-center shrink-0">
+-          <Sparkles className="w-5 h-5 text-brand-terracotta animate-pulse" />
++          <Sparkles className="w-5 h-5 text-brand-terracotta" />
+         </div>
+         <div className="space-y-1">
+           <div className="flex items-center gap-2 flex-wrap">
+diff --git a/app/(dashboard)/accounts/components/AccountCard.tsx b/app/(dashboard)/accounts/components/AccountCard.tsx
+index 2f4c9c3..fa823dd 100644
+--- a/app/(dashboard)/accounts/components/AccountCard.tsx
++++ b/app/(dashboard)/accounts/components/AccountCard.tsx
+@@ -43,22 +43,22 @@ export function AccountCard({ account, onAdjust, onMutations, onEdit }: AccountC
+   // Dynamic Border & Background Accent Classes
+   const getCardStyle = () => {
+     if (isBelowThreshold) {
+-      return 'border-t-[3px] border-t-rose-500 border border-rose-300 ring-1 ring-rose-500/20 bg-gradient-to-b from-rose-50/20 via-white to-white';
++      return 'border-t-[3px] border-t-rose-500 border border-rose-300 ring-1 ring-rose-500/20  bg-white  ';
+     }
+     switch (account.accountType) {
+       case 'CASH_DRAWER':
+-        return 'border-t-[3px] border-t-amber-500 border border-brand-beige/70 bg-gradient-to-b from-amber-50/15 via-white to-white';
++        return 'border-t-[3px] border-t-amber-500 border border-brand-beige/70  bg-white  ';
+       case 'BANK_ACCOUNT':
+-        return 'border-t-[3px] border-t-blue-500 border border-brand-beige/70 bg-gradient-to-b from-blue-50/15 via-white to-white';
++        return 'border-t-[3px] border-t-blue-500 border border-brand-beige/70  bg-white  ';
+       case 'EDC_MERCHANT':
+-        return 'border-t-[3px] border-t-teal-500 border border-brand-beige/70 bg-gradient-to-b from-teal-50/15 via-white to-white';
++        return 'border-t-[3px] border-t-teal-500 border border-brand-beige/70  bg-white  ';
+       default:
+-        return 'border-t-[3px] border-t-brand-dark border border-brand-beige/70 bg-gradient-to-b from-brand-cream/15 via-white to-white';
++        return 'border-t-[3px] border-t-brand-dark border border-brand-beige/70  bg-brand-cream/15  ';
+     }
+   };
+ 
+   return (
+-    <div className={`rounded-3xl p-5 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all font-sans relative ${getCardStyle()}`}>
++    <div className={`rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all font-sans relative ${getCardStyle()}`}>
+       
+       {/* Top row */}
+       <div className="space-y-3">
+diff --git a/app/(dashboard)/accounts/components/AccountFormModal.tsx b/app/(dashboard)/accounts/components/AccountFormModal.tsx
+index e2d0ce4..da9fa68 100644
+--- a/app/(dashboard)/accounts/components/AccountFormModal.tsx
++++ b/app/(dashboard)/accounts/components/AccountFormModal.tsx
+@@ -125,10 +125,10 @@ export function AccountFormModal({ isOpen, onClose, onSave, accountToEdit }: Acc
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs font-sans">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 font-sans">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 animate-fade-in">
++      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 animate-fade-in">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
+           <div>
+diff --git a/app/(dashboard)/accounts/components/AccountGrid.tsx b/app/(dashboard)/accounts/components/AccountGrid.tsx
+index 025b444..314177d 100644
+--- a/app/(dashboard)/accounts/components/AccountGrid.tsx
++++ b/app/(dashboard)/accounts/components/AccountGrid.tsx
+@@ -43,7 +43,7 @@ export function AccountGrid({
+   return (
+     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans">
+       {filteredAccounts.length === 0 ? (
+-        <div className="col-span-full py-16 text-center text-brand-charcoal-muted font-bold bg-white border border-brand-beige/60 rounded-3xl">
++        <div className="col-span-full py-16 text-center text-brand-charcoal-muted font-bold bg-white border border-brand-beige/60 rounded-2xl">
+           Tidak ditemukan rekening/EDC yang cocok dengan pencarian Anda.
+         </div>
+       ) : (
+diff --git a/app/(dashboard)/accounts/components/AccountHeader.tsx b/app/(dashboard)/accounts/components/AccountHeader.tsx
+index 29da5f9..a0df1a0 100644
+--- a/app/(dashboard)/accounts/components/AccountHeader.tsx
++++ b/app/(dashboard)/accounts/components/AccountHeader.tsx
+@@ -32,7 +32,7 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
+   return (
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-sans">
+       {/* Card 1: Total Liquidity */}
+-      <div className="bg-brand-dark text-white rounded-3xl p-5 shadow-sm space-y-3 relative overflow-hidden border-t-[3px] border-t-brand-terracotta border border-brand-beige/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="bg-brand-dark text-white rounded-2xl p-5 shadow-sm space-y-3 relative overflow-hidden border-t-[3px] border-t-brand-terracotta border border-brand-beige/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="absolute right-4 top-4 text-white/5 text-[54px] font-black"><Glyph e="💰" /></div>
+         <div className="flex justify-between items-center">
+           <span className="text-[10px] font-black uppercase tracking-wider text-brand-bluegray">Total Likuiditas Toko</span>
+@@ -49,7 +49,7 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
+       </div>
+ 
+       {/* Card 2: Cash vs Digital Ratio */}
+-      <div className="bg-white rounded-3xl border-t-[3px] border-t-blue-500 border border-brand-beige/70 p-5 shadow-xs flex flex-col justify-between bg-gradient-to-b from-blue-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="bg-white rounded-2xl border-t-[3px] border-t-blue-500 border border-brand-beige/70 p-5 shadow-xs flex flex-col justify-between  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="flex justify-between items-center pb-2">
+           <span className="text-[10px] font-black uppercase tracking-wider text-brand-charcoal-muted">Porsi Alokasi Modal</span>
+           <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-[16px] border border-blue-100">
+@@ -74,10 +74,10 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
+       </div>
+ 
+       {/* Card 3: Alert low threshold accounts */}
+-      <div className={`rounded-3xl border-t-[3px] border p-5 shadow-xs flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
++      <div className={`rounded-2xl border-t-[3px] border p-5 shadow-xs flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+         criticalAccounts.length > 0
+           ? 'bg-rose-50/80 border-rose-300 border-t-rose-500 ring-1 ring-rose-500/20'
+-          : 'bg-gradient-to-b from-emerald-50/20 via-white to-white border-brand-beige/70 border-t-emerald-500 ring-1 ring-emerald-500/10'
++          : ' bg-white   border-brand-beige/70 border-t-emerald-500 ring-1 ring-emerald-500/10'
+       }`}>
+         <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
+           criticalAccounts.length > 0
+diff --git a/app/(dashboard)/accounts/components/AccountMutationDrawer.tsx b/app/(dashboard)/accounts/components/AccountMutationDrawer.tsx
+index f6846b9..1a8dda4 100644
+--- a/app/(dashboard)/accounts/components/AccountMutationDrawer.tsx
++++ b/app/(dashboard)/accounts/components/AccountMutationDrawer.tsx
+@@ -37,11 +37,11 @@ export function AccountMutationDrawer({
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs font-sans animate-fade-in">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 font-sans animate-fade-in">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+       {/* Centered Modal Panel */}
+-      <div className="relative w-full max-w-lg bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 max-h-[80vh] animate-fade-in">
++      <div className="relative w-full max-w-lg bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 max-h-[80vh] animate-fade-in">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
+           <div className="flex items-center gap-2">
+diff --git a/app/(dashboard)/accounts/components/AccountToolbar.tsx b/app/(dashboard)/accounts/components/AccountToolbar.tsx
+index 91b904e..5ecfe30 100644
+--- a/app/(dashboard)/accounts/components/AccountToolbar.tsx
++++ b/app/(dashboard)/accounts/components/AccountToolbar.tsx
+@@ -22,7 +22,7 @@ export function AccountToolbar({
+   onRebalance,
+ }: AccountToolbarProps) {
+   return (
+-    <div className="bg-white p-3.5 rounded-3xl border border-brand-beige/60 shadow-xs flex flex-col md:flex-row items-stretch md:items-center gap-3 font-sans">
++    <div className="bg-white p-3.5 rounded-2xl border border-brand-beige/60 shadow-xs flex flex-col md:flex-row items-stretch md:items-center gap-3 font-sans">
+       {/* Search Input */}
+       <div className="relative flex-1">
+         <input
+diff --git a/app/(dashboard)/accounts/components/BalanceAdjustmentModal.tsx b/app/(dashboard)/accounts/components/BalanceAdjustmentModal.tsx
+index e6be0fc..4e830bf 100644
+--- a/app/(dashboard)/accounts/components/BalanceAdjustmentModal.tsx
++++ b/app/(dashboard)/accounts/components/BalanceAdjustmentModal.tsx
+@@ -82,10 +82,10 @@ export function BalanceAdjustmentModal({
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs font-sans">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 font-sans">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 animate-fade-in">
++      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 animate-fade-in">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
+           <div className="flex items-center gap-2">
+diff --git a/app/(dashboard)/accounts/components/RebalanceModal.tsx b/app/(dashboard)/accounts/components/RebalanceModal.tsx
+index 0fe66d0..4e302d6 100644
+--- a/app/(dashboard)/accounts/components/RebalanceModal.tsx
++++ b/app/(dashboard)/accounts/components/RebalanceModal.tsx
+@@ -132,10 +132,10 @@ export function RebalanceModal({
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 animate-fade-in">
++      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 animate-fade-in">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
+           <div className="flex items-center gap-2">
+diff --git a/app/(dashboard)/accounts/page.tsx b/app/(dashboard)/accounts/page.tsx
+index 2b95dfa..fbf2ae3 100644
+--- a/app/(dashboard)/accounts/page.tsx
++++ b/app/(dashboard)/accounts/page.tsx
+@@ -314,7 +314,7 @@ export default function AccountsPage() {
+   if (!isAuthorized) {
+     return (
+       <div className="flex h-screen w-full items-center justify-center bg-surface p-5 font-sans">
+-        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-3xl p-6 text-center space-y-4 shadow-sm">
++        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-2xl p-6 text-center space-y-4 shadow-sm">
+           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100">
+             <Lock className="w-6 h-6" />
+           </div>
+@@ -346,10 +346,10 @@ export default function AccountsPage() {
+       {isMobileSidebarOpen && (
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+           <div
+-            className="fixed inset-0 bg-brand-dark/40 backdrop-blur-xs"
++            className="fixed inset-0 bg-brand-dark/40"
+             onClick={() => setIsMobileSidebarOpen(false)}
+           />
+-          <div className="relative flex w-auto bg-white shadow-2xl">
++          <div className="relative flex w-auto bg-white shadow-pop">
+             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
+           </div>
+         </div>
+diff --git a/app/(dashboard)/dashboard/components/ActivityDetailModal.tsx b/app/(dashboard)/dashboard/components/ActivityDetailModal.tsx
+index e4c88b4..e829366 100644
+--- a/app/(dashboard)/dashboard/components/ActivityDetailModal.tsx
++++ b/app/(dashboard)/dashboard/components/ActivityDetailModal.tsx
+@@ -34,10 +34,10 @@ export function ActivityDetailModal({ isOpen, onClose, log }: ActivityDetailModa
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 animate-fade-in">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-lg bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10">
++      <div className="relative w-full max-w-lg bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
+           <div className="flex items-center gap-2">
+diff --git a/app/(dashboard)/dashboard/components/CashierActivityLogWidget.tsx b/app/(dashboard)/dashboard/components/CashierActivityLogWidget.tsx
+index 923bb53..052e684 100644
+--- a/app/(dashboard)/dashboard/components/CashierActivityLogWidget.tsx
++++ b/app/(dashboard)/dashboard/components/CashierActivityLogWidget.tsx
+@@ -82,7 +82,7 @@ export function CashierActivityLogWidget({ timeFilter }: { timeFilter?: Dashboar
+   const displayLogs = filteredLogs.slice(0, 5);
+ 
+   return (
+-    <div className="bg-white rounded-3xl border border-brand-beige/60 shadow-sm overflow-hidden flex flex-col font-sans">
++    <div className="bg-white rounded-2xl border border-brand-beige/60 shadow-sm overflow-hidden flex flex-col font-sans">
+       {/* Title Header */}
+       <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
+         <div>
+diff --git a/app/(dashboard)/dashboard/components/FullActivityLogModal.tsx b/app/(dashboard)/dashboard/components/FullActivityLogModal.tsx
+index bbcf99f..aca3c98 100644
+--- a/app/(dashboard)/dashboard/components/FullActivityLogModal.tsx
++++ b/app/(dashboard)/dashboard/components/FullActivityLogModal.tsx
+@@ -186,10 +186,10 @@ export function FullActivityLogModal({ isOpen, onClose }: FullActivityLogModalPr
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-brand-dark/60 backdrop-blur-xs animate-fade-in font-sans">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-brand-dark/60 animate-fade-in font-sans">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-6xl bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] z-10">
++      <div className="relative w-full max-w-6xl bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col max-h-[92vh] z-10">
+         {/* Header Modal */}
+         <div className="bg-brand-dark text-white px-5 pt-4 pb-4 shrink-0 border-b border-brand-dark-hover">
+           {/* Single row: icon + title block + action buttons */}
+@@ -350,7 +350,7 @@ export function FullActivityLogModal({ isOpen, onClose }: FullActivityLogModalPr
+         <div className="flex-1 overflow-y-auto min-h-[350px]">
+           <table className="w-full text-left border-collapse text-[12px]">
+             <thead>
+-              <tr className="bg-brand-cream/30 border-b border-brand-beige/50 text-brand-charcoal-muted font-extrabold uppercase tracking-wider text-[10px] sticky top-0 z-10 backdrop-blur-xs">
++              <tr className="bg-brand-cream/30 border-b border-brand-beige/50 text-brand-charcoal-muted font-extrabold uppercase tracking-wider text-[10px] sticky top-0 z-10">
+                 <th className="px-5 py-3 w-32">Waktu</th>
+                 <th className="px-5 py-3 w-40">Staf Kasir</th>
+                 <th className="px-5 py-3 w-44">Tipe Aktivitas</th>
+diff --git a/app/(dashboard)/dashboard/components/IncomeProfitChart.tsx b/app/(dashboard)/dashboard/components/IncomeProfitChart.tsx
+index 879abc6..ba23055 100644
+--- a/app/(dashboard)/dashboard/components/IncomeProfitChart.tsx
++++ b/app/(dashboard)/dashboard/components/IncomeProfitChart.tsx
+@@ -143,7 +143,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
+   return (
+     <div ref={containerRef} className="relative w-full h-80 bg-white rounded-2xl border border-brand-beige/80 p-5 shadow-xs flex flex-col overflow-hidden">
+       {/* Accent top stripe */}
+-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
++      <div className="absolute top-0 left-0 right-0 h-0.5  bg-brand-dark  " />
+ 
+       {/* Chart Headers & Legend */}
+       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-brand-beige/40 pb-3.5 gap-3 shrink-0">
+@@ -359,7 +359,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
+         {/* ── Custom Floating Glassmorphic Tooltip ── */}
+         {hoveredIdx !== null && points[hoveredIdx] && (
+           <div
+-            className="absolute z-10 w-[230px] bg-brand-dark/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-xl border border-white/10 pointer-events-none transition-all duration-100 flex flex-col gap-2"
++            className="absolute z-10 w-[230px] bg-brand-dark/95 text-white rounded-2xl p-4 shadow-xl border border-white/10 pointer-events-none transition-all duration-100 flex flex-col gap-2"
+             style={{
+               left: `${(tooltipPos.x / svgWidth) * 100}%`,
+               top: `${(tooltipPos.y / svgHeight) * 100}%`,
+diff --git a/app/(dashboard)/dashboard/page.tsx b/app/(dashboard)/dashboard/page.tsx
+index 39b3905..bac4f0d 100644
+--- a/app/(dashboard)/dashboard/page.tsx
++++ b/app/(dashboard)/dashboard/page.tsx
+@@ -310,10 +310,10 @@ export default function ExecutiveDashboard() {
+       {isMobileSidebarOpen && (
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+           <div
+-            className="fixed inset-0 bg-brand-dark/40 backdrop-blur-xs"
++            className="fixed inset-0 bg-brand-dark/40"
+             onClick={() => setIsMobileSidebarOpen(false)}
+           />
+-          <div className="relative flex w-auto bg-white shadow-2xl">
++          <div className="relative flex w-auto bg-white shadow-pop">
+             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
+           </div>
+         </div>
+@@ -372,7 +372,7 @@ export default function ExecutiveDashboard() {
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 font-sans">
+ 
+             {/* Laba Bersih Card */}
+-            <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden ring-1 ring-emerald-500/20 bg-gradient-to-b from-white to-emerald-50/15">
++            <div className="bg-white rounded-2xl border border-brand-beige/90 p-4.5 shadow-xs space-y-3 relative overflow-hidden ring-1 ring-emerald-500/20  bg-white ">
+               <div className="absolute top-0 left-0 right-0 h-1 bg-emerald-500" />
+               <div className="flex justify-between items-center">
+                 <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Laba Bersih (Net Profit)</span>
+@@ -392,7 +392,7 @@ export default function ExecutiveDashboard() {
+ 
+             {/* Likuiditas Digital Card */}
+             <div className="bg-brand-dark rounded-2xl border border-brand-beige/30 p-4.5 shadow-xs text-white space-y-3 relative overflow-hidden ring-1 ring-white/10">
+-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-terracotta to-brand-cream/60" />
++              <div className="absolute top-0 left-0 right-0 h-1  bg-brand-terracotta " />
+               <div className="absolute right-2.5 top-2 text-white/5 text-[54px] font-black pointer-events-none"><Glyph e="💳" /></div>
+               <div className="flex justify-between items-center">
+                 <span className="text-[11px] font-bold uppercase tracking-wider text-brand-bluegray">Likuiditas Digital</span>
+@@ -426,7 +426,7 @@ export default function ExecutiveDashboard() {
+               <div className="pt-2 border-t border-brand-beige/40 flex justify-between text-[10px] text-brand-charcoal-muted font-semibold">
+                 <span>Shift Aktif</span>
+                 <span className="text-brand-dark flex items-center gap-1 font-bold">
+-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live Kasir
++                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Live Kasir
+                 </span>
+               </div>
+             </div>
+@@ -482,7 +482,7 @@ export default function ExecutiveDashboard() {
+               <div className="flex items-center gap-1.5">
+                 <span><Glyph e="🏪" className="mr-1" /> Operasional Kasir & Kas</span>
+                 {stats.alerts.unmatchedShiftsCount > 0 && (
+-                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" title="Ada selisih shift kasir" />
++                  <span className="w-2 h-2 rounded-full bg-rose-500" title="Ada selisih shift kasir" />
+                 )}
+               </div>
+               <span className={`text-[10px] py-0.5 px-2 rounded-full font-bold ${activeTab === 'operational'
+@@ -507,7 +507,7 @@ export default function ExecutiveDashboard() {
+                 {/* ── PIE / DONUT CHART (Takes 1 column) ── */}
+                 <div className="bg-white rounded-2xl border border-brand-beige/80 p-5 shadow-xs space-y-4 flex flex-col relative overflow-hidden">
+                   {/* Accent top stripe */}
+-                  <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-terracotta via-amber-400 to-brand-terracotta/40" />
++                  <div className="absolute top-0 left-0 right-0 h-0.5  bg-brand-terracotta  " />
+ 
+                   <div className="flex items-center gap-2.5 border-b border-brand-beige/40 pb-3.5">
+                     <div className="w-8 h-8 rounded-xl bg-brand-cream/80 border border-brand-beige/60 flex items-center justify-center text-[15px] shadow-2xs">
+@@ -605,16 +605,16 @@ export default function ExecutiveDashboard() {
+                 const unmatchedCount = stats.alerts?.unmatchedShiftsCount || 0;
+ 
+                 return (
+-                  <div className="bg-gradient-to-r from-brand-cream-light to-brand-beige/20 border border-brand-beige/80 rounded-2xl p-5 shadow-xs space-y-3 relative overflow-hidden font-sans">
++                  <div className=" bg-brand-cream-light  border border-brand-beige/80 rounded-2xl p-5 shadow-xs space-y-3 relative overflow-hidden font-sans">
+                     <div className="absolute right-4 top-4 text-brand-dark/5 text-5xl"><Glyph e="✨" /></div>
+                     <div className="flex items-center gap-2">
+-                      <Sparkles className="w-4.5 h-4.5 text-brand-terracotta animate-pulse" />
++                      <Sparkles className="w-4.5 h-4.5 text-brand-terracotta" />
+                       <h3 className="font-bold text-[14px] text-brand-charcoal">Analisa AI Co-Pilot Bisnis Anda</h3>
+                       <span className="bg-brand-cream text-brand-dark text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border border-brand-beige/60">Insight Operasional</span>
+                     </div>
+                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                       {/* Card 1: Kas Fisik */}
+-                      <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
++                      <div className="bg-white/90 p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
+                         <span className={`text-[10px] font-extrabold uppercase tracking-wider ${physicalCash >= 3000000 ? 'text-emerald-600' : physicalCash > 0 ? 'text-amber-600' : 'text-brand-dark'}`}>
+                           {physicalCash >= 3000000 ? 'Kas Fisik Optimal' : physicalCash > 0 ? 'Kas Fisik Terbatas' : 'Kas Fisik Laci'}
+                         </span>
+@@ -630,7 +630,7 @@ export default function ExecutiveDashboard() {
+                       </div>
+ 
+                       {/* Card 2: Likuiditas Digital */}
+-                      <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
++                      <div className="bg-white/90 p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
+                         <span className={`text-[10px] font-extrabold uppercase tracking-wider ${lowAccounts.length > 0 ? 'text-rose-500' : 'text-brand-dark'}`}>
+                           {lowAccounts.length > 0 ? 'Peringatan Saldo Rendah' : 'Likuiditas Operasional'}
+                         </span>
+@@ -644,7 +644,7 @@ export default function ExecutiveDashboard() {
+                       </div>
+ 
+                       {/* Card 3: Rekonsiliasi Shift */}
+-                      <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
++                      <div className="bg-white/90 p-3.5 rounded-xl border border-brand-beige/60 space-y-1">
+                         <span className={`text-[10px] font-extrabold uppercase tracking-wider ${unmatchedCount > 0 ? 'text-rose-500' : 'text-emerald-600'}`}>
+                           {unmatchedCount > 0 ? 'Audit Selisih Kas' : 'Integritas Kasir'}
+                         </span>
+diff --git a/app/(dashboard)/developer/api/page.tsx b/app/(dashboard)/developer/api/page.tsx
+index dd4c1e1..fd29e41 100644
+--- a/app/(dashboard)/developer/api/page.tsx
++++ b/app/(dashboard)/developer/api/page.tsx
+@@ -60,7 +60,7 @@ export default function ApiTelemetryPage() {
+         icon={<span className="text-xs"><Glyph e="⚡" /></span>}
+       >
+         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
++          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+           Endpoints: 100% Up
+         </div>
+       </DevPageHeader>
+diff --git a/app/(dashboard)/developer/components/ApiInspectorDrawer.tsx b/app/(dashboard)/developer/components/ApiInspectorDrawer.tsx
+index d02014f..ee13ace 100644
+--- a/app/(dashboard)/developer/components/ApiInspectorDrawer.tsx
++++ b/app/(dashboard)/developer/components/ApiInspectorDrawer.tsx
+@@ -32,12 +32,12 @@ export function ApiInspectorDrawer({ isOpen, onClose, log }: ApiInspectorDrawerP
+     <div className="fixed inset-0 z-50 flex justify-end font-sans">
+       {/* Backdrop */}
+       <div
+-        className="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-xs transition-opacity"
++        className="fixed inset-0 bg-brand-charcoal/50 transition-opacity"
+         onClick={onClose}
+       />
+ 
+       {/* Drawer Body */}
+-      <div className="relative z-10 w-full max-w-lg bg-white border-l border-brand-beige/60 shadow-2xl flex flex-col h-full overflow-hidden animate-slide-in">
++      <div className="relative z-10 w-full max-w-lg bg-white border-l border-brand-beige/60 shadow-pop flex flex-col h-full overflow-hidden animate-slide-in">
+         {/* Header */}
+         <div className="px-5 py-4 border-b border-brand-beige/40 bg-brand-cream/30 flex items-center justify-between">
+           <div className="flex items-center gap-2.5">
+diff --git a/app/(dashboard)/developer/components/DevPageHeader.tsx b/app/(dashboard)/developer/components/DevPageHeader.tsx
+index 7941826..85b0875 100644
+--- a/app/(dashboard)/developer/components/DevPageHeader.tsx
++++ b/app/(dashboard)/developer/components/DevPageHeader.tsx
+@@ -23,7 +23,7 @@ export function DevPageHeader({
+   return (
+     <div className="bg-white rounded-2xl border border-brand-beige/60 p-5 shadow-sm space-y-3 relative overflow-hidden">
+       {/* Accent Top Border Stripe */}
+-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
++      <div className="absolute top-0 left-0 right-0 h-1  bg-brand-dark  " />
+ 
+       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+         <div className="space-y-1">
+diff --git a/app/(dashboard)/developer/components/DeveloperSidebar.tsx b/app/(dashboard)/developer/components/DeveloperSidebar.tsx
+index af27684..1579b8d 100644
+--- a/app/(dashboard)/developer/components/DeveloperSidebar.tsx
++++ b/app/(dashboard)/developer/components/DeveloperSidebar.tsx
+@@ -58,7 +58,7 @@ export function DeveloperSidebar() {
+               <span className="text-[12px] font-black text-brand-charcoal uppercase tracking-tight">
+                 Dev Console
+               </span>
+-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
++              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+             </div>
+             <span className="font-mono text-[9px] text-brand-charcoal/50 block leading-none">
+               Command Rail
+@@ -80,12 +80,12 @@ export function DeveloperSidebar() {
+         <div className="fixed inset-0 z-50 md:hidden flex font-sans">
+           {/* Backdrop */}
+           <div
+-            className="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-xs transition-opacity"
++            className="fixed inset-0 bg-brand-charcoal/50 transition-opacity"
+             onClick={() => setMobileOpen(false)}
+           />
+ 
+           {/* Drawer Body */}
+-          <aside className="relative z-10 my-3 ml-3 w-72 rounded-2xl bg-white border border-brand-beige/70 shadow-2xl flex flex-col py-4 px-3 overflow-hidden animate-slide-in">
++          <aside className="relative z-10 my-3 ml-3 w-72 rounded-2xl bg-white border border-brand-beige/70 shadow-pop flex flex-col py-4 px-3 overflow-hidden animate-slide-in">
+             {/* Drawer Header */}
+             <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-brand-beige/40">
+               <div className="flex items-center gap-2.5">
+diff --git a/app/(dashboard)/developer/components/ErrorStackTraceModal.tsx b/app/(dashboard)/developer/components/ErrorStackTraceModal.tsx
+index ca3833a..b33d1bf 100644
+--- a/app/(dashboard)/developer/components/ErrorStackTraceModal.tsx
++++ b/app/(dashboard)/developer/components/ErrorStackTraceModal.tsx
+@@ -22,7 +22,7 @@ export function ErrorStackTraceModal({ isOpen, onClose, errorLog }: ErrorStackTr
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
+       <div className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] animate-fade-in">
+         {/* Header */}
+         <div className="px-5 py-4 border-b border-rose-200 bg-rose-50 flex items-center justify-between">
+diff --git a/app/(dashboard)/developer/components/GeminiTelemetryCard.tsx b/app/(dashboard)/developer/components/GeminiTelemetryCard.tsx
+index e0bb1b1..7901e28 100644
+--- a/app/(dashboard)/developer/components/GeminiTelemetryCard.tsx
++++ b/app/(dashboard)/developer/components/GeminiTelemetryCard.tsx
+@@ -72,7 +72,7 @@ export function GeminiTelemetryCard() {
+   const statusInfo = getStatusDisplay(metrics.rateLimitStatus);
+ 
+   return (
+-    <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-indigo-500 border-x border-b border-indigo-200/70 bg-gradient-to-br from-indigo-50/40 via-white to-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between font-sans">
++    <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-indigo-500 border-x border-b border-indigo-200/70  bg-white   shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between font-sans">
+       {/* Large watermark background glyph */}
+       <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[64px] opacity-[0.08] font-black leading-none">
+         <Glyph e="🤖" />
+diff --git a/app/(dashboard)/developer/components/HealthMetricsGrid.tsx b/app/(dashboard)/developer/components/HealthMetricsGrid.tsx
+index d29935d..3243ed6 100644
+--- a/app/(dashboard)/developer/components/HealthMetricsGrid.tsx
++++ b/app/(dashboard)/developer/components/HealthMetricsGrid.tsx
+@@ -71,10 +71,10 @@ export function HealthMetricsGrid() {
+       <div
+         className={`relative overflow-hidden rounded-2xl border-t-[3px] p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between ${
+           metrics.databaseLatencyMs > 200
+-            ? 'bg-gradient-to-br from-rose-50/70 via-rose-50/20 to-white border-x border-b border-rose-200/80 border-t-rose-600'
++            ? ' bg-white   border-x border-b border-rose-200/80 border-t-rose-600'
+             : metrics.databaseLatencyMs > 100
+-            ? 'bg-gradient-to-br from-amber-50/70 via-amber-50/20 to-white border-x border-b border-amber-200/80 border-t-amber-500'
+-            : 'bg-gradient-to-br from-emerald-50/70 via-emerald-50/20 to-white border-x border-b border-emerald-200/80 border-t-emerald-600'
++            ? ' bg-white   border-x border-b border-amber-200/80 border-t-amber-500'
++            : ' bg-white   border-x border-b border-emerald-200/80 border-t-emerald-600'
+         }`}
+       >
+         {/* Large watermark background glyph */}
+@@ -127,7 +127,7 @@ export function HealthMetricsGrid() {
+       </div>
+ 
+       {/* ── CARD 2: Active Staff Shifts ── */}
+-      <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-blue-500 border-x border-b border-blue-200/80 bg-gradient-to-br from-blue-50/70 via-blue-50/20 to-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
++      <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-blue-500 border-x border-b border-blue-200/80  bg-white   p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
+         {/* Large watermark background glyph */}
+         <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
+           <Glyph e="👥" />
+@@ -160,7 +160,7 @@ export function HealthMetricsGrid() {
+ 
+           <div className="mt-2.5 flex items-center gap-2">
+             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold border uppercase bg-blue-50 border-blue-200 text-blue-800">
+-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
++              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+               Sesi Terbuka
+             </span>
+             <span className="text-[10px] text-brand-charcoal/50 font-mono">POS Terminal</span>
+@@ -169,7 +169,7 @@ export function HealthMetricsGrid() {
+       </div>
+ 
+       {/* ── CARD 3: System Uptime & Memory Allocation Gauge (Span 2 Kolom Bento) ── */}
+-      <div className="sm:col-span-2 relative overflow-hidden rounded-2xl border-t-[3px] border-t-amber-500 border-x border-b border-amber-200/80 bg-gradient-to-br from-amber-50/50 via-white to-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
++      <div className="sm:col-span-2 relative overflow-hidden rounded-2xl border-t-[3px] border-t-amber-500 border-x border-b border-amber-200/80  bg-white   p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between">
+         {/* Large watermark background glyph */}
+         <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[64px] opacity-[0.08] font-black leading-none">
+           <Glyph e="🖴" />
+diff --git a/app/(dashboard)/developer/components/ImpersonationModal.tsx b/app/(dashboard)/developer/components/ImpersonationModal.tsx
+index f45af9c..d8a003d 100644
+--- a/app/(dashboard)/developer/components/ImpersonationModal.tsx
++++ b/app/(dashboard)/developer/components/ImpersonationModal.tsx
+@@ -16,7 +16,7 @@ export function ImpersonationModal({ isOpen, onClose, session, onConfirm }: Impe
+   if (!isOpen || !session) return null;
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
+       <div className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-md overflow-hidden flex flex-col animate-fade-in">
+         {/* Header */}
+         <div className="px-5 py-4 border-b border-brand-beige/40 bg-amber-50 flex items-center justify-between">
+diff --git a/app/(dashboard)/developer/components/MockDataGeneratorModal.tsx b/app/(dashboard)/developer/components/MockDataGeneratorModal.tsx
+index d5d94ec..491c25f 100644
+--- a/app/(dashboard)/developer/components/MockDataGeneratorModal.tsx
++++ b/app/(dashboard)/developer/components/MockDataGeneratorModal.tsx
+@@ -34,7 +34,7 @@ export function MockDataGeneratorModal({ isOpen, onClose, onGenerate }: MockData
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
+       <form onSubmit={handleSubmit} className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col animate-fade-in">
+         {/* Header */}
+         <div className="px-5 py-4 border-b border-brand-beige/40 bg-brand-cream/30 flex items-center justify-between">
+diff --git a/app/(dashboard)/developer/data/page.tsx b/app/(dashboard)/developer/data/page.tsx
+index 39c22c8..0d2ad57 100644
+--- a/app/(dashboard)/developer/data/page.tsx
++++ b/app/(dashboard)/developer/data/page.tsx
+@@ -50,7 +50,7 @@ export default function DataSeederPage() {
+ 
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+         {/* Mock Data Generator Card */}
+-        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-brand-dark border-x border-b border-brand-beige/70 bg-gradient-to-br from-brand-cream/30 via-white to-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between space-y-5">
++        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-brand-dark border-x border-b border-brand-beige/70  bg-brand-cream/30   p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between space-y-5">
+           {/* Watermark Glyph */}
+           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[64px] opacity-[0.08] font-black leading-none">
+             <Glyph e="🗄️" />
+@@ -82,7 +82,7 @@ export default function DataSeederPage() {
+         </div>
+ 
+         {/* Clear/Flush Storage Card */}
+-        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-rose-500 border-x border-b border-rose-200/80 bg-gradient-to-br from-rose-50/40 via-white to-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between space-y-5">
++        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-rose-500 border-x border-b border-rose-200/80  bg-white   p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between space-y-5">
+           {/* Watermark Glyph */}
+           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[64px] opacity-[0.08] font-black leading-none">
+             <Glyph e="🧹" />
+diff --git a/app/(dashboard)/developer/layout.tsx b/app/(dashboard)/developer/layout.tsx
+index a5cf947..1400db9 100644
+--- a/app/(dashboard)/developer/layout.tsx
++++ b/app/(dashboard)/developer/layout.tsx
+@@ -39,7 +39,7 @@ export default function DeveloperLayout({
+   if (profile.role !== 'developer') {
+     return (
+       <div className="flex h-screen w-full items-center justify-center bg-surface p-5 font-sans">
+-        <div className="w-full max-w-md bg-white border border-brand-beige/60 rounded-3xl p-6 shadow-xl text-center space-y-4 animate-fade-in">
++        <div className="w-full max-w-md bg-white border border-brand-beige/60 rounded-2xl p-6 shadow-xl text-center space-y-4 animate-fade-in">
+           <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto text-rose-600">
+             <ShieldAlert className="w-6 h-6" />
+           </div>
+diff --git a/app/(dashboard)/developer/settings/page.tsx b/app/(dashboard)/developer/settings/page.tsx
+index b6fd14a..490f689 100644
+--- a/app/(dashboard)/developer/settings/page.tsx
++++ b/app/(dashboard)/developer/settings/page.tsx
+@@ -85,7 +85,7 @@ export default function FeatureFlagsPage() {
+       </DevPageHeader>
+ 
+       <div className="max-w-2xl bg-white border border-brand-beige/60 rounded-2xl shadow-sm overflow-hidden relative">
+-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
++        <div className="absolute top-0 left-0 right-0 h-1  bg-brand-dark  " />
+ 
+         {/* Card Header */}
+         <div className="p-5 border-b border-brand-beige/40 flex items-center gap-3 bg-white">
+diff --git a/app/(dashboard)/developer/users/page.tsx b/app/(dashboard)/developer/users/page.tsx
+index d3bdf09..891ccc3 100644
+--- a/app/(dashboard)/developer/users/page.tsx
++++ b/app/(dashboard)/developer/users/page.tsx
+@@ -463,7 +463,7 @@ export default function UserImpersonationPage() {
+ 
+       {/* Add Outlet Modal */}
+       {isAddOutletModalOpen && (
+-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
++        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
+           <form onSubmit={handleAddOutletSubmit} className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col animate-fade-in">
+             <div className="px-5 py-4 border-b border-brand-beige/40 bg-brand-cream/30 flex items-center justify-between">
+               <div className="flex items-center gap-2">
+@@ -539,7 +539,7 @@ export default function UserImpersonationPage() {
+ 
+       {/* Edit Outlet Modal */}
+       {isEditOutletModalOpen && targetOutlet && (
+-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
++        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
+           <form onSubmit={handleEditOutletSubmit} className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col animate-fade-in">
+             <div className="px-5 py-4 border-b border-brand-beige/40 bg-brand-cream/30 flex items-center justify-between">
+               <div className="flex items-center gap-2">
+@@ -601,7 +601,7 @@ export default function UserImpersonationPage() {
+ 
+       {/* Delete Outlet Modal */}
+       {isDeleteOutletModalOpen && targetOutlet && (
+-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 backdrop-blur-xs font-sans">
++        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/50 font-sans">
+           <div className="bg-white border border-brand-beige/60 rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-5 animate-fade-in">
+             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-rose-50 border border-rose-200 mx-auto">
+               <Trash2 className="w-5 h-5 text-rose-700" />
+diff --git a/app/(dashboard)/expenses/components/ExpenseModal.tsx b/app/(dashboard)/expenses/components/ExpenseModal.tsx
+index 7495191..5f3f9b1 100644
+--- a/app/(dashboard)/expenses/components/ExpenseModal.tsx
++++ b/app/(dashboard)/expenses/components/ExpenseModal.tsx
+@@ -124,13 +124,13 @@ export function ExpenseModal({ isOpen, onClose, onSave, expenseToEdit, categorie
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
+       <div 
+         className="fixed inset-0" 
+         onClick={onClose} 
+       />
+       
+-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden flex flex-col max-h-[90vh]">
++      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden flex flex-col max-h-[90vh]">
+         {/* Header */}
+         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 shrink-0">
+           <div>
+diff --git a/app/(dashboard)/expenses/components/ExpenseTable.tsx b/app/(dashboard)/expenses/components/ExpenseTable.tsx
+index 195ae02..a0f6159 100644
+--- a/app/(dashboard)/expenses/components/ExpenseTable.tsx
++++ b/app/(dashboard)/expenses/components/ExpenseTable.tsx
+@@ -93,7 +93,7 @@ export function ExpenseTable({
+   return (
+     <>
+       {/* ── Master Unified Container: Header Brand Dark + Filter Bar + Tabel ── */}
+-      <div className="bg-white rounded-2xl md:rounded-3xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
++      <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+         {/* Master Header — Block Brand Dark (Gaya Audit Trail & Dashboard) */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
+           <div>
+@@ -291,9 +291,9 @@ export function ExpenseTable({
+ 
+       {/* ── Lightbox Image Modal ── */}
+       {lightboxImage && (
+-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/80 backdrop-blur-xs">
++        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/80">
+           <div className="fixed inset-0" onClick={() => setLightboxImage(null)} />
+-          <div className="relative max-w-3xl max-h-[85vh] bg-white rounded-2xl overflow-hidden p-2 border border-brand-beige/60 shadow-2xl flex flex-col z-10">
++          <div className="relative max-w-3xl max-h-[85vh] bg-white rounded-2xl overflow-hidden p-2 border border-brand-beige/60 shadow-pop flex flex-col z-10">
+             <button
+               onClick={() => setLightboxImage(null)}
+               className="absolute right-4 top-4 p-1.5 bg-brand-dark/50 hover:bg-brand-dark text-white rounded-full hover:scale-105 active:scale-90 transition-all cursor-pointer"
+diff --git a/app/(dashboard)/expenses/components/ManageCategoryModal.tsx b/app/(dashboard)/expenses/components/ManageCategoryModal.tsx
+index 72c4dbe..a897cc7 100644
+--- a/app/(dashboard)/expenses/components/ManageCategoryModal.tsx
++++ b/app/(dashboard)/expenses/components/ManageCategoryModal.tsx
+@@ -83,10 +83,10 @@ export function ManageCategoryModal({
+   return (
+     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+       {/* Backdrop */}
+-      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onClick={onClose} />
++      <div className="fixed inset-0 bg-slate-900/50" onClick={onClose} />
+ 
+       {/* Modal Container */}
+-      <div className="relative w-full max-w-3xl bg-slate-50 border border-slate-200 rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden max-h-[85vh] z-10 animate-fade-in">
++      <div className="relative w-full max-w-3xl bg-slate-50 border border-slate-200 rounded-2xl shadow-pop flex flex-col md:flex-row overflow-hidden max-h-[85vh] z-10 animate-fade-in">
+         
+         {/* Left side: Categories list */}
+         <div className="w-full md:w-1/2 p-5 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between overflow-y-auto">
+diff --git a/app/(dashboard)/expenses/page.tsx b/app/(dashboard)/expenses/page.tsx
+index e2396e4..8cb7dd0 100644
+--- a/app/(dashboard)/expenses/page.tsx
++++ b/app/(dashboard)/expenses/page.tsx
+@@ -118,7 +118,7 @@ export default function ExpensesPage() {
+   if (!isAuthorized) {
+     return (
+       <div className="flex h-screen w-full items-center justify-center bg-surface p-5">
+-        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-3xl p-6 text-center space-y-4 shadow-sm">
++        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-2xl p-6 text-center space-y-4 shadow-sm">
+           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100">
+             <Lock className="w-6 h-6" />
+           </div>
+@@ -245,8 +245,8 @@ export default function ExpensesPage() {
+       <div className="hidden lg:block"><Sidebar /></div>
+       {isMobileSidebarOpen && (
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+-          <div className="fixed inset-0 bg-brand-charcoal/40 backdrop-blur-xs" onClick={() => setIsMobileSidebarOpen(false)} />
+-          <div className="relative flex w-auto bg-white shadow-2xl"><Sidebar onClose={() => setIsMobileSidebarOpen(false)} /></div>
++          <div className="fixed inset-0 bg-brand-charcoal/40" onClick={() => setIsMobileSidebarOpen(false)} />
++          <div className="relative flex w-auto bg-white shadow-pop"><Sidebar onClose={() => setIsMobileSidebarOpen(false)} /></div>
+         </div>
+       )}
+ 
+@@ -267,7 +267,7 @@ export default function ExpensesPage() {
+             <>
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans">
+                 {/* Total OPEX Bulan Ini */}
+-                <div className="bg-white rounded-2xl border-t-[3px] border-t-rose-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3 bg-gradient-to-b from-rose-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++                <div className="bg-white rounded-2xl border-t-[3px] border-t-rose-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                   <div className="flex justify-between items-center">
+                     <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total OPEX Bulan Ini</span>
+                     <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
+@@ -287,7 +287,7 @@ export default function ExpensesPage() {
+                 </div>
+ 
+                 {/* Kategori Terbesar */}
+-                <div className="bg-white rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3 bg-gradient-to-b from-amber-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++                <div className="bg-white rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                   <div className="flex justify-between items-center">
+                     <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Kategori Terbesar</span>
+                     <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[18px]">
+diff --git a/app/(dashboard)/pos/components/FastRebalanceModal.tsx b/app/(dashboard)/pos/components/FastRebalanceModal.tsx
+index b0f563d..92a869e 100644
+--- a/app/(dashboard)/pos/components/FastRebalanceModal.tsx
++++ b/app/(dashboard)/pos/components/FastRebalanceModal.tsx
+@@ -232,10 +232,10 @@ export function FastRebalanceModal({ isOpen, onClose, cashierName, cashierId }:
+   if (!isOpen || !canRebalance) return null;
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 animate-fade-in">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10">
++      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10">
+         {/* Header */}
+         <div className="bg-ink text-white px-5 py-4 flex items-center justify-between">
+           <div className="flex items-center gap-2">
+diff --git a/app/(dashboard)/pos/page.tsx b/app/(dashboard)/pos/page.tsx
+index 00566d3..1c5d749 100644
+--- a/app/(dashboard)/pos/page.tsx
++++ b/app/(dashboard)/pos/page.tsx
+@@ -210,11 +210,11 @@ export default function PosPage() {
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+           {/* Backdrop */}
+           <div
+-            className="fixed inset-0 bg-brand-dark/40 backdrop-blur-xs transition-opacity duration-300"
++            className="fixed inset-0 bg-brand-dark/40 transition-opacity duration-300"
+             onClick={() => setIsMobileSidebarOpen(false)}
+           />
+           {/* Sidebar Drawer Panel */}
+-          <div className="relative flex w-auto bg-surface shadow-2xl transition-transform duration-300 ease-out">
++          <div className="relative flex w-auto bg-surface shadow-pop transition-transform duration-300 ease-out">
+             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
+           </div>
+         </div>
+@@ -297,11 +297,11 @@ export default function PosPage() {
+         <div className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
+           {/* Backdrop */}
+           <div
+-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity duration-300"
++            className="fixed inset-0 bg-slate-900/50 transition-opacity duration-300"
+             onClick={() => setIsMobileSummaryOpen(false)}
+           />
+           {/* Sheet container */}
+-          <div className="relative z-10 max-h-[90vh] w-full rounded-t-2xl bg-white shadow-2xl flex flex-col overflow-hidden transition-transform duration-300 ease-out transform translate-y-0">
++          <div className="relative z-10 max-h-[90vh] w-full rounded-t-2xl bg-white shadow-pop flex flex-col overflow-hidden transition-transform duration-300 ease-out transform translate-y-0">
+             {/* Header/Close handle */}
+             <div className="flex justify-between items-center px-5 py-3.5 border-b border-slate-100">
+               <span className="text-[13px] font-black uppercase tracking-wider text-slate-400">Detail Transaksi</span>
+diff --git a/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx b/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
+index cad937b..5156c7e 100644
+--- a/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
++++ b/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
+@@ -55,7 +55,7 @@ export function AIExecutiveAdvisor({
+ 
+         {/* Health Score Badge */}
+         <div className={`flex items-center gap-2 px-3 py-1 border rounded-xl text-[11px] font-bold ${badgeStyles.bg}`}>
+-          <span className={`w-2 h-2 rounded-full animate-pulse ${badgeStyles.dot}`} />
++          <span className={`w-2 h-2 rounded-full ${badgeStyles.dot}`} />
+           <span>Health Score: {healthScore}/100 ({badgeStyles.label})</span>
+         </div>
+       </div>
+diff --git a/app/(dashboard)/reports/components/ReportMetricCards.tsx b/app/(dashboard)/reports/components/ReportMetricCards.tsx
+index 5229e94..b9eeca5 100644
+--- a/app/(dashboard)/reports/components/ReportMetricCards.tsx
++++ b/app/(dashboard)/reports/components/ReportMetricCards.tsx
+@@ -47,7 +47,7 @@ export function ReportMetricCards({
+   return (
+     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans">
+       {/* 1. Omset Gross */}
+-      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-teal-500 border border-brand-beige/60 shadow-xs space-y-3 bg-gradient-to-b from-teal-50/20 via-white to-white">
++      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-teal-500 border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
+         <div className="flex items-center justify-between">
+           <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Omset Gross (Volume)</span>
+           <div className="w-9 h-9 rounded-xl bg-brand-cream/80 border border-brand-beige/50 flex items-center justify-center text-[18px]">
+@@ -67,7 +67,7 @@ export function ReportMetricCards({
+       </div>
+ 
+       {/* 2. COGS (Biaya Bank) */}
+-      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-rose-500 border border-brand-beige/60 shadow-xs space-y-3 bg-gradient-to-b from-rose-50/20 via-white to-white">
++      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-rose-500 border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
+         <div className="flex items-center justify-between">
+           <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">COGS (Biaya Bank)</span>
+           <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
+@@ -87,7 +87,7 @@ export function ReportMetricCards({
+       </div>
+ 
+       {/* 3. OPEX (Operasional) */}
+-      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/60 shadow-xs space-y-3 bg-gradient-to-b from-amber-50/20 via-white to-white">
++      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
+         <div className="flex items-center justify-between">
+           <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">OPEX (Beban Toko)</span>
+           <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[18px]">
+@@ -107,7 +107,7 @@ export function ReportMetricCards({
+       </div>
+ 
+       {/* 4. Net Profit Riil */}
+-      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/60 shadow-xs space-y-3 ring-1 ring-emerald-500/15 bg-gradient-to-b from-emerald-50/20 via-white to-emerald-50/10">
++      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/60 shadow-xs space-y-3 ring-1 ring-emerald-500/15  bg-white  ">
+         <div className="flex items-center justify-between">
+           <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Net Profit Riil</span>
+           <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[18px]">
+diff --git a/app/(dashboard)/reports/components/TargetProgressBar.tsx b/app/(dashboard)/reports/components/TargetProgressBar.tsx
+index afd2f73..21f6b85 100644
+--- a/app/(dashboard)/reports/components/TargetProgressBar.tsx
++++ b/app/(dashboard)/reports/components/TargetProgressBar.tsx
+@@ -45,10 +45,10 @@ export function TargetProgressBar({ netProfitReal, monthlyTarget }: TargetProgre
+         <div
+           className={`h-full rounded-full transition-all duration-500 ease-out ${
+             percentage >= 100 
+-              ? 'bg-gradient-to-r from-emerald-500 to-teal-500' 
++              ? ' bg-emerald-500 ' 
+               : percentage >= 50
+-                ? 'bg-gradient-to-r from-brand-dark to-brand-bluegray'
+-                : 'bg-gradient-to-r from-brand-terracotta to-amber-500'
++                ? ' bg-brand-dark '
++                : ' bg-brand-terracotta '
+           }`}
+           style={{ width: `${barWidth}%` }}
+         />
+diff --git a/app/(dashboard)/reports/components/tabs/AccountBalanceTab.tsx b/app/(dashboard)/reports/components/tabs/AccountBalanceTab.tsx
+index 177dc00..1c10fbe 100644
+--- a/app/(dashboard)/reports/components/tabs/AccountBalanceTab.tsx
++++ b/app/(dashboard)/reports/components/tabs/AccountBalanceTab.tsx
+@@ -33,7 +33,7 @@ export function AccountBalanceTab({ accounts }: AccountBalanceTabProps) {
+               key={acc.accountId}
+               className={`bg-white rounded-2xl border p-4.5 shadow-xs flex flex-col justify-between space-y-4 transition-all hover:shadow-md ${
+                 isBelowThreshold 
+-                  ? 'border-rose-300 ring-1 ring-rose-500/10 bg-gradient-to-b from-white to-rose-50/5' 
++                  ? 'border-rose-300 ring-1 ring-rose-500/10  bg-white ' 
+                   : 'border-brand-beige/60'
+               }`}
+             >
+diff --git a/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx b/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
+index b459f06..7a67287 100644
+--- a/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
++++ b/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
+@@ -23,7 +23,7 @@ export function ProfitLossTab({
+   netProfitReal,
+ }: ProfitLossTabProps) {
+   return (
+-    <div className="bg-white rounded-2xl md:rounded-3xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
++    <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+       {/* Title Header — Block Brand Dark pada bagian teks: Laporan Laba-Rugi Statement (P&L) */}
+       <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
+         <div className="flex items-center gap-3">
+diff --git a/app/(dashboard)/reports/page.tsx b/app/(dashboard)/reports/page.tsx
+index ca8442a..7a28b1c 100644
+--- a/app/(dashboard)/reports/page.tsx
++++ b/app/(dashboard)/reports/page.tsx
+@@ -255,7 +255,7 @@ export default function ReportsPage() {
+   if (!isAuthorized) {
+     return (
+       <div className="flex h-screen w-full items-center justify-center bg-surface p-5">
+-        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-3xl p-6 text-center space-y-4 shadow-sm">
++        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-2xl p-6 text-center space-y-4 shadow-sm">
+           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100">
+             <Lock className="w-6 h-6" />
+           </div>
+@@ -297,10 +297,10 @@ export default function ReportsPage() {
+       {isMobileSidebarOpen && (
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+           <div
+-            className="fixed inset-0 bg-brand-charcoal/40 backdrop-blur-xs"
++            className="fixed inset-0 bg-brand-charcoal/40"
+             onClick={() => setIsMobileSidebarOpen(false)}
+           />
+-          <div className="relative flex w-auto bg-white shadow-2xl">
++          <div className="relative flex w-auto bg-white shadow-pop">
+             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
+           </div>
+         </div>
+@@ -336,7 +336,7 @@ export default function ReportsPage() {
+           )}
+ 
+           {isLoadingData ? (
+-            <div className="flex items-center justify-center py-20 bg-white border border-brand-beige/60 rounded-3xl shadow-sm">
++            <div className="flex items-center justify-center py-20 bg-white border border-brand-beige/60 rounded-2xl shadow-sm">
+               <div className="flex flex-col items-center gap-3">
+                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-dark"></div>
+                 <span className="text-[12px] text-brand-charcoal-muted font-semibold">Mengompilasi Laporan Keuangan...</span>
+diff --git a/app/(dashboard)/reports/transactions/components/AITransactionSummaryCard.tsx b/app/(dashboard)/reports/transactions/components/AITransactionSummaryCard.tsx
+index c662ecd..d1f642f 100644
+--- a/app/(dashboard)/reports/transactions/components/AITransactionSummaryCard.tsx
++++ b/app/(dashboard)/reports/transactions/components/AITransactionSummaryCard.tsx
+@@ -69,7 +69,7 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
+   // Loading State: Animated shimmer skeleton loader
+   if (loading) {
+     return (
+-      <div className="bg-gradient-to-r from-surface to-brand-cream/30 border border-brand-beige/60 rounded-3xl p-5 shadow-xs space-y-4 animate-pulse">
++      <div className=" bg-surface  border border-brand-beige/60 rounded-2xl p-5 shadow-xs space-y-4">
+         <div className="flex items-center gap-2">
+           <div className="w-5 h-5 rounded-md bg-brand-beige/50" />
+           <div className="h-4 bg-brand-beige/50 rounded w-48" />
+@@ -90,13 +90,13 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
+   if (!auditData) return null;
+ 
+   return (
+-    <div className="bg-gradient-to-r from-surface to-brand-cream/30 border border-brand-beige/60 rounded-3xl p-5 shadow-xs space-y-4 relative overflow-hidden">
++    <div className=" bg-surface  border border-brand-beige/60 rounded-2xl p-5 shadow-xs space-y-4 relative overflow-hidden">
+       {/* Decorative backdrop elements */}
+       <div className="absolute right-4 top-4 text-brand-dark/5 text-5xl"><Glyph e="✨" /></div>
+ 
+       {/* Title */}
+       <div className="flex items-center gap-2">
+-        <Sparkles className="w-4.5 h-4.5 text-brand-terracotta animate-pulse" />
++        <Sparkles className="w-4.5 h-4.5 text-brand-terracotta" />
+         <h3 className="font-extrabold text-[14px] text-brand-charcoal">Analisa AI Auditor Transaksi</h3>
+         <span className="bg-brand-dark/10 text-brand-dark text-[8.5px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">
+           Live Audit
+@@ -132,7 +132,7 @@ export function AITransactionSummaryCard({ filter, aggregateStats }: AITransacti
+ 
+       {/* ── COGS Efficiency Tip ── */}
+       {auditData.efficiencyTip && (
+-        <div className="bg-white/80 backdrop-blur-xs border border-brand-beige/60 rounded-2xl p-3.5 flex items-start gap-3">
++        <div className="bg-white/80 border border-brand-beige/60 rounded-2xl p-3.5 flex items-start gap-3">
+           <Lightbulb className="w-4.5 h-4.5 text-amber-500 shrink-0 mt-0.5" />
+           <div>
+             <h4 className="text-[11.5px] font-black text-brand-dark uppercase tracking-wider">Tips Efisiensi COGS</h4>
+diff --git a/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx b/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
+index 80cf20b..ef77b43 100644
+--- a/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
++++ b/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
+@@ -26,7 +26,7 @@ export function FilteredTransactionSummary({ transactions }: FilteredTransaction
+   return (
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-sans">
+       {/* Volume Transaksi Card */}
+-      <div className="bg-white rounded-2xl border-t-[3px] border-t-teal-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3 bg-gradient-to-b from-teal-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="bg-white rounded-2xl border-t-[3px] border-t-teal-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="flex justify-between items-center">
+           <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Volume Transaksi</span>
+           <div className="w-9 h-9 rounded-xl bg-brand-cream/80 border border-brand-beige/50 flex items-center justify-center text-[18px]">
+@@ -46,7 +46,7 @@ export function FilteredTransactionSummary({ transactions }: FilteredTransaction
+       </div>
+ 
+       {/* Total COGS Bank Card */}
+-      <div className="bg-white rounded-2xl border-t-[3px] border-t-rose-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3 bg-gradient-to-b from-rose-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="bg-white rounded-2xl border-t-[3px] border-t-rose-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="flex justify-between items-center">
+           <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total COGS Bank</span>
+           <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
+@@ -66,7 +66,7 @@ export function FilteredTransactionSummary({ transactions }: FilteredTransaction
+       </div>
+ 
+       {/* Laba Bersih Total Card */}
+-      <div className="bg-white rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3 ring-1 ring-emerald-500/20 bg-gradient-to-b from-emerald-50/20 via-white to-emerald-50/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="bg-white rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3 ring-1 ring-emerald-500/20  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="flex justify-between items-center">
+           <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Laba Bersih Total</span>
+           <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[18px]">
+diff --git a/app/(dashboard)/reports/transactions/components/OwnerTransactionTable.tsx b/app/(dashboard)/reports/transactions/components/OwnerTransactionTable.tsx
+index 83662d8..fb9eefd 100644
+--- a/app/(dashboard)/reports/transactions/components/OwnerTransactionTable.tsx
++++ b/app/(dashboard)/reports/transactions/components/OwnerTransactionTable.tsx
+@@ -64,7 +64,7 @@ export function OwnerTransactionTable({
+   };
+ 
+   return (
+-    <div className="bg-white rounded-2xl md:rounded-3xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
++    <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+       {/* Title Header — Block Abu-abu / Brand Dark (Gaya Audit Trail Dashboard) */}
+       <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
+         <div>
+diff --git a/app/(dashboard)/reports/transactions/components/TimeFilterBar.tsx b/app/(dashboard)/reports/transactions/components/TimeFilterBar.tsx
+index 827a085..85ab876 100644
+--- a/app/(dashboard)/reports/transactions/components/TimeFilterBar.tsx
++++ b/app/(dashboard)/reports/transactions/components/TimeFilterBar.tsx
+@@ -82,7 +82,7 @@ export function TimeFilterBar({ filter, onChange }: TimeFilterBarProps) {
+   };
+ 
+   return (
+-    <div className="bg-white p-4.5 rounded-3xl border border-brand-beige/60 shadow-xs space-y-4">
++    <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-4">
+       
+       {/* ── Quick Time Presets & Granular Range Picker ── */}
+       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-brand-beige/40 pb-3">
+diff --git a/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx b/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
+index a8b0cdc..72d74c2 100644
+--- a/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
++++ b/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
+@@ -71,12 +71,12 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
+     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+       {/* Backdrop */}
+       <div 
+-        className="fixed inset-0 bg-brand-charcoal/50 backdrop-blur-xs transition-opacity"
++        className="fixed inset-0 bg-brand-charcoal/50 transition-opacity"
+         onClick={onClose}
+       />
+ 
+       {/* Drawer content */}
+-      <div className="relative w-full max-w-md bg-surface shadow-2xl max-h-[90vh] flex flex-col z-10 border border-brand-beige/60 rounded-3xl overflow-hidden animate-fade-in">
++      <div className="relative w-full max-w-md bg-surface shadow-pop max-h-[90vh] flex flex-col z-10 border border-brand-beige/60 rounded-2xl overflow-hidden animate-fade-in">
+         
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
+diff --git a/app/(dashboard)/reports/transactions/page.tsx b/app/(dashboard)/reports/transactions/page.tsx
+index 8902c92..5bf03cd 100644
+--- a/app/(dashboard)/reports/transactions/page.tsx
++++ b/app/(dashboard)/reports/transactions/page.tsx
+@@ -111,7 +111,7 @@ export default function OwnerTransactionHistoryPage() {
+   if (!isAuthorized) {
+     return (
+       <div className="flex h-screen w-full items-center justify-center bg-surface p-5">
+-        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-3xl p-6 text-center space-y-4 shadow-sm">
++        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-2xl p-6 text-center space-y-4 shadow-sm">
+           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100">
+             <Lock className="w-6 h-6" />
+           </div>
+@@ -188,10 +188,10 @@ export default function OwnerTransactionHistoryPage() {
+       {isMobileSidebarOpen && (
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+           <div
+-            className="fixed inset-0 bg-brand-charcoal/40 backdrop-blur-xs"
++            className="fixed inset-0 bg-brand-charcoal/40"
+             onClick={() => setIsMobileSidebarOpen(false)}
+           />
+-          <div className="relative flex w-auto bg-white shadow-2xl">
++          <div className="relative flex w-auto bg-white shadow-pop">
+             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
+           </div>
+         </div>
+diff --git a/app/(dashboard)/services/components/CategoryManagerModal.tsx b/app/(dashboard)/services/components/CategoryManagerModal.tsx
+index 35c3e58..e49c12c 100644
+--- a/app/(dashboard)/services/components/CategoryManagerModal.tsx
++++ b/app/(dashboard)/services/components/CategoryManagerModal.tsx
+@@ -90,10 +90,10 @@ export function CategoryManagerModal({
+   return (
+     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+       {/* Backdrop */}
+-      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onClick={onClose} />
++      <div className="fixed inset-0 bg-slate-900/50" onClick={onClose} />
+ 
+       {/* Content */}
+-      <div className="relative w-full max-w-3xl bg-slate-50 border border-slate-200 rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden max-h-[85vh] z-10 animate-fade-in">
++      <div className="relative w-full max-w-3xl bg-slate-50 border border-slate-200 rounded-2xl shadow-pop flex flex-col md:flex-row overflow-hidden max-h-[85vh] z-10 animate-fade-in">
+         {/* Left side: Categories list */}
+         <div className="w-full md:w-1/2 p-5 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between overflow-y-auto">
+           <div className="space-y-4">
+diff --git a/app/(dashboard)/services/components/FeeSimulatorModal.tsx b/app/(dashboard)/services/components/FeeSimulatorModal.tsx
+index 75609d9..2467a76 100644
+--- a/app/(dashboard)/services/components/FeeSimulatorModal.tsx
++++ b/app/(dashboard)/services/components/FeeSimulatorModal.tsx
+@@ -107,10 +107,10 @@ export function FeeSimulatorModal({ isOpen, onClose, services }: FeeSimulatorMod
+   return (
+     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+       {/* Backdrop */}
+-      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onClick={onClose} />
++      <div className="fixed inset-0 bg-slate-900/50" onClick={onClose} />
+ 
+       {/* Modal Card */}
+-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in">
++      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden z-10 animate-fade-in">
+         {/* Header */}
+         <div className="bg-ink text-white px-5 py-4 flex items-center justify-between shrink-0">
+           <div>
+diff --git a/app/(dashboard)/services/components/ServiceFormModal.tsx b/app/(dashboard)/services/components/ServiceFormModal.tsx
+index df84c98..9eb5ba5 100644
+--- a/app/(dashboard)/services/components/ServiceFormModal.tsx
++++ b/app/(dashboard)/services/components/ServiceFormModal.tsx
+@@ -225,10 +225,10 @@ export function ServiceFormModal({
+   return (
+     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+       {/* Backdrop */}
+-      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onClick={onClose} />
++      <div className="fixed inset-0 bg-slate-900/50" onClick={onClose} />
+ 
+       {/* Modal */}
+-      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col animate-fade-in">
++      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden z-10 max-h-[90vh] flex flex-col animate-fade-in">
+         {/* Header */}
+         <div className="bg-ink text-white px-5 py-4 flex items-center justify-between shrink-0">
+           <div>
+diff --git a/app/(dashboard)/services/page.tsx b/app/(dashboard)/services/page.tsx
+index e9993e7..c68265c 100644
+--- a/app/(dashboard)/services/page.tsx
++++ b/app/(dashboard)/services/page.tsx
+@@ -144,7 +144,7 @@ export default function ServicesPage() {
+   if (!isAuthorized) {
+     return (
+       <div className="flex h-screen w-full items-center justify-center bg-surface p-5">
+-        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-3xl p-6 text-center space-y-4 shadow-sm">
++        <div className="max-w-md w-full bg-white border border-brand-beige/60 rounded-2xl p-6 text-center space-y-4 shadow-sm">
+           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-100">
+             <Lock className="w-6 h-6" />
+           </div>
+@@ -281,8 +281,8 @@ export default function ServicesPage() {
+       <div className="hidden lg:block"><Sidebar /></div>
+       {isMobileSidebarOpen && (
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+-          <div className="fixed inset-0 bg-brand-charcoal/40 backdrop-blur-xs" onClick={() => setIsMobileSidebarOpen(false)} />
+-          <div className="relative flex w-auto bg-white shadow-2xl"><Sidebar onClose={() => setIsMobileSidebarOpen(false)} /></div>
++          <div className="fixed inset-0 bg-brand-charcoal/40" onClick={() => setIsMobileSidebarOpen(false)} />
++          <div className="relative flex w-auto bg-white shadow-pop"><Sidebar onClose={() => setIsMobileSidebarOpen(false)} /></div>
+         </div>
+       )}
+ 
+@@ -304,7 +304,7 @@ export default function ServicesPage() {
+               {/* KPI Cards */}
+               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                 {/* Total Kategori */}
+-                <div className="bg-white rounded-2xl border-t-[3px] border-t-indigo-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2 bg-gradient-to-b from-indigo-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++                <div className="bg-white rounded-2xl border-t-[3px] border-t-indigo-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                   <div className="flex justify-between items-center">
+                     <span className="text-[10.5px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Kategori</span>
+                     <div className="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[16px]">
+@@ -318,7 +318,7 @@ export default function ServicesPage() {
+                 </div>
+ 
+                 {/* Total Layanan */}
+-                <div className="bg-white rounded-2xl border-t-[3px] border-t-teal-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2 bg-gradient-to-b from-teal-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++                <div className="bg-white rounded-2xl border-t-[3px] border-t-teal-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                   <div className="flex justify-between items-center">
+                     <span className="text-[10.5px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Layanan</span>
+                     <div className="w-8 h-8 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[16px]">
+@@ -334,7 +334,7 @@ export default function ServicesPage() {
+                 </div>
+ 
+                 {/* Rata-rata Margin Bersih */}
+-                <div className="bg-white rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2 ring-1 ring-emerald-500/20 bg-gradient-to-b from-emerald-50/20 via-white to-emerald-50/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++                <div className="bg-white rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-2 ring-1 ring-emerald-500/20  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                   <div className="flex justify-between items-center">
+                     <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-600">Rata-rata Margin Bersih</span>
+                     <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[16px]">
+@@ -369,7 +369,7 @@ export default function ServicesPage() {
+               <AIOperationalAdvisor advices={advices} onApplyAdvice={handleApplyAdvice} />
+ 
+               {/* ── Master Unified Container: Header Brand Dark + Filterbar + Quick Category Buttons + Tabel ── */}
+-              <div className="bg-white rounded-2xl md:rounded-3xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
++              <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+                 {/* Master Header — Block Brand Dark (Gaya Audit Trail & Dashboard) */}
+                 <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
+                   <div>
+diff --git a/app/(dashboard)/staff/components/EditPermissionsModal.tsx b/app/(dashboard)/staff/components/EditPermissionsModal.tsx
+index c8d5bc4..027bcdb 100644
+--- a/app/(dashboard)/staff/components/EditPermissionsModal.tsx
++++ b/app/(dashboard)/staff/components/EditPermissionsModal.tsx
+@@ -84,10 +84,10 @@ export function EditPermissionsModal({
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans animate-fade-in">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans animate-fade-in">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] z-10">
++      <div className="relative w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col max-h-[90vh] z-10">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-6 py-4 flex items-center justify-between shrink-0">
+           <div className="flex items-center gap-3">
+diff --git a/app/(dashboard)/staff/components/FastPinResetModal.tsx b/app/(dashboard)/staff/components/FastPinResetModal.tsx
+index 463da72..b5df879 100644
+--- a/app/(dashboard)/staff/components/FastPinResetModal.tsx
++++ b/app/(dashboard)/staff/components/FastPinResetModal.tsx
+@@ -54,10 +54,10 @@ export function FastPinResetModal({ isOpen, onClose, staff, onReset }: FastPinRe
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans animate-fade-in">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans animate-fade-in">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10">
++      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
+           <div className="flex items-center gap-2">
+diff --git a/app/(dashboard)/staff/components/StaffActivityLogDrawer.tsx b/app/(dashboard)/staff/components/StaffActivityLogDrawer.tsx
+index 51c7468..7a71e5f 100644
+--- a/app/(dashboard)/staff/components/StaffActivityLogDrawer.tsx
++++ b/app/(dashboard)/staff/components/StaffActivityLogDrawer.tsx
+@@ -41,10 +41,10 @@ export function StaffActivityLogDrawer({
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans animate-fade-in">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans animate-fade-in">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 max-h-[80vh] animate-fade-in">
++      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 max-h-[80vh] animate-fade-in">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
+           <div className="flex items-center gap-2">
+diff --git a/app/(dashboard)/staff/components/StaffCard.tsx b/app/(dashboard)/staff/components/StaffCard.tsx
+index da02647..4bd42c4 100644
+--- a/app/(dashboard)/staff/components/StaffCard.tsx
++++ b/app/(dashboard)/staff/components/StaffCard.tsx
+@@ -51,7 +51,7 @@ export function StaffCard({
+       case 'OFF_DUTY':
+         return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-slate-50 text-slate-400 border border-slate-200"><Glyph e="⚪" className="mr-1" /> OFF DUTY</span>;
+       case 'SUSPENDED':
+-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-rose-50 text-rose-700 border border-rose-200 animate-pulse"><Glyph e="🔴" className="mr-1" /> SUSPENDED</span>;
++        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-rose-50 text-rose-700 border border-rose-200"><Glyph e="🔴" className="mr-1" /> SUSPENDED</span>;
+       default:
+         return null;
+     }
+@@ -71,16 +71,16 @@ export function StaffCard({
+   // Dynamic Border & Background Accent Classes
+   const getCardStyle = () => {
+     if (staff.status === 'SUSPENDED') {
+-      return 'border-t-[3px] border-t-rose-500 border border-rose-300 ring-1 ring-rose-500/20 bg-gradient-to-b from-rose-50/20 via-white to-white';
++      return 'border-t-[3px] border-t-rose-500 border border-rose-300 ring-1 ring-rose-500/20  bg-white  ';
+     }
+     if (staff.status === 'ON_DUTY') {
+-      return 'border-t-[3px] border-t-emerald-500 border border-brand-beige/70 bg-gradient-to-b from-emerald-50/15 via-white to-white';
++      return 'border-t-[3px] border-t-emerald-500 border border-brand-beige/70  bg-white  ';
+     }
+-    return 'border-t-[3px] border-t-brand-dark border border-brand-beige/70 bg-gradient-to-b from-brand-cream/15 via-white to-white';
++    return 'border-t-[3px] border-t-brand-dark border border-brand-beige/70  bg-brand-cream/15  ';
+   };
+ 
+   return (
+-    <div className={`rounded-3xl p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between space-y-4 font-sans relative ${getCardStyle()}`}>
++    <div className={`rounded-2xl p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between space-y-4 font-sans relative ${getCardStyle()}`}>
+       
+       {/* Top Section Info */}
+       <div className="space-y-3">
+diff --git a/app/(dashboard)/staff/components/StaffCardGrid.tsx b/app/(dashboard)/staff/components/StaffCardGrid.tsx
+index a90537d..c056465 100644
+--- a/app/(dashboard)/staff/components/StaffCardGrid.tsx
++++ b/app/(dashboard)/staff/components/StaffCardGrid.tsx
+@@ -47,7 +47,7 @@ export function StaffCardGrid({
+   return (
+     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+       {filteredList.length === 0 ? (
+-        <div className="col-span-full py-16 text-center text-slate-400 font-bold bg-white border border-slate-200 rounded-3xl">
++        <div className="col-span-full py-16 text-center text-slate-400 font-bold bg-white border border-slate-200 rounded-2xl">
+           Tidak ditemukan data staf yang cocok dengan kriteria filter.
+         </div>
+       ) : (
+diff --git a/app/(dashboard)/staff/components/StaffFormModal.tsx b/app/(dashboard)/staff/components/StaffFormModal.tsx
+index 6710859..2d671f5 100644
+--- a/app/(dashboard)/staff/components/StaffFormModal.tsx
++++ b/app/(dashboard)/staff/components/StaffFormModal.tsx
+@@ -99,10 +99,10 @@ export function StaffFormModal({ isOpen, onClose, onSave }: StaffFormModalProps)
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans animate-fade-in">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans animate-fade-in">
+       <div className="fixed inset-0" onClick={onClose} />
+ 
+-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10">
++      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10">
+         {/* Header */}
+         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
+           <div>
+diff --git a/app/(dashboard)/staff/components/StaffHeader.tsx b/app/(dashboard)/staff/components/StaffHeader.tsx
+index 916d447..a0974cf 100644
+--- a/app/(dashboard)/staff/components/StaffHeader.tsx
++++ b/app/(dashboard)/staff/components/StaffHeader.tsx
+@@ -36,7 +36,7 @@ export function StaffHeader({ staffList }: StaffHeaderProps) {
+   return (
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-sans">
+       {/* Total Staff */}
+-      <div className="bg-brand-dark text-white rounded-3xl p-5 shadow-sm space-y-3 relative overflow-hidden border-t-[3px] border-t-brand-terracotta border border-brand-beige/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="bg-brand-dark text-white rounded-2xl p-5 shadow-sm space-y-3 relative overflow-hidden border-t-[3px] border-t-brand-terracotta border border-brand-beige/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="absolute right-4 top-4 text-white/5 text-[54px] font-black pointer-events-none"><Glyph e="👥" /></div>
+         <div className="flex justify-between items-center">
+           <span className="text-[10px] font-black uppercase tracking-wider text-brand-bluegray">Total Staf Kasir</span>
+@@ -53,7 +53,7 @@ export function StaffHeader({ staffList }: StaffHeaderProps) {
+       </div>
+ 
+       {/* On Duty Staf */}
+-      <div className="bg-white rounded-3xl border-t-[3px] border-t-emerald-500 border border-brand-beige/70 p-5 shadow-xs flex flex-col justify-between bg-gradient-to-b from-emerald-50/20 via-white to-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="bg-white rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/70 p-5 shadow-xs flex flex-col justify-between  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="flex justify-between items-center pb-2">
+           <span className="text-[10px] font-black uppercase tracking-wider text-brand-charcoal-muted">Kasir Aktif (On-Duty)</span>
+           <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-[16px] border border-emerald-100">
+@@ -65,14 +65,14 @@ export function StaffHeader({ staffList }: StaffHeaderProps) {
+             {onDutyCount} Staf
+           </h3>
+           <p className="text-[10.5px] text-brand-charcoal-muted leading-tight font-medium flex items-center gap-1.5">
+-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
++            <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+             Sedang bertugas membuka shift laci saat ini
+           </p>
+         </div>
+       </div>
+ 
+       {/* Average Accuracy Rating */}
+-      <div className="rounded-3xl border-t-[3px] border-t-indigo-500 border border-brand-beige/70 p-5 shadow-xs flex items-center gap-4 bg-gradient-to-b from-indigo-50/20 via-white to-white ring-1 ring-indigo-500/15 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="rounded-2xl border-t-[3px] border-t-indigo-500 border border-brand-beige/70 p-5 shadow-xs flex items-center gap-4  bg-white   ring-1 ring-indigo-500/15 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 bg-white border border-indigo-100 text-[20px] shadow-2xs">
+           <Glyph e="🎯" />
+         </div>
+diff --git a/app/(dashboard)/staff/components/StaffToolbar.tsx b/app/(dashboard)/staff/components/StaffToolbar.tsx
+index 164c784..bce5aad 100644
+--- a/app/(dashboard)/staff/components/StaffToolbar.tsx
++++ b/app/(dashboard)/staff/components/StaffToolbar.tsx
+@@ -21,7 +21,7 @@ export function StaffToolbar({
+   onAddStaffClick,
+ }: StaffToolbarProps) {
+   return (
+-    <div className="bg-white p-3.5 rounded-3xl border border-brand-beige/60 shadow-xs flex flex-col sm:flex-row gap-3 font-sans">
++    <div className="bg-white p-3.5 rounded-2xl border border-brand-beige/60 shadow-xs flex flex-col sm:flex-row gap-3 font-sans">
+       {/* Search Input */}
+       <div className="relative flex-1">
+         <input
+diff --git a/app/(dashboard)/staff/page.tsx b/app/(dashboard)/staff/page.tsx
+index 5b0c613..e3dcb7f 100644
+--- a/app/(dashboard)/staff/page.tsx
++++ b/app/(dashboard)/staff/page.tsx
+@@ -323,7 +323,7 @@ export default function StaffPage() {
+   if (!isAuthorized) {
+     return (
+       <div className="flex h-screen w-full items-center justify-center bg-slate-50 p-5 font-sans">
+-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 shadow-xl text-center space-y-4">
++        <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-xl text-center space-y-4">
+           <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto text-rose-600">
+             <ShieldAlert className="w-6 h-6" />
+           </div>
+@@ -349,10 +349,10 @@ export default function StaffPage() {
+       {isMobileSidebarOpen && (
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+           <div
+-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
++            className="fixed inset-0 bg-slate-900/40"
+             onClick={() => setIsMobileSidebarOpen(false)}
+           />
+-          <div className="relative flex w-auto bg-white shadow-2xl">
++          <div className="relative flex w-auto bg-white shadow-pop">
+             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
+           </div>
+         </div>
+@@ -453,7 +453,7 @@ export default function StaffPage() {
+ 
+       {/* Delete Confirmation Modal */}
+       {isDeleteConfirmOpen && staffToDelete && (
+-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
++        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60">
+           <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-5 animate-fade-in">
+             {/* Icon */}
+             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-50 border border-red-200 mx-auto">
+diff --git a/app/(dashboard)/transactions/page.tsx b/app/(dashboard)/transactions/page.tsx
+index a10b986..18ad4a2 100644
+--- a/app/(dashboard)/transactions/page.tsx
++++ b/app/(dashboard)/transactions/page.tsx
+@@ -53,10 +53,10 @@ export default function TransactionsPage() {
+       {isMobileSidebarOpen && (
+         <div className="fixed inset-0 z-50 flex lg:hidden">
+           <div
+-            className="fixed inset-0 bg-brand-dark/40 backdrop-blur-xs"
++            className="fixed inset-0 bg-brand-dark/40"
+             onClick={() => setIsMobileSidebarOpen(false)}
+           />
+-          <div className="relative flex w-auto bg-surface shadow-2xl">
++          <div className="relative flex w-auto bg-surface shadow-pop">
+             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
+           </div>
+         </div>
+@@ -67,7 +67,7 @@ export default function TransactionsPage() {
+         {/* ── Page Header (Floating Header Hub) ── */}
+         <header className="shrink-0 my-3 mx-4 rounded-2xl border border-brand-beige/70 bg-white shadow-sm px-4 sm:px-5 py-3 relative overflow-hidden z-30 transition-all flex items-center justify-between">
+           {/* Accent Top Border Stripe (Gradient seperti Header Developer) */}
+-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
++          <div className="absolute top-0 left-0 right-0 h-1  bg-brand-dark  " />
+ 
+           {/* Left: Hamburger + Title */}
+           <div className="flex items-center gap-3">
+diff --git a/app/change-password/page.tsx b/app/change-password/page.tsx
+index ebf8e74..38ca13f 100644
+--- a/app/change-password/page.tsx
++++ b/app/change-password/page.tsx
+@@ -15,7 +15,7 @@ export default function ChangePasswordPage() {
+       </div>
+       <div className="relative z-10 w-full max-w-md">
+         <div className="text-center mb-8">
+-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 mb-4 shadow-xl">
++          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl  bg-amber-500  mb-4 shadow-xl">
+             <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+             </svg>
+diff --git a/app/force-change-password/page.tsx b/app/force-change-password/page.tsx
+index eb146ff..d4610a3 100644
+--- a/app/force-change-password/page.tsx
++++ b/app/force-change-password/page.tsx
+@@ -57,7 +57,7 @@ export default function ForceChangePassScreen() {
+ 
+   return (
+     <div className="min-h-screen bg-brand-dark flex items-center justify-center p-4 font-sans">
+-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 space-y-6 border border-white/20 animate-in fade-in duration-300">
++      <div className="bg-white rounded-2xl shadow-pop w-full max-w-md p-8 space-y-6 border border-white/20 animate-in fade-in duration-300">
+         {/* Header */}
+         <div className="text-center space-y-2">
+           <div className="w-14 h-14 bg-brand-terracotta rounded-2xl flex items-center justify-center font-extrabold text-white text-2xl mx-auto shadow-lg">
+diff --git a/components/ai/AIChatDrawer.tsx b/components/ai/AIChatDrawer.tsx
+index d5d3082..e32edae 100644
+--- a/components/ai/AIChatDrawer.tsx
++++ b/components/ai/AIChatDrawer.tsx
+@@ -58,7 +58,7 @@ export function AIChatDrawer() {
+         onClick={() => setIsOpen(true)}
+         className="hidden fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-brand-terracotta hover:bg-brand-terracotta-hover text-white px-4 py-3 rounded-full shadow-lg shadow-orange-600/30 font-bold text-xs uppercase transition-all hover:scale-105 active:scale-95 cursor-pointer"
+       >
+-        <Sparkles className="w-4 h-4 text-white animate-pulse" />
++        <Sparkles className="w-4 h-4 text-white" />
+         <span><Glyph e="✨" className="mr-1" /> Tanya AI Bisnis</span>
+       </button>
+ 
+@@ -67,12 +67,12 @@ export function AIChatDrawer() {
+         <div className="fixed inset-0 z-50 flex justify-end">
+           {/* Backdrop */}
+           <div
+-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity duration-300"
++            className="fixed inset-0 bg-slate-900/40 transition-opacity duration-300"
+             onClick={() => setIsOpen(false)}
+           />
+ 
+           {/* Drawer Body */}
+-          <div className="relative z-10 flex flex-col w-full max-w-md bg-white h-full shadow-2xl transition-transform duration-300 ease-out">
++          <div className="relative z-10 flex flex-col w-full max-w-md bg-white h-full shadow-pop transition-transform duration-300 ease-out">
+             {/* Drawer Header */}
+             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-ink text-white">
+               <div className="flex items-center gap-2.5">
+diff --git a/components/auth/ChangePasswordForm.tsx b/components/auth/ChangePasswordForm.tsx
+index a09dc70..214874b 100644
+--- a/components/auth/ChangePasswordForm.tsx
++++ b/components/auth/ChangePasswordForm.tsx
+@@ -50,7 +50,7 @@ export function ChangePasswordForm() {
+   }
+ 
+   return (
+-    <div className="glass rounded-2xl p-8 shadow-2xl">
++    <div className="glass rounded-2xl p-8 shadow-pop">
+       <form onSubmit={handleSubmit} className="space-y-5">
+         <div>
+           <label htmlFor="new-password" className="block text-sm font-medium text-slate-300 mb-2">
+@@ -88,7 +88,7 @@ export function ChangePasswordForm() {
+           type="submit"
+           disabled={loading}
+           id="btn-change-password"
+-          className="w-full py-3 px-6 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
++          className="w-full py-3 px-6  bg-amber-500  text-white font-semibold rounded-xl hover:bg-amber-600 hover: disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+         >
+           {loading ? 'Memproses...' : 'Simpan Password Baru'}
+         </button>
+diff --git a/components/auth/LoginForm.tsx b/components/auth/LoginForm.tsx
+index 65d5165..625c5cc 100644
+--- a/components/auth/LoginForm.tsx
++++ b/components/auth/LoginForm.tsx
+@@ -272,8 +272,8 @@ export default function LoginForm({ embedded = false }: LoginFormProps) {
+ 
+       {/* Help Modal */}
+       {showHelpModal && (
+-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/50 backdrop-blur-sm animate-fade-in">
+-          <div className="bg-white rounded-[24px] w-full max-w-[400px] shadow-2xl border border-brand-beige/50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
++        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/50 animate-fade-in">
++          <div className="bg-white rounded-[24px] w-full max-w-[400px] shadow-pop border border-brand-beige/50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+             <div className="flex items-center justify-between p-6 border-b border-brand-beige/40">
+               <h3 className="font-extrabold text-[18px] text-brand-dark">Bantuan Login</h3>
+               <button
+diff --git a/components/common/ImpersonationBanner.tsx b/components/common/ImpersonationBanner.tsx
+index fb6ea7b..63e3693 100644
+--- a/components/common/ImpersonationBanner.tsx
++++ b/components/common/ImpersonationBanner.tsx
+@@ -63,7 +63,7 @@ export function ImpersonationBanner({ ownerName, onExit }: ImpersonationBannerPr
+   return (
+     <div className="bg-amber-500 text-white px-4 py-2.5 shadow-md flex items-center justify-between z-[9999] text-xs sm:text-sm font-semibold sticky top-0 w-full shrink-0">
+       <div className="flex items-center gap-2 mx-auto">
+-        <span className="text-base animate-pulse"><Glyph e="⚠️" /></span>
++        <span className="text-base"><Glyph e="⚠️" /></span>
+         <span>
+           Mode Penyamaran Developer — Terhubung sebagai [<strong className="underline">{displayName}</strong> ({displayRole})]. Seluruh tindakan dicatat di Audit Log.
+         </span>
+diff --git a/components/kasir/BlindedClosingModal.tsx b/components/kasir/BlindedClosingModal.tsx
+index 4394247..e0cd609 100644
+--- a/components/kasir/BlindedClosingModal.tsx
++++ b/components/kasir/BlindedClosingModal.tsx
+@@ -73,8 +73,8 @@ export function BlindedClosingModal({
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4 backdrop-blur-xs">
+-      <div className="bg-surface rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-brand-beige animate-in fade-in duration-200">
++    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4">
++      <div className="bg-surface rounded-2xl shadow-pop w-full max-w-lg overflow-hidden border border-brand-beige animate-in fade-in duration-200">
+         {/* Header */}
+         <div className="bg-brand-dark px-6 py-4 text-white flex justify-between items-center">
+           <div>
+diff --git a/components/kasir/ThermalPrinterSheet.tsx b/components/kasir/ThermalPrinterSheet.tsx
+index dc969f1..7b73066 100644
+--- a/components/kasir/ThermalPrinterSheet.tsx
++++ b/components/kasir/ThermalPrinterSheet.tsx
+@@ -50,8 +50,8 @@ export function ThermalPrinterSheet({
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4 backdrop-blur-xs">
+-      <div className="bg-surface rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-brand-beige animate-in fade-in zoom-in duration-200">
++    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4">
++      <div className="bg-surface rounded-2xl shadow-pop w-full max-w-md overflow-hidden border border-brand-beige animate-in fade-in zoom-in duration-200">
+         {/* Header */}
+         <div className="bg-brand-dark px-6 py-4 text-white flex justify-between items-center">
+           <div>
+diff --git a/components/layout/Header.tsx b/components/layout/Header.tsx
+index 077cab8..d95c33a 100644
+--- a/components/layout/Header.tsx
++++ b/components/layout/Header.tsx
+@@ -114,7 +114,7 @@ export function Header({ selectedAccountId = '1', onAccountChange, onMenuClick,
+   return (
+     <header className="shrink-0 my-3 mx-3 lg:mx-4 rounded-2xl border border-brand-beige/70 bg-white shadow-sm px-4 sm:px-5 py-3 relative overflow-hidden z-30 transition-all">
+       {/* Accent Top Border Stripe (Gradient seperti Header Developer) */}
+-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
++      <div className="absolute top-0 left-0 right-0 h-1  bg-brand-dark  " />
+ 
+       <div className="flex items-center justify-between gap-3">
+         {/* ── Zona Kiri: Brand Identity & Badge Subtitle ── */}
+@@ -171,7 +171,7 @@ export function Header({ selectedAccountId = '1', onAccountChange, onMenuClick,
+ 
+             {/* Dropdown Selector Popover */}
+             {open && (
+-              <div className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+8px)] z-50 w-[330px] rounded-2xl border border-brand-beige/80 bg-surface p-2 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
++              <div className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+8px)] z-50 w-[330px] rounded-2xl border border-brand-beige/80 bg-surface p-2 shadow-pop animate-in fade-in zoom-in-95 duration-150">
+                 <div className="px-3 py-1.5 flex justify-between items-center border-b border-brand-beige/60 mb-1">
+                   <span className="text-[10.5px] font-bold uppercase tracking-wider text-brand-charcoal/60">
+                     Rekening / EDC Digital Sumber
+diff --git a/components/layout/KasirSidebar.tsx b/components/layout/KasirSidebar.tsx
+index 4fc694d..9035b97 100644
+--- a/components/layout/KasirSidebar.tsx
++++ b/components/layout/KasirSidebar.tsx
+@@ -91,7 +91,7 @@ export function KasirSidebar() {
+ 
+       {/* Online Status */}
+       <div className={`flex items-center gap-2 px-4 py-2 ${collapsed ? 'justify-center' : ''}`}>
+-        <div className={`w-2 h-2 rounded-full flex-shrink-0 ${isOnline ? 'bg-emerald-400' : 'bg-red-400'} animate-pulse`} />
++        <div className={`w-2 h-2 rounded-full flex-shrink-0 ${isOnline ? 'bg-emerald-400' : 'bg-red-400'}`} />
+         {!collapsed && (
+           <span className={`text-xs font-medium ${isOnline ? 'text-emerald-300' : 'text-red-300'}`}>
+             {isOnline ? 'Online' : 'Offline'}
+diff --git a/components/layout/OwnerPageHeader.tsx b/components/layout/OwnerPageHeader.tsx
+index c964902..456a4a8 100644
+--- a/components/layout/OwnerPageHeader.tsx
++++ b/components/layout/OwnerPageHeader.tsx
+@@ -33,7 +33,7 @@ export function OwnerPageHeader({
+   return (
+     <header className="shrink-0 my-3 mx-4 sm:mx-5 rounded-2xl border border-brand-beige/70 bg-white shadow-sm px-4 sm:px-5 py-3 relative overflow-hidden z-20 transition-all">
+       {/* Gradient accent stripe — identik dengan Kasir Header */}
+-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
++      <div className="absolute top-0 left-0 right-0 h-1  bg-brand-dark  " />
+ 
+       <div className="flex items-center justify-between gap-3 min-h-[36px]">
+ 
+diff --git a/components/layout/OwnerSidebar.tsx b/components/layout/OwnerSidebar.tsx
+index 483bced..1a9b47c 100644
+--- a/components/layout/OwnerSidebar.tsx
++++ b/components/layout/OwnerSidebar.tsx
+@@ -97,7 +97,7 @@ export function OwnerSidebar() {
+ 
+       {/* Online Status */}
+       <div className={`flex items-center gap-2 px-4 py-2 ${collapsed ? 'justify-center' : ''}`}>
+-        <div className={`w-2 h-2 rounded-full flex-shrink-0 ${isOnline ? 'bg-emerald-400' : 'bg-red-400'} animate-pulse`} />
++        <div className={`w-2 h-2 rounded-full flex-shrink-0 ${isOnline ? 'bg-emerald-400' : 'bg-red-400'}`} />
+         {!collapsed && (
+           <span className={`text-xs font-medium ${isOnline ? 'text-emerald-400' : 'text-red-400'}`}>
+             {isOnline ? 'Online' : 'Offline'}
+diff --git a/components/layout/UserDropdown.tsx b/components/layout/UserDropdown.tsx
+index e75e658..f7764a3 100644
+--- a/components/layout/UserDropdown.tsx
++++ b/components/layout/UserDropdown.tsx
+@@ -78,7 +78,7 @@ export function UserDropdown({ userProfile }: { userProfile?: any }) {
+             : 'bg-brand-cream text-brand-charcoal/60 border-brand-beige'
+         }`}>
+           <span className={`w-2 h-2 rounded-full shrink-0 ${
+-            isShiftOpen ? 'bg-emerald-500 animate-pulse' : 'bg-brand-bluegray/50'
++            isShiftOpen ? 'bg-emerald-500' : 'bg-brand-bluegray/50'
+           }`} />
+           <span className="hidden md:inline">
+             {isShiftOpen ? (currentShift.name || 'Shift Aktif') : 'Shift Tutup'}
+diff --git a/components/pos/ServiceGrid.tsx b/components/pos/ServiceGrid.tsx
+index 63cfc9f..07a4bf4 100644
+--- a/components/pos/ServiceGrid.tsx
++++ b/components/pos/ServiceGrid.tsx
+@@ -190,19 +190,19 @@ export function ServiceGrid({ selectedServiceId, onSelect }: ServiceGridProps) {
+                     group relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[12px] font-bold
+                     transition-all duration-200 ease-out
+                     ${isActive
+-                      ? 'bg-gradient-to-b from-brand-dark to-brand-dark-hover text-white shadow-[0_2px_8px_rgba(83,105,114,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] scale-[1.03]'
+-                      : 'bg-white/80 backdrop-blur-sm border border-brand-beige/80 text-brand-charcoal/70 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-brand-dark/30 hover:bg-white hover:shadow-[0_3px_12px_rgba(83,105,114,0.12)] hover:scale-[1.02] hover:text-brand-charcoal active:scale-[0.98]'
++                      ? ' bg-brand-dark  text-white shadow-[0_2px_8px_rgba(83,105,114,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] scale-[1.03]'
++                      : 'bg-white/80 border border-brand-beige/80 text-brand-charcoal/70 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-brand-dark/30 hover:bg-white hover:shadow-[0_3px_12px_rgba(83,105,114,0.12)] hover:scale-[1.02] hover:text-brand-charcoal active:scale-[0.98]'
+                     }
+                   `}
+                 >
+                   {/* Active indicator dot */}
+                   {isActive && (
+-                    <span className="w-1.5 h-1.5 rounded-full bg-brand-terracotta shadow-[0_0_6px_rgba(184,116,88,0.6)] animate-pulse" />
++                    <span className="w-1.5 h-1.5 rounded-full bg-brand-terracotta shadow-[0_0_6px_rgba(184,116,88,0.6)]" />
+                   )}
+                   <span>{cat}</span>
+                   {/* Subtle bottom accent bar for active */}
+                   {isActive && (
+-                    <span className="absolute -bottom-px left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-brand-terracotta/60 via-brand-terracotta to-brand-terracotta/60" />
++                    <span className="absolute -bottom-px left-3 right-3 h-[2px] rounded-full  bg-brand-terracotta/60  " />
+                   )}
+                 </button>
+               );
+diff --git a/components/pos/TransactionForm.tsx b/components/pos/TransactionForm.tsx
+index 201595f..7226e49 100644
+--- a/components/pos/TransactionForm.tsx
++++ b/components/pos/TransactionForm.tsx
+@@ -141,8 +141,8 @@ export function TransactionForm({
+                     group relative inline-flex items-center gap-1 rounded-xl px-4 py-2 text-[12px] font-bold
+                     transition-all duration-200 ease-out
+                     ${isSelected
+-                      ? 'bg-gradient-to-b from-brand-dark to-brand-dark-hover text-white shadow-[0_2px_10px_rgba(83,105,114,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] scale-[1.04]'
+-                      : 'bg-white/80 backdrop-blur-sm border border-brand-beige/80 text-brand-charcoal/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-brand-dark/30 hover:bg-white hover:shadow-[0_3px_12px_rgba(83,105,114,0.12)] hover:scale-[1.03] hover:text-brand-charcoal active:scale-[0.97]'
++                      ? ' bg-brand-dark  text-white shadow-[0_2px_10px_rgba(83,105,114,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] scale-[1.04]'
++                      : 'bg-white/80 border border-brand-beige/80 text-brand-charcoal/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-brand-dark/30 hover:bg-white hover:shadow-[0_3px_12px_rgba(83,105,114,0.12)] hover:scale-[1.03] hover:text-brand-charcoal active:scale-[0.97]'
+                     }
+                   `}
+                 >
+@@ -153,7 +153,7 @@ export function TransactionForm({
+                   <span>{formatChipLabel(val)}</span>
+                   {/* Glow accent bar */}
+                   {isSelected && (
+-                    <span className="absolute -bottom-px left-2.5 right-2.5 h-[2px] rounded-full bg-gradient-to-r from-brand-terracotta/50 via-brand-terracotta to-brand-terracotta/50" />
++                    <span className="absolute -bottom-px left-2.5 right-2.5 h-[2px] rounded-full  bg-brand-terracotta/50  " />
+                   )}
+                 </button>
+               );
+diff --git a/components/pos/TransactionReceipt.tsx b/components/pos/TransactionReceipt.tsx
+index 545527a..fb7b8ac 100644
+--- a/components/pos/TransactionReceipt.tsx
++++ b/components/pos/TransactionReceipt.tsx
+@@ -43,8 +43,8 @@ export function TransactionReceipt({ data, onClose }: TransactionReceiptProps) {
+   }
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs no-print">
+-      <div className="bg-surface rounded-2xl shadow-2xl w-full max-w-sm border border-brand-beige animate-fade-in">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 no-print">
++      <div className="bg-surface rounded-2xl shadow-pop w-full max-w-sm border border-brand-beige animate-fade-in">
+         {/* Header */}
+         <div className="p-6 text-center border-b border-brand-beige/60">
+           <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-3 shadow-2xs">
+diff --git a/components/pos/TransactionSummary.tsx b/components/pos/TransactionSummary.tsx
+index 2d7c6ca..a26c229 100644
+--- a/components/pos/TransactionSummary.tsx
++++ b/components/pos/TransactionSummary.tsx
+@@ -158,7 +158,7 @@ export function TransactionSummary({
+             </div>
+ 
+             {/* Total Header */}
+-            <div className="relative px-5 py-5 border-b border-brand-beige bg-gradient-to-r from-brand-dark to-brand-dark-hover overflow-hidden">
++            <div className="relative px-5 py-5 border-b border-brand-beige  bg-brand-dark  overflow-hidden">
+               {/* Decorative circle */}
+               <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/5" />
+               <div className="absolute -right-2 -bottom-8 w-20 h-20 rounded-full bg-white/5" />
+@@ -462,7 +462,7 @@ export function TransactionSummary({
+       </div>
+ 
+       {/* CTA Button */}
+-      <div className="border-t border-brand-beige p-4 bg-gradient-to-b from-brand-cream/50 to-surface">
++      <div className="border-t border-brand-beige p-4  bg-brand-cream/50 ">
+         <button
+           onClick={() => canProcess && isCashValid && onProcess(paymentMethod, cashReceived)}
+           disabled={!canProcess || processing || !isCashValid}
+diff --git a/components/shift/OpenShiftModal.tsx b/components/shift/OpenShiftModal.tsx
+index 42b056a..04016a5 100644
+--- a/components/shift/OpenShiftModal.tsx
++++ b/components/shift/OpenShiftModal.tsx
+@@ -79,9 +79,9 @@ export function OpenShiftModal() {
+   };
+ 
+   return (
+-    <div className="fixed inset-0 z-50 overflow-y-auto bg-brand-dark/60 backdrop-blur-xs flex justify-center p-4">
++    <div className="fixed inset-0 z-50 overflow-y-auto bg-brand-dark/60 flex justify-center p-4">
+       {/* Modal Box */}
+-      <div className="relative bg-surface rounded-3xl shadow-2xl w-full max-w-lg border border-brand-beige flex flex-col overflow-hidden animate-fade-in my-auto">
++      <div className="relative bg-surface rounded-2xl shadow-pop w-full max-w-lg border border-brand-beige flex flex-col overflow-hidden animate-fade-in my-auto">
+         
+         {/* Header */}
+         <div className="flex items-center justify-between px-6 py-4.5 border-b border-brand-beige/60 bg-brand-cream/50">
+diff --git a/components/shift/ShiftCloseModal.tsx b/components/shift/ShiftCloseModal.tsx
+index 171da77..1772b76 100644
+--- a/components/shift/ShiftCloseModal.tsx
++++ b/components/shift/ShiftCloseModal.tsx
+@@ -51,8 +51,8 @@ export function ShiftCloseModal({ shiftId, expectedCash, onSuccess, onCancel }:
+   }
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm">
+-      <div className="bg-surface rounded-2xl p-6 border border-brand-beige max-w-md w-full animate-fade-in shadow-2xl">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60">
++      <div className="bg-surface rounded-2xl p-6 border border-brand-beige max-w-md w-full animate-fade-in shadow-pop">
+         <div className="flex items-center gap-3 mb-6">
+           <div className="w-12 h-12 rounded-xl bg-brand-terracotta/10 border border-brand-terracotta/20 flex items-center justify-center">
+             <svg className="w-6 h-6 text-brand-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+diff --git a/components/shift/ShiftClosingModal.tsx b/components/shift/ShiftClosingModal.tsx
+index 8acb604..5c77b74 100644
+--- a/components/shift/ShiftClosingModal.tsx
++++ b/components/shift/ShiftClosingModal.tsx
+@@ -261,7 +261,7 @@ export function ShiftClosingModal({ isOpen, onClose, initialSession }: ShiftClos
+ 
+   if (isLoading) {
+     return (
+-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
++      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
+         <div className="bg-white rounded-2xl p-6 shadow-xl max-w-md w-full text-center space-y-4">
+           <div className="h-8 w-8 animate-spin rounded-full border-4 border-ink border-t-transparent mx-auto" />
+           <p className="text-sm font-semibold text-slate-600">Mempersiapkan data rekonsiliasi shift...</p>
+@@ -271,7 +271,7 @@ export function ShiftClosingModal({ isOpen, onClose, initialSession }: ShiftClos
+   }
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs overflow-y-auto">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 overflow-y-auto">
+       <div className="relative bg-surface rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden animate-fade-in my-8 border border-brand-beige">
+         
+         {/* Header */}
+diff --git a/components/shift/components/DenominationModal.tsx b/components/shift/components/DenominationModal.tsx
+index 4e503ed..56cd7e7 100644
+--- a/components/shift/components/DenominationModal.tsx
++++ b/components/shift/components/DenominationModal.tsx
+@@ -71,10 +71,10 @@ export function DenominationModal({ isOpen, onClose, onApply, initialBreakdown }
+   if (!isOpen) return null;
+ 
+   return (
+-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs">
++    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60">
+       <div className="fixed inset-0" onClick={onClose} />
+       
+-      <div className="relative bg-surface rounded-2xl shadow-2xl w-full max-w-lg border border-brand-beige flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
++      <div className="relative bg-surface rounded-2xl shadow-pop w-full max-w-lg border border-brand-beige flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+         {/* Header */}
+         <div className="flex items-center justify-between px-5 py-3.5 border-b border-brand-beige/60 bg-brand-cream/60">
+           <div className="flex items-center gap-2">
+diff --git a/components/shift/components/ShiftMetadataHeader.tsx b/components/shift/components/ShiftMetadataHeader.tsx
+index 0ee58a2..792448f 100644
+--- a/components/shift/components/ShiftMetadataHeader.tsx
++++ b/components/shift/components/ShiftMetadataHeader.tsx
+@@ -66,7 +66,7 @@ export function ShiftMetadataHeader({ cashierName, cashierRole }: ShiftMetadataH
+           {formattedDate}
+         </span>
+         <span className="flex items-center gap-1.5 font-mono font-bold text-brand-charcoal">
+-          <Clock className="w-4 h-4 text-brand-bluegray animate-pulse" />
++          <Clock className="w-4 h-4 text-brand-bluegray" />
+           {time}
+         </span>
+       </div>
+diff --git a/components/transactions/ReceiptActions.tsx b/components/transactions/ReceiptActions.tsx
+index 2e2db26..aa8c3a4 100644
+--- a/components/transactions/ReceiptActions.tsx
++++ b/components/transactions/ReceiptActions.tsx
+@@ -118,11 +118,11 @@ function PrintReceiptModal({ tx, onClose }: PrintModalProps) {
+ 
+   return (
+     <div
+-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
++      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60"
+       onClick={onClose}
+     >
+       <div
+-        className="relative bg-surface rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden animate-fade-in border border-brand-beige"
++        className="relative bg-surface rounded-2xl shadow-pop w-full max-w-xs overflow-hidden animate-fade-in border border-brand-beige"
+         onClick={(e) => e.stopPropagation()}
+       >
+         {/* Modal Header */}
+diff --git a/components/transactions/ShiftReconciliationBanner.tsx b/components/transactions/ShiftReconciliationBanner.tsx
+index 4e46937..a6b1ce7 100644
+--- a/components/transactions/ShiftReconciliationBanner.tsx
++++ b/components/transactions/ShiftReconciliationBanner.tsx
+@@ -43,8 +43,8 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
+         <div
+           className={`relative overflow-hidden rounded-2xl border-t-[3px] p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${
+             isAllMatched
+-              ? 'bg-gradient-to-br from-emerald-50/90 via-emerald-50/40 to-white border-x border-b border-emerald-200/80 border-t-emerald-600'
+-              : 'bg-gradient-to-br from-amber-50/90 via-amber-50/40 to-white border-x border-b border-amber-200/80 border-t-amber-500'
++              ? ' bg-white   border-x border-b border-emerald-200/80 border-t-emerald-600'
++              : ' bg-white   border-x border-b border-amber-200/80 border-t-amber-500'
+           }`}
+         >
+           {/* Large watermark background glyph */}
+@@ -116,7 +116,7 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
+         </div>
+ 
+         {/* 2. Saldo Digital Net */}
+-        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-blue-500 border border-brand-beige/80 bg-gradient-to-br from-blue-50/30 via-white to-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
++        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-blue-500 border border-brand-beige/80  bg-white   p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+           {/* Large watermark background glyph */}
+           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
+             <Glyph e="💳" />
+@@ -155,7 +155,7 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
+         </div>
+ 
+         {/* 3. Kas Fisik Laci Net */}
+-        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/80 bg-gradient-to-br from-amber-50/30 via-white to-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
++        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/80  bg-white   p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+           {/* Large watermark background glyph */}
+           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
+             <Glyph e="💵" />
+@@ -194,7 +194,7 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
+         </div>
+ 
+         {/* 4. Total Transaksi */}
+-        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-brand-dark border border-brand-beige/80 bg-gradient-to-br from-brand-cream/30 via-white to-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
++        <div className="relative overflow-hidden rounded-2xl border-t-[3px] border-t-brand-dark border border-brand-beige/80  bg-brand-cream/30   p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+           {/* Large watermark background glyph */}
+           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[56px] opacity-[0.08] font-black leading-none">
+             <Glyph e="🧾" />

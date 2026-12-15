@@ -21,7 +21,7 @@ export function StaffToolbar({
   onAddStaffClick,
 }: StaffToolbarProps) {
   return (
-    <div className="bg-white p-3.5 rounded-3xl border border-brand-beige/60 shadow-xs flex flex-col sm:flex-row gap-3 font-sans">
+    <div className="bg-white p-3.5 rounded-2xl border border-brand-beige/60 shadow-xs flex flex-col sm:flex-row gap-3 font-sans">
       {/* Search Input */}
       <div className="relative flex-1">
         <input
@@ -29,7 +29,7 @@ export function StaffToolbar({
           placeholder="Cari nama staf atau username kasir..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full pl-3 pr-4 py-2 bg-[#FAF8F5] border border-brand-beige/60 rounded-xl text-[12px] outline-none focus:bg-white focus:border-brand-terracotta text-brand-charcoal font-semibold"
+          className="w-full pl-3 pr-4 py-2 bg-surface border border-brand-beige/60 rounded-xl text-[12px] outline-none focus:bg-white focus:border-brand-terracotta text-brand-charcoal font-semibold"
         />
       </div>
 
@@ -41,9 +41,9 @@ export function StaffToolbar({
           onChange={(v) => onStatusFilterChange(v)}
           options={[
             { value: 'ALL', label: 'Semua Status' },
-            { value: 'ON_DUTY', label: '🟢 On Duty' },
-            { value: 'OFF_DUTY', label: '⚪ Off Duty' },
-            { value: 'SUSPENDED', label: '🔴 Suspended' },
+            { value: 'ON_DUTY', label: 'On Duty' },
+            { value: 'OFF_DUTY', label: 'Off Duty' },
+            { value: 'SUSPENDED', label: 'Suspended' },
           ]}
         />
 

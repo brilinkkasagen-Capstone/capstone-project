@@ -43,8 +43,8 @@ export function TransactionReceipt({ data, onClose }: TransactionReceiptProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-xs no-print">
-      <div className="bg-[#FAF8F5] rounded-2xl shadow-2xl w-full max-w-sm border border-brand-beige animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 no-print">
+      <div className="bg-surface rounded-2xl shadow-pop w-full max-w-sm border border-brand-beige animate-fade-in">
         {/* Header */}
         <div className="p-6 text-center border-b border-brand-beige/60">
           <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-3 shadow-2xs">

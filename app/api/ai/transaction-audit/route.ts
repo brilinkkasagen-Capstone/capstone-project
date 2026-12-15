@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     ];
     let anomaliesFound = false;
     let anomalyDetails: string[] = [];
-    let efficiencyTip = 'Hemat Rp 120.000/minggu dengan mengalihkan transaksi transfer bank lain di atas Rp 5 Juta dari EDC Utama ke Rekening Mandiri 02 (selisih COGS Rp 2.500 per transaksi).';
+    let efficiencyTip = 'Hemat Rp 120.000/minggu dengan mengalihkan transaksi transfer bank lain di atas Rp 5 Juta dari EDC Utama ke Rekening Mandiri 02 (selisih biaya bank Rp 2.500 per transaksi).';
 
     if (marginStatus === 'ANOMALY') {
       anomaliesFound = true;

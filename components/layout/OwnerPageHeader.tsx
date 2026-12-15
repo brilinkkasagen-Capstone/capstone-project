@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import { Menu } from 'lucide-react';
 
 interface OwnerPageHeaderProps {
@@ -32,7 +33,6 @@ export function OwnerPageHeader({
   return (
     <header className="shrink-0 my-3 mx-4 sm:mx-5 rounded-2xl border border-brand-beige/70 bg-white shadow-sm px-4 sm:px-5 py-3 relative overflow-hidden z-20 transition-all">
       {/* Gradient accent stripe — identik dengan Kasir Header */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
 
       <div className="flex items-center justify-between gap-3 min-h-[36px]">
 
@@ -52,7 +52,7 @@ export function OwnerPageHeader({
           <div className="flex items-center gap-2.5 min-w-0">
             {/* Emoji icon container */}
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-cream/80 border border-brand-beige/50 text-[18px] shadow-2xs">
-              {emoji}
+              <Glyph e={emoji} />
             </div>
 
             {/* Title + Subtitle */}

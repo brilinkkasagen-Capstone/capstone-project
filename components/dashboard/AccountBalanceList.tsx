@@ -1,5 +1,6 @@
 'use client'
 
+import { Glyph } from '@/components/common/Glyph'
 import { useAllAccounts } from '@/lib/hooks/useAccounts'
 import { getBalanceStatus, isBalanceLow } from '@/lib/utils/balance'
 import { formatRupiah } from '@/lib/utils/format'
@@ -59,7 +60,7 @@ export function AccountBalanceList() {
                     border: `1px solid ${account.color_hex}30`,
                   }}
                 >
-                  {TYPE_ICONS[account.account_type]}
+                  <Glyph e={TYPE_ICONS[account.account_type]} />
                 </div>
                 <div>
                   <p className="text-brand-charcoal font-semibold text-sm">{account.name}</p>
@@ -77,7 +78,7 @@ export function AccountBalanceList() {
                   <p className={`text-xs font-medium ${
                     status === 'critical' ? 'text-red-500' : 'text-amber-600'
                   }`}>
-                    {status === 'critical' ? '⚠️ Saldo Kritis!' : '⚠️ Saldo Rendah'}
+                    <Glyph e="⚠️" className="mr-1" />{status === 'critical' ? 'Saldo Kritis!' : 'Saldo Rendah'}
                   </p>
                 )}
               </div>

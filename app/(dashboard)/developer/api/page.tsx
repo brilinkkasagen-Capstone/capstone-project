@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState } from 'react';
 import { GeminiTelemetryCard } from '../components/GeminiTelemetryCard';
 import { ApiInspectorDrawer } from '../components/ApiInspectorDrawer';
@@ -50,16 +51,16 @@ export default function ApiTelemetryPage() {
   });
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-[#FAF8F5] font-sans">
+    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-surface font-sans">
       {/* Dev Floating Hub Header */}
       <DevPageHeader
         moduleName="API & INTEGRATION"
         title="Pemantauan API & Integrasi"
         description="Inspeksi lalu lintas API internal serta telemetry penggunaan token Google Gemini AI"
-        icon={<span className="text-xs">⚡</span>}
+        icon={<span className="text-xs"><Glyph e="⚡" /></span>}
       >
         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           Endpoints: 100% Up
         </div>
       </DevPageHeader>

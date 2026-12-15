@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState } from 'react';
 import { ErrorStackTraceModal } from '../components/ErrorStackTraceModal';
 import { DevPageHeader } from '../components/DevPageHeader';
@@ -51,13 +52,13 @@ export default function ErrorLogsPage() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-[#FAF8F5] font-sans">
+    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-surface font-sans">
       {/* Dev Floating Hub Header */}
       <DevPageHeader
         moduleName="LOGS & AUDIT TRAIL"
         title="Log Sistem & Error"
         description="Pelacakan error, stack trace, dan audit trail teknis berdasarkan tingkat keparahan"
-        icon={<span className="text-xs">📜</span>}
+        icon={<span className="text-xs"><Glyph e="📜" /></span>}
       >
         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />

@@ -225,12 +225,12 @@ export function ServiceFormModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-slate-900/50" onClick={onClose} />
 
       {/* Modal */}
-      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col animate-fade-in">
+      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden z-10 max-h-[90vh] flex flex-col animate-fade-in">
         {/* Header */}
-        <div className="bg-[#001E36] text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div className="bg-ink text-white px-5 py-4 flex items-center justify-between shrink-0">
           <div>
             <span className="text-[10px] font-black text-blue-300 uppercase tracking-widest">Master Konfigurasi</span>
             <h3 className="font-extrabold text-[14px] uppercase tracking-wider mt-0.5">
@@ -373,7 +373,7 @@ export function ServiceFormModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10.5px] font-bold text-slate-500 mb-1">Beban COGS Bank (Rp)</label>
+                  <label className="block text-[10.5px] font-bold text-slate-500 mb-1">Biaya Bank (Rp)</label>
                   <input
                     type="number"
                     {...register('flatBankFeeCogs')}
@@ -402,7 +402,7 @@ export function ServiceFormModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10.5px] font-bold text-slate-500 mb-1">Persentase COGS Bank (%)</label>
+                  <label className="block text-[10.5px] font-bold text-slate-500 mb-1">Persentase Biaya Bank (%)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -492,7 +492,7 @@ export function ServiceFormModal({
                             />
                           </div>
                           <div>
-                            <label className="block text-[9.5px] font-bold text-slate-500 mb-0.5">COGS Bank (Rp)</label>
+                            <label className="block text-[9.5px] font-bold text-slate-500 mb-0.5">Biaya Bank (Rp)</label>
                             <input
                               type="number"
                               required

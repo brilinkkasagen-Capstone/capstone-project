@@ -38,7 +38,7 @@ export function ShiftOpenModal({ onSuccess }: ShiftOpenModalProps) {
   }
 
   return (
-    <div className="bg-[#FAF8F5] rounded-2xl p-6 border border-brand-beige max-w-md w-full shadow-sm">
+    <div className="bg-surface rounded-2xl p-6 border border-brand-beige max-w-md w-full shadow-sm">
       <div className="flex items-center gap-3 mb-6">
         <div className="w-12 h-12 rounded-xl bg-brand-dark/10 border border-brand-dark/20 flex items-center justify-center">
           <svg className="w-6 h-6 text-brand-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,7 +74,7 @@ export function ShiftOpenModal({ onSuccess }: ShiftOpenModalProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 px-6 bg-brand-terracotta hover:bg-[#A5634A] text-white font-bold rounded-xl disabled:opacity-50 transition-all shadow-lg shadow-brand-terracotta/20"
+          className="w-full py-3.5 px-6 bg-brand-terracotta hover:bg-brand-terracotta-hover text-white font-bold rounded-xl disabled:opacity-50 transition-all shadow-lg shadow-brand-terracotta/20"
         >
           {loading ? 'Memproses...' : 'Buka Shift Sekarang'}
         </button>

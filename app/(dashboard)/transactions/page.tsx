@@ -1,5 +1,6 @@
 'use client'
 
+import { Glyph } from '@/components/common/Glyph'
 import { useState, useEffect } from 'react'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { ShiftReconciliationBanner } from '@/components/transactions/ShiftReconciliationBanner'
@@ -52,10 +53,10 @@ export default function TransactionsPage() {
       {isMobileSidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-brand-dark/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-brand-dark/40"
             onClick={() => setIsMobileSidebarOpen(false)}
           />
-          <div className="relative flex w-auto bg-[#FAF8F5] shadow-2xl">
+          <div className="relative flex w-auto bg-surface shadow-pop">
             <Sidebar onClose={() => setIsMobileSidebarOpen(false)} />
           </div>
         </div>
@@ -66,7 +67,6 @@ export default function TransactionsPage() {
         {/* ── Page Header (Floating Header Hub) ── */}
         <header className="shrink-0 my-3 mx-4 rounded-2xl border border-brand-beige/70 bg-white shadow-sm px-4 sm:px-5 py-3 relative overflow-hidden z-30 transition-all flex items-center justify-between">
           {/* Accent Top Border Stripe (Gradient seperti Header Developer) */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
 
           {/* Left: Hamburger + Title */}
           <div className="flex items-center gap-3">
@@ -81,7 +81,7 @@ export default function TransactionsPage() {
             </button>
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-brand-cream/80 border border-brand-beige/60 flex items-center justify-center shrink-0 text-[18px] shadow-2xs">
-                🗓️
+                <Glyph e="🗓️" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
@@ -122,7 +122,7 @@ export default function TransactionsPage() {
             </div>
 
             {/* Inner Container: Filter Bar + Tabel */}
-            <div className="mx-3 mb-3 flex flex-col rounded-xl border border-brand-beige overflow-hidden shadow-xs bg-[#FAF8F5]">
+            <div className="mx-3 mb-3 flex flex-col rounded-xl border border-brand-beige overflow-hidden shadow-xs bg-surface">
               {/* Section Header Bar */}
               <div className="flex items-center justify-between px-5 py-3.5 bg-brand-dark">
                 <div className="flex items-center gap-2.5">

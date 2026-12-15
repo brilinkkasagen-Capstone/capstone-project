@@ -41,10 +41,10 @@ export function StaffActivityLogDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 max-h-[80vh] animate-fade-in">
+      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 max-h-[80vh] animate-fade-in">
         {/* Header */}
         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ export function StaffActivityLogDrawer({
         </div>
 
         {/* Selected staff detail info bar */}
-        <div className="bg-[#FAF8F5] border-b border-brand-beige/60 px-5 py-2.5 flex justify-between items-center text-[10.5px] shrink-0 font-semibold text-brand-charcoal-muted">
+        <div className="bg-surface border-b border-brand-beige/60 px-5 py-2.5 flex justify-between items-center text-[10.5px] shrink-0 font-semibold text-brand-charcoal-muted">
           <span>Username: @{staff.username}</span>
           <span>Akurasi Kas: <strong className="text-slate-800">{staff.kpi.cashAccuracyPercentage.toFixed(1)}%</strong></span>
         </div>
@@ -121,7 +121,7 @@ export function StaffActivityLogDrawer({
         </div>
 
         {/* Footer */}
-        <div className="bg-[#FAF8F5] border-t border-brand-beige/60 px-5 py-3.5 flex justify-end shrink-0">
+        <div className="bg-surface border-t border-brand-beige/60 px-5 py-3.5 flex justify-end shrink-0">
           <button
             onClick={onClose}
             className="py-2 px-5 bg-brand-dark hover:bg-brand-charcoal text-white font-bold rounded-xl text-[12px] cursor-pointer"

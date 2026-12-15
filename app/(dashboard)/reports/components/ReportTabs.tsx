@@ -13,7 +13,7 @@ export function ReportTabs({ activeTab, onTabChange }: ReportTabsProps) {
   const tabs = [
     {
       id: 'PROFIT_LOSS' as const,
-      label: 'Laporan Laba-Rugi Statement',
+      label: 'Laba Rugi',
       icon: BarChart3,
     },
     {

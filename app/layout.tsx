@@ -3,12 +3,13 @@ import './globals.css';
 import { Providers } from '@/components/providers';
 
 export const metadata = {
-  title: 'Kas Agen — BRILink POS Digital',
-  description: 'Aplikasi Kasir POS Digital Dual-Balance & Multi-Outlet Agen BRILink',
+  title: 'Kas Agen',
+  description: 'Aplikasi kasir dan pencatatan transaksi untuk agen BRILink',
+  manifest: '/manifest.json',
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',
-    apple: '/icon.svg',
+    apple: '/icon-192.png',
   },
 };
 

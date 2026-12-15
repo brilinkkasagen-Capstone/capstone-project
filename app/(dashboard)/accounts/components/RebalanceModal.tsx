@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useEffect, useRef } from 'react';
 import { FinancialAccount, RebalancePayload } from '../types/account-master';
 import { X, ArrowRightLeft } from 'lucide-react';
@@ -131,10 +132,10 @@ export function RebalanceModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 font-sans">
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 animate-fade-in">
+      <div className="relative w-full max-w-md bg-white border border-brand-beige/60 rounded-2xl shadow-pop overflow-hidden flex flex-col z-10 animate-fade-in">
         {/* Header */}
         <div className="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-brand-dark-hover">
           <div className="flex items-center gap-2">
@@ -214,7 +215,7 @@ export function RebalanceModal({
               type="submit"
               className="py-2 px-4 bg-brand-terracotta hover:bg-brand-terracotta-hover text-white font-extrabold rounded-xl transition-all active:scale-95 cursor-pointer shadow-sm"
             >
-              🚀 Pindahkan Saldo
+              <Glyph e="🚀" className="mr-1" /> Pindahkan Saldo
             </button>
           </div>
 

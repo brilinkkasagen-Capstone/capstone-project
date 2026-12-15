@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import { formatRupiah } from '@/lib/utils/format';
 import { TrendingUp, TrendingDown, DollarSign, Wallet, ShieldAlert, Award } from 'lucide-react';
@@ -46,11 +47,11 @@ export function ReportMetricCards({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans">
       {/* 1. Omset Gross */}
-      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-teal-500 border border-brand-beige/60 shadow-xs space-y-3 bg-gradient-to-b from-teal-50/20 via-white to-white">
+      <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Omset Gross (Volume)</span>
+          <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Omzet</span>
           <div className="w-9 h-9 rounded-xl bg-brand-cream/80 border border-brand-beige/50 flex items-center justify-center text-[18px]">
-            💵
+            <Glyph e="💵" />
           </div>
         </div>
         <div>
@@ -66,11 +67,11 @@ export function ReportMetricCards({
       </div>
 
       {/* 2. COGS (Biaya Bank) */}
-      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-rose-500 border border-brand-beige/60 shadow-xs space-y-3 bg-gradient-to-b from-rose-50/20 via-white to-white">
+      <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">COGS (Biaya Bank)</span>
+          <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Biaya Bank</span>
           <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
-            🏦
+            <Glyph e="🏦" />
           </div>
         </div>
         <div>
@@ -86,11 +87,11 @@ export function ReportMetricCards({
       </div>
 
       {/* 3. OPEX (Operasional) */}
-      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-amber-500 border border-brand-beige/60 shadow-xs space-y-3 bg-gradient-to-b from-amber-50/20 via-white to-white">
+      <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">OPEX (Beban Toko)</span>
           <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[18px]">
-            📉
+            <Glyph e="📉" />
           </div>
         </div>
         <div>
@@ -106,11 +107,11 @@ export function ReportMetricCards({
       </div>
 
       {/* 4. Net Profit Riil */}
-      <div className="bg-white p-4.5 rounded-2xl border-t-[3px] border-t-emerald-500 border border-brand-beige/60 shadow-xs space-y-3 ring-1 ring-emerald-500/15 bg-gradient-to-b from-emerald-50/20 via-white to-emerald-50/10">
+      <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-3 ring-1 ring-emerald-500/15  bg-white  ">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Net Profit Riil</span>
+          <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Laba Bersih</span>
           <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[18px]">
-            📈
+            <Glyph e="📈" />
           </div>
         </div>
         <div>

@@ -83,10 +83,10 @@ export function ManageCategoryModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-slate-900/50" onClick={onClose} />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-3xl bg-slate-50 border border-slate-200 rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden max-h-[85vh] z-10 animate-fade-in">
+      <div className="relative w-full max-w-3xl bg-slate-50 border border-slate-200 rounded-2xl shadow-pop flex flex-col md:flex-row overflow-hidden max-h-[85vh] z-10 animate-fade-in">
         
         {/* Left side: Categories list */}
         <div className="w-full md:w-1/2 p-5 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between overflow-y-auto">

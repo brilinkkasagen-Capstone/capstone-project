@@ -1,0 +1,383 @@
+diff --git a/app/(dashboard)/accounts/components/AccountCard.tsx b/app/(dashboard)/accounts/components/AccountCard.tsx
+index 66fb451..64d2e7a 100644
+--- a/app/(dashboard)/accounts/components/AccountCard.tsx
++++ b/app/(dashboard)/accounts/components/AccountCard.tsx
+@@ -43,7 +43,7 @@ export function AccountCard({ account, onAdjust, onMutations, onEdit }: AccountC
+   // Dynamic Border & Background Accent Classes
+   const getCardStyle = () => {
+     if (isBelowThreshold) {
+-      return 'border-t-rose-500 border border-rose-300 ring-1 ring-rose-500/20  bg-white  ';
++      return ' border border-rose-300 ring-1 ring-rose-500/20  bg-white  ';
+     }
+     switch (account.accountType) {
+       case 'CASH_DRAWER':
+diff --git a/app/(dashboard)/accounts/components/AccountHeader.tsx b/app/(dashboard)/accounts/components/AccountHeader.tsx
+index 9042975..39f9929 100644
+--- a/app/(dashboard)/accounts/components/AccountHeader.tsx
++++ b/app/(dashboard)/accounts/components/AccountHeader.tsx
+@@ -76,7 +76,7 @@ export function AccountHeader({ accounts }: AccountHeaderProps) {
+       {/* Card 3: Alert low threshold accounts */}
+       <div className={`rounded-2xl border p-5 shadow-xs flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+         criticalAccounts.length > 0
+-          ? 'bg-rose-50/80 border-rose-300 border-t-rose-500 ring-1 ring-rose-500/20'
++          ? 'bg-rose-50/80 border-rose-300 ring-1 ring-rose-500/20'
+           : ' bg-white   border-brand-beige/70 ring-1 ring-emerald-500/10'
+       }`}>
+         <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
+diff --git a/app/(dashboard)/developer/components/HealthMetricsGrid.tsx b/app/(dashboard)/developer/components/HealthMetricsGrid.tsx
+index e7977dc..e14381f 100644
+--- a/app/(dashboard)/developer/components/HealthMetricsGrid.tsx
++++ b/app/(dashboard)/developer/components/HealthMetricsGrid.tsx
+@@ -71,10 +71,10 @@ export function HealthMetricsGrid() {
+       <div
+         className={`relative overflow-hidden rounded-2xl p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between ${
+           metrics.databaseLatencyMs > 200
+-            ? ' bg-white   border-x border-b border-rose-200/80 border-t-rose-600'
++            ? ' bg-white   border-x border-b border-rose-200/80'
+             : metrics.databaseLatencyMs > 100
+-            ? ' bg-white   border-x border-b border-amber-200/80 border-t-amber-500'
+-            : ' bg-white   border-x border-b border-emerald-200/80 border-t-emerald-600'
++            ? ' bg-white   border-x border-b border-amber-200/80'
++            : ' bg-white   border-x border-b border-emerald-200/80'
+         }`}
+       >
+         {/* Large watermark background glyph */}
+diff --git a/app/(dashboard)/developer/data/page.tsx b/app/(dashboard)/developer/data/page.tsx
+index 107324b..cf3aafe 100644
+--- a/app/(dashboard)/developer/data/page.tsx
++++ b/app/(dashboard)/developer/data/page.tsx
+@@ -82,7 +82,7 @@ export default function DataSeederPage() {
+         </div>
+ 
+         {/* Clear/Flush Storage Card */}
+-        <div className="relative overflow-hidden rounded-2xl border-t-rose-500 border-x border-b border-rose-200/80  bg-white   p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between space-y-5">
++        <div className="relative overflow-hidden rounded-2xl border-x border-b border-rose-200/80  bg-white   p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between space-y-5">
+           {/* Watermark Glyph */}
+           <div className="pointer-events-none select-none absolute -right-2 -bottom-2 text-[64px] opacity-[0.08] font-black leading-none">
+             <Glyph e="🧹" />
+diff --git a/app/(dashboard)/expenses/page.tsx b/app/(dashboard)/expenses/page.tsx
+index 17060db..5fbed78 100644
+--- a/app/(dashboard)/expenses/page.tsx
++++ b/app/(dashboard)/expenses/page.tsx
+@@ -267,7 +267,7 @@ export default function ExpensesPage() {
+             <>
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans">
+                 {/* Total OPEX Bulan Ini */}
+-                <div className="bg-white rounded-2xl border-t-rose-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++                <div className="bg-white rounded-2xl border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                   <div className="flex justify-between items-center">
+                     <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total OPEX Bulan Ini</span>
+                     <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
+diff --git a/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx b/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
+index 2e14ac1..5bec18e 100644
+--- a/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
++++ b/app/(dashboard)/reports/components/AIExecutiveAdvisor.tsx
+@@ -41,7 +41,7 @@ export function AIExecutiveAdvisor({
+ 
+   return (
+     <div className="bg-brand-dark text-white rounded-2xl p-5 border border-brand-dark-hover shadow-md space-y-4">
+-      {/* Header with AI Badge and Health Score */}
++      {/* Header with AI Badge and Skor Kesehatan */}
+       <div className="flex items-center justify-between border-b border-white/10 pb-3">
+         <div className="flex items-center gap-2">
+           <div className="w-8 h-8 rounded-xl bg-brand-cream/15 flex items-center justify-center border border-brand-beige/30 shrink-0">
+@@ -53,10 +53,10 @@ export function AIExecutiveAdvisor({
+           </div>
+         </div>
+ 
+-        {/* Health Score Badge */}
++        {/* Skor Kesehatan Badge */}
+         <div className={`flex items-center gap-2 px-3 py-1 border rounded-xl text-[11px] font-bold ${badgeStyles.bg}`}>
+           <span className={`w-2 h-2 rounded-full ${badgeStyles.dot}`} />
+-          <span>Health Score: {healthScore}/100 ({badgeStyles.label})</span>
++          <span>Skor Kesehatan: {healthScore}/100 ({badgeStyles.label})</span>
+         </div>
+       </div>
+ 
+diff --git a/app/(dashboard)/reports/components/ReportMetricCards.tsx b/app/(dashboard)/reports/components/ReportMetricCards.tsx
+index ab577b0..784aade 100644
+--- a/app/(dashboard)/reports/components/ReportMetricCards.tsx
++++ b/app/(dashboard)/reports/components/ReportMetricCards.tsx
+@@ -67,7 +67,7 @@ export function ReportMetricCards({
+       </div>
+ 
+       {/* 2. COGS (Biaya Bank) */}
+-      <div className="bg-white p-4.5 rounded-2xl border-t-rose-500 border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
++      <div className="bg-white p-4.5 rounded-2xl border border-brand-beige/60 shadow-xs space-y-3  bg-white  ">
+         <div className="flex items-center justify-between">
+           <span className="text-[11px] font-bold text-brand-charcoal-muted uppercase tracking-wider">Biaya Bank</span>
+           <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
+diff --git a/app/(dashboard)/reports/components/ReportPDFGenerator.tsx b/app/(dashboard)/reports/components/ReportPDFGenerator.tsx
+index 340b9df..bd6404f 100644
+--- a/app/(dashboard)/reports/components/ReportPDFGenerator.tsx
++++ b/app/(dashboard)/reports/components/ReportPDFGenerator.tsx
+@@ -244,7 +244,7 @@ export function FinancialReportPDFDocument({
+         </View>
+ 
+         {/* Detailed P&L */}
+-        <Text style={styles.sectionTitle}>Breakdown Laba-Rugi Statement (P&L)</Text>
++        <Text style={styles.sectionTitle}>Rincian Laba Rugi Statement (P&L)</Text>
+         <View style={styles.table}>
+           <View style={styles.tableHeader}>
+             <Text style={[styles.tableHeaderCol, { flex: 2 }]}>Deskripsi Akun</Text>
+diff --git a/app/(dashboard)/reports/components/ReportTabs.tsx b/app/(dashboard)/reports/components/ReportTabs.tsx
+index 984d2aa..7af59f3 100644
+--- a/app/(dashboard)/reports/components/ReportTabs.tsx
++++ b/app/(dashboard)/reports/components/ReportTabs.tsx
+@@ -13,7 +13,7 @@ export function ReportTabs({ activeTab, onTabChange }: ReportTabsProps) {
+   const tabs = [
+     {
+       id: 'PROFIT_LOSS' as const,
+-      label: 'Laporan Laba-Rugi Statement',
++      label: 'Laba Rugi',
+       icon: BarChart3,
+     },
+     {
+diff --git a/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx b/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
+index 0748a6d..3cfec8d 100644
+--- a/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
++++ b/app/(dashboard)/reports/components/tabs/ProfitLossTab.tsx
+@@ -24,7 +24,7 @@ export function ProfitLossTab({
+ }: ProfitLossTabProps) {
+   return (
+     <div className="bg-white rounded-2xl md:rounded-2xl border border-brand-beige/70 shadow-sm overflow-hidden flex flex-col font-sans">
+-      {/* Title Header — Block Brand Dark pada bagian teks: Laporan Laba-Rugi Statement (P&L) */}
++      {/* Title Header — Block Brand Dark pada bagian teks: Laporan Laba Rugi */}
+       <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
+         <div className="flex items-center gap-3">
+           <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+@@ -33,7 +33,7 @@ export function ProfitLossTab({
+           <div>
+             <span className="text-[10px] font-black text-brand-bluegray uppercase tracking-widest block">Ringkasan Finansial</span>
+             <h3 className="font-extrabold text-[14px] uppercase tracking-wider mt-0.5 text-white">
+-              Laporan Laba-Rugi Statement (P&L)
++              Laporan Laba Rugi
+             </h3>
+           </div>
+         </div>
+diff --git a/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx b/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
+index ac62587..5e084eb 100644
+--- a/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
++++ b/app/(dashboard)/reports/transactions/components/FilteredTransactionSummary.tsx
+@@ -46,7 +46,7 @@ export function FilteredTransactionSummary({ transactions }: FilteredTransaction
+       </div>
+ 
+       {/* Total COGS Bank Card */}
+-      <div className="bg-white rounded-2xl border-t-rose-500 border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
++      <div className="bg-white rounded-2xl border border-brand-beige/70 p-4.5 shadow-xs space-y-3  bg-white   transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+         <div className="flex justify-between items-center">
+           <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal-muted">Total Biaya Bank</span>
+           <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[18px]">
+diff --git a/app/(dashboard)/reports/transactions/components/TimeFilterBar.tsx b/app/(dashboard)/reports/transactions/components/TimeFilterBar.tsx
+index 85ab876..6dfaeb8 100644
+--- a/app/(dashboard)/reports/transactions/components/TimeFilterBar.tsx
++++ b/app/(dashboard)/reports/transactions/components/TimeFilterBar.tsx
+@@ -146,7 +146,7 @@ export function TimeFilterBar({ filter, onChange }: TimeFilterBarProps) {
+       </div>
+ 
+       {/* ── Secondary Multi-parametric Dropdowns ── */}
+-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
++      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+         {/* Cashier Selector */}
+         <div className="space-y-1">
+           <CustomSelect
+diff --git a/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx b/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
+index 1b2f96f..6642878 100644
+--- a/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
++++ b/app/(dashboard)/reports/transactions/components/TransactionDetailDrawer.tsx
+@@ -42,14 +42,14 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
+       return [
+         { account: 'Kas Laci Fisik (Debit - Terima Tunai)', debit: tx.amount + tx.customerAdminFee, credit: 0 },
+         { account: `Saldo Digital ${tx.sourceAccountName} (Kredit - Transfer out)`, debit: 0, credit: tx.amount },
+-        { account: 'Beban Admin Bank / COGS (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
++        { account: 'Biaya Admin Bank (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
+         { account: 'Pendapatan Komisi / Margin Bersih (Kredit)', debit: 0, credit: tx.netProfit },
+       ];
+     } else if (isTarik) {
+       return [
+         { account: `Saldo Digital ${tx.sourceAccountName} (Debit - Terima Transfer)`, debit: tx.amount, credit: 0 },
+         { account: 'Kas Laci Fisik (Kredit - Keluar Tunai)', debit: 0, credit: tx.amount - tx.customerAdminFee },
+-        { account: 'Beban Admin Bank / COGS (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
++        { account: 'Biaya Admin Bank (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
+         { account: 'Pendapatan Komisi / Margin Bersih (Kredit)', debit: 0, credit: tx.netProfit },
+       ];
+     } else {
+@@ -57,7 +57,7 @@ export function TransactionDetailDrawer({ isOpen, onClose, transaction }: Transa
+       return [
+         { account: 'Kas Laci Fisik (Debit - Terima Tunai)', debit: tx.amount + tx.customerAdminFee, credit: 0 },
+         { account: `Saldo Digital ${tx.sourceAccountName} (Kredit - Transfer out)`, debit: 0, credit: tx.amount },
+-        { account: 'Beban Admin Bank / COGS (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
++        { account: 'Biaya Admin Bank (Kredit - Potongan)', debit: 0, credit: tx.bankFee },
+         { account: 'Pendapatan Komisi / Margin Bersih (Kredit)', debit: 0, credit: tx.netProfit },
+       ];
+     }
+diff --git a/app/(dashboard)/reports/transactions/components/TransactionExportMenu.tsx b/app/(dashboard)/reports/transactions/components/TransactionExportMenu.tsx
+index cdd26a7..7cf9db9 100644
+--- a/app/(dashboard)/reports/transactions/components/TransactionExportMenu.tsx
++++ b/app/(dashboard)/reports/transactions/components/TransactionExportMenu.tsx
+@@ -53,7 +53,7 @@ export function TransactionExportMenu({ transactions, filterState, variant = 'da
+       'Kasir',
+       'Nominal Utama (Rp)',
+       'Admin Pelanggan (Rp)',
+-      'Biaya Bank / COGS (Rp)',
++      'Biaya Bank (Rp)',
+       'Laba Bersih Riil (Rp)',
+       'Status',
+       'Status Audit',
+diff --git a/app/(dashboard)/services/components/ServiceTable.tsx b/app/(dashboard)/services/components/ServiceTable.tsx
+index e788234..5a48ad3 100644
+--- a/app/(dashboard)/services/components/ServiceTable.tsx
++++ b/app/(dashboard)/services/components/ServiceTable.tsx
+@@ -78,7 +78,7 @@ export function ServiceTable({ services, onEdit, onDelete, embedded = false }: S
+       return (
+         <div className="space-y-0.5">
+           <p className="font-semibold text-brand-charcoal leading-tight">
+-            Admin: {admin}% | COGS: <span className="text-rose-500">{cogs}%</span>
++            Admin: {admin}% | Biaya Bank: <span className="text-rose-500">{cogs}%</span>
+           </p>
+           {service.maxPercentageCap && service.maxPercentageCap > 0 ? (
+             <p className="text-[9.5px] text-brand-charcoal-muted font-bold">
+diff --git a/app/(dashboard)/services/page.tsx b/app/(dashboard)/services/page.tsx
+index cadd055..63d2f8b 100644
+--- a/app/(dashboard)/services/page.tsx
++++ b/app/(dashboard)/services/page.tsx
+@@ -151,7 +151,7 @@ export default function ServicesPage() {
+           <div>
+             <h2 className="text-lg font-black text-brand-charcoal leading-tight">Akses Ditolak</h2>
+             <p className="text-[12px] text-brand-charcoal-muted mt-1">
+-              Halaman Aturan Biaya & Katalog Layanan COGS terproteksi dan hanya dapat diakses oleh Owner.
++              Halaman Aturan Biaya & Katalog Layanan terproteksi dan hanya dapat diakses oleh Owner.
+             </p>
+           </div>
+           <button onClick={() => window.location.href = '/pos'}
+@@ -289,7 +289,7 @@ export default function ServicesPage() {
+       <div className="flex flex-1 flex-col overflow-hidden min-w-0">
+         <OwnerPageHeader
+           emoji="⚙️"
+-          title="Katalog Layanan & Aturan Biaya"
++          title="Layanan & Biaya"
+           subtitle="Profit engine khusus owner dengan skema tarif bertingkat"
+           onMenuClick={() => setIsMobileSidebarOpen(true)}
+         />
+@@ -375,7 +375,7 @@ export default function ServicesPage() {
+                   <div>
+                     <span className="text-[10px] font-black text-brand-bluegray uppercase tracking-widest block">Katalog & Parameter Biaya</span>
+                     <h3 className="font-extrabold text-[14px] uppercase tracking-wider mt-0.5 text-white">
+-                      Daftar Layanan & Skema Fee COGS
++                      Daftar Layanan & Skema Biaya
+                     </h3>
+                   </div>
+                   <div className="flex items-center gap-2">
+diff --git a/app/(dashboard)/staff/components/StaffCard.tsx b/app/(dashboard)/staff/components/StaffCard.tsx
+index b6fc53f..72bea43 100644
+--- a/app/(dashboard)/staff/components/StaffCard.tsx
++++ b/app/(dashboard)/staff/components/StaffCard.tsx
+@@ -71,7 +71,7 @@ export function StaffCard({
+   // Dynamic Border & Background Accent Classes
+   const getCardStyle = () => {
+     if (staff.status === 'SUSPENDED') {
+-      return 'border-t-rose-500 border border-rose-300 ring-1 ring-rose-500/20  bg-white  ';
++      return ' border border-rose-300 ring-1 ring-rose-500/20  bg-white  ';
+     }
+     if (staff.status === 'ON_DUTY') {
+       return 'border border-brand-beige/70  bg-white  ';
+diff --git a/app/api/ai/transaction-audit/route.ts b/app/api/ai/transaction-audit/route.ts
+index c98169e..2671f71 100644
+--- a/app/api/ai/transaction-audit/route.ts
++++ b/app/api/ai/transaction-audit/route.ts
+@@ -16,7 +16,7 @@ export async function POST(request: Request) {
+     ];
+     let anomaliesFound = false;
+     let anomalyDetails: string[] = [];
+-    let efficiencyTip = 'Hemat Rp 120.000/minggu dengan mengalihkan transaksi transfer bank lain di atas Rp 5 Juta dari EDC Utama ke Rekening Mandiri 02 (selisih COGS Rp 2.500 per transaksi).';
++    let efficiencyTip = 'Hemat Rp 120.000/minggu dengan mengalihkan transaksi transfer bank lain di atas Rp 5 Juta dari EDC Utama ke Rekening Mandiri 02 (selisih biaya bank Rp 2.500 per transaksi).';
+ 
+     if (marginStatus === 'ANOMALY') {
+       anomaliesFound = true;
+diff --git a/app/globals.css b/app/globals.css
+index 94782dd..11de8d0 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -169,3 +169,24 @@ button, a, [role="button"], label[for], input[type="radio"], input[type="checkbo
+ ::-webkit-scrollbar-thumb:hover {
+   background: #A6B2B5;
+ }
++
++/* Form controls: konsisten di semua layar */
++input[type="date"] {
++  min-width: 0;
++  max-width: 100%;
++  font-family: inherit;
++  color-scheme: light;
++}
++input[type="date"]::-webkit-calendar-picker-indicator {
++  opacity: 0.55;
++  cursor: pointer;
++}
++input:focus-visible,
++select:focus-visible,
++textarea:focus-visible {
++  outline: none;
++}
++input::placeholder,
++textarea::placeholder {
++  text-overflow: ellipsis;
++}
+diff --git a/components/transactions/ShiftReconciliationBanner.tsx b/components/transactions/ShiftReconciliationBanner.tsx
+index 7f9bdb7..5445b8c 100644
+--- a/components/transactions/ShiftReconciliationBanner.tsx
++++ b/components/transactions/ShiftReconciliationBanner.tsx
+@@ -43,8 +43,8 @@ export function ShiftReconciliationBanner({ summaries, isAllMatched }: Props) {
+         <div
+           className={`relative overflow-hidden rounded-2xl p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${
+             isAllMatched
+-              ? ' bg-white   border-x border-b border-emerald-200/80 border-t-emerald-600'
+-              : ' bg-white   border-x border-b border-amber-200/80 border-t-amber-500'
++              ? ' bg-white   border-x border-b border-emerald-200/80'
++              : ' bg-white   border-x border-b border-amber-200/80'
+           }`}
+         >
+           {/* Large watermark background glyph */}
+diff --git a/components/transactions/TransactionFilterBar.tsx b/components/transactions/TransactionFilterBar.tsx
+index 48e6702..31f5929 100644
+--- a/components/transactions/TransactionFilterBar.tsx
++++ b/components/transactions/TransactionFilterBar.tsx
+@@ -50,7 +50,7 @@ export function TransactionFilterBar({ filters, accounts, onFilterChange, onRese
+             ref={searchRef}
+             id="txn-search"
+             type="text"
+-            placeholder="Cari no. struk, no. rekening, nama, atau no. HP…"
++            placeholder="Cari struk, rekening, nama, HP…"
+             value={filters.searchQuery}
+             onChange={(e) => onFilterChange('searchQuery', e.target.value)}
+             className="w-full pl-9 pr-8 py-2.5 text-[13px] text-brand-charcoal placeholder:text-brand-charcoal/40 bg-white border border-brand-beige rounded-xl outline-none focus:ring-2 focus:ring-brand-dark/15 focus:border-brand-dark transition-all"
+diff --git a/components/ui/CustomSelect.tsx b/components/ui/CustomSelect.tsx
+index 1a11252..6890782 100644
+--- a/components/ui/CustomSelect.tsx
++++ b/components/ui/CustomSelect.tsx
+@@ -52,14 +52,14 @@ export function CustomSelect({
+ 
+   return (
+     <div ref={ref} className={`relative ${className}`} style={{ minWidth }}>
+-      <label className="absolute -top-2 left-3 z-10 select-none pointer-events-none px-1 text-[10px] font-semibold bg-white text-blue-600">
++      <label className="absolute -top-2 left-3 z-10 select-none pointer-events-none px-1 text-[10px] font-semibold bg-white text-brand-bluegray">
+         {label}
+       </label>
+       <button
+         type="button"
+         onClick={() => setOpen((prev) => !prev)}
+         className={[
+-          'w-full flex items-center justify-between gap-2 bg-white border rounded-lg',
++          'w-full flex items-center justify-between gap-2 bg-white border rounded-xl',
+           'px-3 pt-3.5 pb-1.5 text-[12.5px] font-semibold text-slate-800',
+           'outline-none transition-all duration-200 cursor-pointer text-left',
+           open ? 'border-blue-600 ring-2 ring-blue-500/15' : 'border-slate-300 hover:border-slate-400',
+@@ -72,7 +72,7 @@ export function CustomSelect({
+         <ChevronDown className={['w-3.5 h-3.5 shrink-0 transition-transform duration-200', open ? 'rotate-180 text-blue-500' : 'text-slate-400'].join(' ')} />
+       </button>
+       {open && (
+-        <div className="absolute top-[calc(100%+6px)] left-0 right-0 z-50 bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/80 overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
++        <div className="absolute top-[calc(100%+6px)] left-0 right-0 z-50 bg-white border border-slate-200 rounded-xl shadow-pop overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
+           <div className="py-1.5 max-h-60 overflow-y-auto">
+             {options.map((opt) => {
+               const isSelected = opt.value === value;

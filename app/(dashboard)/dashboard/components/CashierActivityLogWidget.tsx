@@ -82,7 +82,7 @@ export function CashierActivityLogWidget({ timeFilter }: { timeFilter?: Dashboar
   const displayLogs = filteredLogs.slice(0, 5);
 
   return (
-    <div className="bg-white rounded-3xl border border-brand-beige/60 shadow-sm overflow-hidden flex flex-col font-sans">
+    <div className="bg-white rounded-2xl border border-brand-beige/60 shadow-sm overflow-hidden flex flex-col font-sans">
       {/* Title Header */}
       <div className="bg-brand-dark text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-dark-hover">
         <div>

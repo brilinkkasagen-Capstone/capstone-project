@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React from 'react';
 import { StaffUser, StaffRole, StaffStatus } from '../types/staff-master';
 import { Shield, Key, Eye, ToggleLeft, ToggleRight, Check, X, FileText, Ban, Trash2 } from 'lucide-react';
@@ -46,11 +47,11 @@ export function StaffCard({
   const getStatusBadge = (status: StaffStatus) => {
     switch (status) {
       case 'ON_DUTY':
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">🟢 ON DUTY</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200"><Glyph e="🟢" className="mr-1" /> ON DUTY</span>;
       case 'OFF_DUTY':
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-slate-50 text-slate-400 border border-slate-200">⚪ OFF DUTY</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-slate-50 text-slate-400 border border-slate-200"><Glyph e="⚪" className="mr-1" /> OFF DUTY</span>;
       case 'SUSPENDED':
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-rose-50 text-rose-700 border border-rose-200 animate-pulse">🔴 SUSPENDED</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-rose-50 text-rose-700 border border-rose-200"><Glyph e="🔴" className="mr-1" /> SUSPENDED</span>;
       default:
         return null;
     }
@@ -70,16 +71,16 @@ export function StaffCard({
   // Dynamic Border & Background Accent Classes
   const getCardStyle = () => {
     if (staff.status === 'SUSPENDED') {
-      return 'border-t-[3px] border-t-rose-500 border border-rose-300 ring-1 ring-rose-500/20 bg-gradient-to-b from-rose-50/20 via-white to-white';
+      return ' border border-rose-300 ring-1 ring-rose-500/20  bg-white  ';
     }
     if (staff.status === 'ON_DUTY') {
-      return 'border-t-[3px] border-t-emerald-500 border border-brand-beige/70 bg-gradient-to-b from-emerald-50/15 via-white to-white';
+      return 'border border-brand-beige/70  bg-white  ';
     }
-    return 'border-t-[3px] border-t-brand-dark border border-brand-beige/70 bg-gradient-to-b from-brand-cream/15 via-white to-white';
+    return 'border border-brand-beige/70  bg-brand-cream/15  ';
   };
 
   return (
-    <div className={`rounded-3xl p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between space-y-4 font-sans relative ${getCardStyle()}`}>
+    <div className={`rounded-2xl p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between space-y-4 font-sans relative ${getCardStyle()}`}>
       
       {/* Top Section Info */}
       <div className="space-y-3">
@@ -92,7 +93,7 @@ export function StaffCard({
 
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-[18px] bg-white border border-brand-beige/60 shadow-2xs shrink-0 font-bold text-brand-dark">
-            {staff.status === 'ON_DUTY' ? '🧑‍💼' : '👤'}
+            <Glyph e={staff.status === 'ON_DUTY' ? '🧑‍💼' : '👤'} />
           </div>
           <div className="min-w-0 flex-1">
             <h3 className="font-extrabold text-[14px] text-brand-charcoal leading-tight truncate">
@@ -173,7 +174,7 @@ export function StaffCard({
           </div>
 
           {/* Shifts KPI */}
-          <div className="p-2 rounded-xl border border-brand-beige/60 bg-[#FAF8F5] text-brand-charcoal flex flex-col justify-center text-center">
+          <div className="p-2 rounded-xl border border-brand-beige/60 bg-surface text-brand-charcoal flex flex-col justify-center text-center">
             <span className="text-[8px] font-black uppercase text-brand-charcoal-muted block leading-none">Total Shift</span>
             <span className="font-bold text-[12.5px] tabular-nums mt-1 block">
               {staff.kpi.totalShiftCount} Shift
@@ -217,7 +218,7 @@ export function StaffCard({
           <button
             onClick={() => onViewLogs(staff)}
             title="Buka Log Staf"
-            className="flex flex-col items-center justify-center py-1.5 px-0.5 border border-brand-beige/60 hover:border-brand-beige text-brand-charcoal-muted hover:text-brand-charcoal hover:bg-[#FAF8F5] rounded-xl transition-all cursor-pointer active:scale-95"
+            className="flex flex-col items-center justify-center py-1.5 px-0.5 border border-brand-beige/60 hover:border-brand-beige text-brand-charcoal-muted hover:text-brand-charcoal hover:bg-surface rounded-xl transition-all cursor-pointer active:scale-95"
           >
             <FileText className="w-3.5 h-3.5 text-brand-charcoal-muted" />
             <span className="mt-0.5">Log</span>

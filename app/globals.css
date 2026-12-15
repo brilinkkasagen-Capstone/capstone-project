@@ -23,6 +23,50 @@
   --color-brand-terracotta-hover: #A06248;
   --color-brand-charcoal: #464646;
   --color-brand-charcoal-muted: #696969;
+
+  /* ── Token semantik (Tahap 1) ── */
+  --color-surface: #FAF8F5;          /* panel / kartu */
+  --color-surface-raised: #FFFFFF;   /* input, popover */
+  --color-ink: #001E36;              /* teks gelap / latar gelap */
+  --color-success: #059669;
+  --color-success-soft: #ECFDF5;
+  --color-warning: #D97706;
+  --color-warning-soft: #FFFBEB;
+  --color-danger: #E11D48;
+  --color-danger-soft: #FFE4E6;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #20BD5A;
+
+  /* Bentuk: satu skala radius dan bayangan */
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(70 70 70 / 0.06), 0 2px 8px rgb(70 70 70 / 0.06);
+  --shadow-pop: 0 8px 24px rgb(70 70 70 / 0.14);
+
+  /* Skala netral hangat menggantikan slate biru-dingin bawaan Tailwind */
+  --color-slate-50: #FAF8F5;
+  --color-slate-100: #F4F0E8;
+  --color-slate-200: #E8E3D9;
+  --color-slate-300: #D5CFC4;
+  --color-slate-400: #A39E95;
+  --color-slate-500: #77736C;
+  --color-slate-600: #5C5953;
+  --color-slate-700: #464646;
+  --color-slate-800: #2F2F2F;
+  --color-slate-900: #1F2326;
+  --color-slate-950: #12171A;
+
+  /* blue / indigo / purple dekoratif dialihkan ke abu-biru merek */
+  --color-blue-50: #F3F6F7;  --color-indigo-50: #F3F6F7;  --color-purple-50: #F3F6F7;
+  --color-blue-100: #E4EAEC; --color-indigo-100: #E4EAEC; --color-purple-100: #E4EAEC;
+  --color-blue-200: #CBD6DA; --color-indigo-200: #CBD6DA; --color-purple-200: #CBD6DA;
+  --color-blue-300: #A6B2B5; --color-indigo-300: #A6B2B5; --color-purple-300: #A6B2B5;
+  --color-blue-400: #7D8E95; --color-indigo-400: #7D8E95; --color-purple-400: #7D8E95;
+  --color-blue-500: #647A83; --color-indigo-500: #647A83; --color-purple-500: #647A83;
+  --color-blue-600: #536972; --color-indigo-600: #536972; --color-purple-600: #536972;
+  --color-blue-700: #45575F; --color-indigo-700: #45575F; --color-purple-700: #45575F;
+  --color-blue-800: #37464D; --color-indigo-800: #37464D; --color-purple-800: #37464D;
+  --color-blue-900: #2B373D; --color-indigo-900: #2B373D; --color-purple-900: #2B373D;
 }
 
 /* ── CSS Reset Tambahan ── */
@@ -124,4 +168,25 @@ button, a, [role="button"], label[for], input[type="radio"], input[type="checkbo
 
 ::-webkit-scrollbar-thumb:hover {
   background: #A6B2B5;
+}
+
+/* Form controls: konsisten di semua layar */
+input[type="date"] {
+  min-width: 0;
+  max-width: 100%;
+  font-family: inherit;
+  color-scheme: light;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  text-overflow: ellipsis;
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState, useRef, useEffect } from 'react';
 import { DailyFinancialChartData } from '@/types/financial';
 import { formatRupiah } from '@/lib/utils/format';
@@ -142,17 +143,16 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
   return (
     <div ref={containerRef} className="relative w-full h-80 bg-white rounded-2xl border border-brand-beige/80 p-5 shadow-xs flex flex-col overflow-hidden">
       {/* Accent top stripe */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-dark via-brand-terracotta to-brand-dark/40" />
 
       {/* Chart Headers & Legend */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-brand-beige/40 pb-3.5 gap-3 shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-brand-cream/80 border border-brand-beige/60 flex items-center justify-center text-[15px] shadow-2xs">
-            📈
+            <Glyph e="📈" />
           </div>
           <div>
-            <h3 className="font-bold text-[14px] text-brand-charcoal leading-tight">Tren Performa Finansial</h3>
-            <p className="text-[10.5px] text-brand-charcoal-muted mt-0.5">Analisis volume transaksi vs pengeluaran & laba bersih riil</p>
+            <h3 className="font-bold text-[14px] text-brand-charcoal leading-tight">Tren Keuangan</h3>
+            <p className="text-[10.5px] text-brand-charcoal-muted mt-0.5">Analisis volume transaksi vs pengeluaran & laba bersih</p>
           </div>
         </div>
         
@@ -160,7 +160,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-cream/50 border border-brand-beige/60 text-brand-charcoal">
             <span className="w-2.5 h-2.5 rounded-full bg-brand-dark" />
-            <span>Omset Gross</span>
+            <span>Omzet</span>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-cream/50 border border-brand-beige/60 text-brand-charcoal">
             <span className="w-2.5 h-2.5 rounded-full bg-brand-terracotta" />
@@ -168,7 +168,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            <span className="font-extrabold">Laba Bersih Riil</span>
+            <span className="font-extrabold">Laba Bersih</span>
           </div>
         </div>
       </div>
@@ -191,7 +191,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
                 y1={line.y}
                 x2={svgWidth - paddingRight}
                 y2={line.y}
-                stroke="#F2ECE4"
+                stroke="var(--color-brand-cream-light)"
                 strokeWidth="1"
               />
               
@@ -200,7 +200,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
                 x={paddingLeft - 10}
                 y={line.y + 4}
                 textAnchor="end"
-                fill="#78716C"
+                fill="var(--color-brand-charcoal-muted)"
                 className="text-[9.5px] font-bold font-mono"
               >
                 {line.leftVal >= 1000000 
@@ -216,7 +216,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
                 x={svgWidth - paddingRight + 10}
                 y={line.y + 4}
                 textAnchor="start"
-                fill="#78716C"
+                fill="var(--color-brand-charcoal-muted)"
                 className="text-[9.5px] font-bold font-mono"
               >
                 {line.rightVal >= 1000000 
@@ -236,7 +236,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
               x={pt.x}
               y={svgHeight - 10}
               textAnchor="middle"
-              fill={hoveredIdx === i ? '#1E293B' : '#78716C'}
+              fill={hoveredIdx === i ? 'var(--color-ink)' : 'var(--color-brand-charcoal-muted)'}
               className={`text-[9.5px] font-bold transition-colors ${hoveredIdx === i ? 'font-black' : ''}`}
             >
               {pt.raw.dayLabel}
@@ -246,12 +246,12 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
           {/* Gradient Definition */}
           <defs>
             <linearGradient id="grossGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1E293B" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="#1E293B" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="var(--color-ink)" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="var(--color-ink)" stopOpacity="0.0" />
             </linearGradient>
             <linearGradient id="profitGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#10B981" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#10B981" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="var(--color-success)" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="var(--color-success)" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
@@ -275,7 +275,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
           <path
             d={getBezierPath(points.map(p => ({ x: p.x, y: p.yExpenses })))}
             fill="none"
-            stroke="#C85A32"
+            stroke="var(--color-brand-terracotta)"
             strokeWidth="2.5"
             strokeDasharray="5 5"
             strokeLinecap="round"
@@ -286,7 +286,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
           <path
             d={getBezierPath(points.map(p => ({ x: p.x, y: p.yProfit })))}
             fill="none"
-            stroke="#10B981"
+            stroke="var(--color-success)"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -296,7 +296,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
           <path
             d={getBezierPath(points.map(p => ({ x: p.x, y: p.yGross })))}
             fill="none"
-            stroke="#1E293B"
+            stroke="var(--color-ink)"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -309,7 +309,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
               y1={paddingTop}
               x2={points[hoveredIdx].x}
               y2={paddingTop + chartHeight}
-              stroke="#A6B2B5"
+              stroke="var(--color-brand-bluegray)"
               strokeWidth="1.5"
               strokeDasharray="4 4"
               className="pointer-events-none"
@@ -326,8 +326,8 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
                   cx={pt.x}
                   cy={pt.yExpenses}
                   r={isHovered ? 5.5 : 4}
-                  fill="#C85A32"
-                  stroke="#FFFFFF"
+                  fill="var(--color-brand-terracotta)"
+                  stroke="var(--color-surface-raised)"
                   strokeWidth="2"
                 />
 
@@ -336,8 +336,8 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
                   cx={pt.x}
                   cy={pt.yProfit}
                   r={isHovered ? 6.5 : 4.5}
-                  fill="#10B981"
-                  stroke="#FFFFFF"
+                  fill="var(--color-success)"
+                  stroke="var(--color-surface-raised)"
                   strokeWidth="2"
                 />
 
@@ -346,8 +346,8 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
                   cx={pt.x}
                   cy={pt.yGross}
                   r={isHovered ? 7 : 5}
-                  fill="#1E293B"
-                  stroke="#FFFFFF"
+                  fill="var(--color-ink)"
+                  stroke="var(--color-surface-raised)"
                   strokeWidth="2.5"
                 />
               </g>
@@ -358,7 +358,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
         {/* ── Custom Floating Glassmorphic Tooltip ── */}
         {hoveredIdx !== null && points[hoveredIdx] && (
           <div
-            className="absolute z-10 w-[230px] bg-brand-dark/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-xl border border-white/10 pointer-events-none transition-all duration-100 flex flex-col gap-2"
+            className="absolute z-10 w-[230px] bg-brand-dark/95 text-white rounded-2xl p-4 shadow-xl border border-white/10 pointer-events-none transition-all duration-100 flex flex-col gap-2"
             style={{
               left: `${(tooltipPos.x / svgWidth) * 100}%`,
               top: `${(tooltipPos.y / svgHeight) * 100}%`,
@@ -373,7 +373,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
             
             <div className="space-y-1.5 text-[11px] font-semibold">
               <div className="flex justify-between items-center text-brand-cream">
-                <span>Omset Gross:</span>
+                <span>Omzet:</span>
                 <span className="font-bold">{formatRupiah(points[hoveredIdx].raw.grossVolume)}</span>
               </div>
               <div className="flex justify-between items-center text-brand-cream-light">
@@ -381,7 +381,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
                 <span className="font-bold">+{formatRupiah(points[hoveredIdx].raw.breakdown.customerAdmin)}</span>
               </div>
               <div className="flex justify-between items-center text-brand-beige pl-2">
-                <span className="text-brand-bluegray font-medium">↳ Biaya Bank (COGS):</span>
+                <span className="text-brand-bluegray font-medium">↳ Biaya Bank:</span>
                 <span>-{formatRupiah(points[hoveredIdx].raw.breakdown.cogsBank)}</span>
               </div>
               <div className="flex justify-between items-center text-brand-beige pl-2">
@@ -393,7 +393,7 @@ export function IncomeProfitChart({ data }: IncomeProfitChartProps) {
                 <span className="font-bold">{formatRupiah(points[hoveredIdx].raw.totalExpenses)}</span>
               </div>
               <div className="flex justify-between items-center text-emerald-400 border-t border-white/15 pt-1.5 text-[11.5px] font-bold">
-                <span>Laba Bersih Riil:</span>
+                <span>Laba Bersih:</span>
                 <span className="font-black text-[12.5px]">{formatRupiah(points[hoveredIdx].raw.netProfitReal)}</span>
               </div>
             </div>

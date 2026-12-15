@@ -1,5 +1,6 @@
 'use client';
 
+import { Glyph } from '@/components/common/Glyph'
 import React, { useState } from 'react';
 
 export interface ThermalReceiptData {
@@ -49,13 +50,13 @@ export function ThermalPrinterSheet({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4 backdrop-blur-xs">
-      <div className="bg-[#FAF8F5] rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-brand-beige animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4">
+      <div className="bg-surface rounded-2xl shadow-pop w-full max-w-md overflow-hidden border border-brand-beige animate-in fade-in zoom-in duration-200">
         {/* Header */}
         <div className="bg-brand-dark px-6 py-4 text-white flex justify-between items-center">
           <div>
             <h2 className="text-lg font-bold flex items-center gap-2">
-              <span>🖨️</span> Driver Thermal Printer
+              <span><Glyph e="🖨️" /></span> Driver Thermal Printer
             </h2>
             <p className="text-xs text-brand-bluegray">Koneksi Bluetooth / USB & Struk Preview</p>
           </div>
@@ -63,7 +64,7 @@ export function ThermalPrinterSheet({
             onClick={onClose}
             className="text-white/80 hover:text-white text-xl font-bold p-1 hover:bg-white/10 rounded-lg transition"
           >
-            ✕
+            <Glyph e="✕" />
           </button>
         </div>
 
@@ -73,7 +74,7 @@ export function ThermalPrinterSheet({
             <div className="flex items-center gap-2">
               <span
                 className={`w-2.5 h-2.5 rounded-full ${
-                  isConnected ? 'bg-emerald-500 shadow-[0_0_8px_#10B981]' : 'bg-red-500'
+                  isConnected ? 'bg-emerald-500 shadow-[0_0_8px_var(--color-success)]' : 'bg-red-500'
                 }`}
               ></span>
               <span className="font-semibold text-brand-charcoal">
@@ -114,7 +115,7 @@ export function ThermalPrinterSheet({
           {/* Thermal Receipt Preview Paper */}
           <div className="flex justify-center my-2">
             <div
-              className={`bg-[#FFFDF9] border border-brand-beige p-4 font-mono text-[11px] leading-tight text-brand-charcoal shadow-inner rounded-sm ${
+              className={`bg-surface border border-brand-beige p-4 font-mono text-[11px] leading-tight text-brand-charcoal shadow-inner rounded-sm ${
                 paperWidth === '58mm' ? 'w-64' : 'w-80'
               }`}
             >
@@ -183,7 +184,7 @@ export function ThermalPrinterSheet({
                 </>
               ) : (
                 <>
-                  <span>🖨️</span> Cetak Struk Sekarang
+                  <span><Glyph e="🖨️" /></span> Cetak Struk Sekarang
                 </>
               )}
             </button>
