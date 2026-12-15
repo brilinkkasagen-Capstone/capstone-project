@@ -1,5 +1,0 @@
-Dari folder utama repo:
-  git checkout -b fitur-offline-pwa
-  git apply offline-pwa.patch
-  copy icon-192.png dan icon-512.png ke folder public/
-  npm run build && npm start   (service worker hanya aktif di mode produksi)
